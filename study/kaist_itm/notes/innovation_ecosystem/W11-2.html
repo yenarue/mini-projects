@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="중간정리 개념 정리 1개">
+  <title>W11-2 · 중간정리 — 혁신생태계론</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ie-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ie-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>혁신생태계론</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active">주차별 개념</a>
+    <a href="core.html">핵심 개념</a>
+    <a href="quiz.html">퀴즈</a>
+    <a href="map.html">개념 지도</a>
+    <a href="termpaper.html">텀페이퍼</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 태그 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01</a><a href="W02-1.html">W02-1</a><a href="W02-2.html">W02-2</a><a href="W03.html">W03</a><a href="W05-1.html">W05-1</a><a href="W05-2.html">W05-2</a><a href="W06.html">W06</a><a href="W07-1.html">W07-1</a><a href="W07-2.html">W07-2</a><a href="W08.html">W08</a><a href="W09.html">W09</a><a href="W10-1.html">W10-1</a><a href="W10-2.html">W10-2</a><a href="W11-1.html">W11-1</a><a href="W11-2.html" class="active" aria-current="page">W11-2</a><a href="W12-1.html">W12-1</a><a href="W12-2.html">W12-2</a><a href="W13.html">W13</a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W11-2 · 11/14 · 개념 1개</div>
+  <h1>중간정리</h1>
+  <p class="side-subtitle">혁신을 시스템으로 바라보는 여러 입장들 — 누가 빠져 있는가</p>
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c01" class="is-open">
+      <a href="#c01" data-concept="c01" class="active">
+        <span class="side-no">01</span>
+        <span class="side-title">중간정리 — 강의 지도와 관통하는 질문 '누가 빠져 있는가'</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c01-h-강의-지도-학습에서-전환까지-w11b-p2-3" class="side-sub-h" data-anchor="c01-h-강의-지도-학습에서-전환까지-w11b-p2-3">강의 지도: 학습에서 전환까지 (W11b p2–3)</a></li>
+        <li><a href="#c01-h-시스템-유형-비교표-w11b-p18" class="side-sub-h" data-anchor="c01-h-시스템-유형-비교표-w11b-p18">시스템 유형 비교표 (W11b p18)</a></li>
+        <li><a href="#c01-h-정책-프레임-공급에서-사용-시민으로-w11b-p19" class="side-sub-h" data-anchor="c01-h-정책-프레임-공급에서-사용-시민으로-w11b-p19">정책 프레임: 공급에서 사용·시민으로 (W11b p19)</a></li>
+        <li><a href="#c01-h-관통하는-질문-누가-빠져-있는가-w11b-p21" class="side-sub-h" data-anchor="c01-h-관통하는-질문-누가-빠져-있는가-w11b-p21">관통하는 질문: 누가 빠져 있는가 (W11b p21)</a></li>
+        <li><a href="#c01-h-다음-주부터-더-micro하게-w11b-p22" class="side-sub-h" data-anchor="c01-h-다음-주부터-더-micro하게-w11b-p22">다음 주부터: 더 Micro하게 (W11b p22)</a></li>
+        <li><a href="#c01-quiz" class="side-sub-quiz" data-anchor="c01-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">중간정리</h1>
+      <p class="week-meta">W11-2 · 2026-11-14 · 혁신을 시스템으로 바라보는 여러 입장들 — 누가 빠져 있는가</p>
+      <p class="legend">본문은 강의 내용 기준입니다. <span class="tag tag-supp">보충</span> 표지는 외부 지식입니다.</p>
+    </div>
+    
+<section class="concept" id="c01">
+  <h2 class="concept-title">중간정리 — 강의 지도와 관통하는 질문 '누가 빠져 있는가'</h2>
+  <p class="concept-en">Mid-term synthesis: the course map and the cross-cutting question of who is missing (demand, use, citizens)</p>
+  <div class="concept-meta">
+    <span>W11-2 · 개념 01</span>
+    <span>슬라이드 W11b p2, p3, p18, p19, p21, p22</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★★ 중간정리 '누가 빠져 있는가' — 약 8.5분(중간정리 전체 약 30분). p21 표가 공급자 편향 비판의 정본이고 Frame 3.0이 교수 본인 작업이라는 발언 포함(X67)" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c01" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c01-definition"><h4>한 줄 정의</h4><p>지금까지의 모든 이론을 관통하는 질문은 <strong>&quot;누가 빠져 있는가&quot;</strong> — <strong>공급 쪽 제도는 정교한데 수요·사용·시민은 비어 있다.</strong> 각 이론이 과학기술 쪽에서 출발했으니 당연하지만, 이제 시민도 이 이슈를 피할 수 없다. 이 빈자리를 채우려는 시도가 사회기술 전환과 시민 인식론이고, 다음 진도(BMI·일상생활방식)는 그것을 <strong>더 미시적으로</strong> 들여다본다.</p>
+</div>
+<div class="sec sec-analogy" id="c01-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>13장짜리 지도를 펴 놓고 보니, 길(공급)은 정밀하게 그려져 있는데 <strong>그 길을 걷는 사람들</strong>은 어디에도 없다. 다음 장부터는 사람들의 발자국을 그린다.</p>
+</div>
+<div class="sec sec-core" id="c01-core"><h4>핵심 내용</h4><h3 id="c01-h-강의-지도-학습에서-전환까지-w11b-p2-3">강의 지도: 학습에서 전환까지 (W11b p2–3)</h3>
+<figure class="slide"><img src="images/W11b/p03.jpg" alt="W11b p3" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W11b p3</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>개념정리</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 미시적 기초</td>
+<td>9/5–9/12</td>
+<td>학습(STI·DUI), 추격국의 기술 역량, 지식의 공공성</td>
+<td>W02-1, W02-2</td>
+</tr>
+<tr>
+<td>2 거시적 속성</td>
+<td>9/19–10/3</td>
+<td>기술경제패러다임, 혁신 공유지, Mode 2, 시민 인식론</td>
+<td>W03, W05-1, W05-2</td>
+</tr>
+<tr>
+<td>3 시스템 유형</td>
+<td>10/10–11/7</td>
+<td>NIS · SIS · TIS · GIS · SSIP · Business System</td>
+<td>W06, W07-2, W08, W09, W10-1, W10-2</td>
+</tr>
+<tr>
+<td>4 정책 프레임과 전환</td>
+<td>10/17–10/31</td>
+<td>Frame 1.0→3.0, 사회기술시스템과 MLP</td>
+<td>W07-1, W11-1</td>
+</tr>
+<tr>
+<td>5 다음 단계</td>
+<td>11/14~</td>
+<td>비즈니스 모델 혁신, 일상생활방식 접근</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>우리는 <strong>AI·디지털 기술의 기술경제패러다임 세기</strong>를 살고 있다. 훗날 역사는 디지털 기술이 사회생활·일상·국가 간 기술 경쟁까지 바꾼 시대로 기록할 것이다(→ W03/02 TEP).</li>
+<li>휴식 직후 여담 — 최고급 GPU 대중 수출 논쟁: &quot;<strong>기술 주권, 기술 정치</strong>라는 그런 세대가 됐습니다.&quot;</li>
+</ul>
+<h3 id="c01-h-시스템-유형-비교표-w11b-p18">시스템 유형 비교표 (W11b p18)</h3>
+<figure class="slide"><img src="images/W11b/p18.jpg" alt="W11b p18" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W11b p18</figcaption></figure>
+<ul>
+<li>NIS·SIS·TIS·GIS·SSIP·BS를 한 표로. SSIP와 BS는 덜하지만, 나머지 혁신학 계보는 <strong>기술 인프라와 사회기술시스템이 어떻게 변하는지</strong>에 대한 사고가 많다.</li>
+</ul>
+<h3 id="c01-h-정책-프레임-공급에서-사용-시민으로-w11b-p19">정책 프레임: 공급에서 사용·시민으로 (W11b p19)</h3>
+<figure class="slide"><img src="images/W11b/p19.jpg" alt="W11b p19" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W11b p19</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Frame 1.0</th>
+<th>Frame 2.0</th>
+<th>Frame 3.0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>혁신 모델</td>
+<td>선형모델(Bush)</td>
+<td>혁신시스템, Quadrant(Stokes)</td>
+<td>사회기술시스템, 3차원 가치 모델</td>
+</tr>
+<tr>
+<td>목표</td>
+<td>경제 성장</td>
+<td>기업 경쟁력</td>
+<td>경제성장·삶의 질·지속가능성</td>
+</tr>
+<tr>
+<td>주요 주체</td>
+<td>연구자</td>
+<td>기업</td>
+<td><strong>시민·사용자</strong></td>
+</tr>
+<tr>
+<td>정책 초점</td>
+<td>R&amp;D, 연구자 자율</td>
+<td>시스템 실패, 상용화</td>
+<td>방향성, 실험(리빙랩), 현장적용형</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>세 프레임은 배타적이 아니라 <strong>겹쳐서 공존</strong>한다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>프레임 3.0이 딱 등장한 건 아니고, <strong>제가 하는 노력들은 아마 프레임 3.0을 좀 더 제대로 만드는 작업들</strong>…</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li><span class="tag tag-exam">시험 포인트</span><strong>교수님 본인의 작업 = Frame 3.0을 제대로 만드는 것</strong> — 교수님 자기 주장의 위치를 밝힌 대목(→ W07-1/04 보강).</li>
+</ul>
+<h3 id="c01-h-관통하는-질문-누가-빠져-있는가-w11b-p21">관통하는 질문: 누가 빠져 있는가 (W11b p21) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W11b/p21.jpg" alt="W11b p21" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W11b p21</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>이론</th>
+<th>빠진 것</th>
+<th>개념정리</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Mode 2 · Triple Helix</td>
+<td>지식을 <strong>누가 공급하는가</strong>에만 집중 (Shinn)</td>
+<td>W05-1/11–13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>NIS</td>
+<td>시민을 <strong>의제 형성자</strong>로는 다루지 않음</td>
+<td>W06/10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TIS</td>
+<td>기능 분석이 <strong>권력과 정치</strong>를 가림</td>
+<td>W08/07</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Business System</td>
+<td><strong>수요 축</strong>이 비어 있는 생산자 편향</td>
+<td>W10-1/06</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MLP</td>
+<td><strong>소비의 형성, 형평성, 시민 역량</strong>이 덜 이론화</td>
+<td>W11-1/09</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>&quot;이 빈자리를 채우려는 시도가 사회기술 전환과 시민 인식론이다.&quot;</li>
+<li>디지털이 오면서 시민에게도 수단이 생겼다:</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>이제는 공장에서 <strong>&#39;이거 만들어줘&#39; 찍어 보낼 수가 있잖아요. 이거 달라지는 거죠.</strong> 그리고 스위칭 하기도 옛날보다 쉬워졌다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li><strong>Aihwa Ong의 신자유주의적 시민권(flexible citizenship)</strong>: 돈과 능력이 있는 사람은 국가를 골라 이동하고, 그렇지 못한 사람은 잠깐 일하다 나가야 한다. 경제특구처럼 시장이 강해지며 <strong>시민권의 격차가 합법적으로</strong> 생긴다. 이런 새 질문에도 답해야 한다.</li>
+</ul>
+<h3 id="c01-h-다음-주부터-더-micro하게-w11b-p22">다음 주부터: 더 Micro하게 (W11b p22)</h3>
+<figure class="slide"><img src="images/W11b/p22.jpg" alt="W11b p22" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W11b p22</figcaption></figure>
+<ul>
+<li>11/21 비즈니스 모델 혁신(가치사슬 분석이 놓친 사용자의 역할, 디지털 전환이 비즈니스로 구현되는 방식) / 11/28 일상생활방식 접근(소비는 기술기반의 사회적 관습(Shove), 사용자 고착, 되튐 효과).</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>디지털 같은 경우는 이른바 <strong>커스터마이제이션에서 수요가 공급을 얼라이닝한다</strong>고 얘기하는데, <strong>진짜 그런가, 아니면 여전히 공급자들이 주도하는가</strong>, 그런 걸 좀 한번 들여다볼 필요가 있죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li><strong>피지컬 AI</strong>는 말은 많은데 실체가 별로 없다 → &quot;좀 더 마이크로하게 들여다보는 작업&quot;.</li>
+<li>Geels가 사회적 기능으로 가야 한다고 했지만 여전히 기술 중심이다. 진짜 쓰는 사람, 소비자 입장에서 기술 변화를 보자는 것이 <strong>일상생활방식(social practice) 접근</strong>이다(→ W11-1/02).</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c01-discussion" data-sec="c01-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><p>중간정리에서 이전 주차 개념을 다시 다룬 부분은 해당 파일에 보강했다(수업노트 W11 §2-2–§2-5):</p>
+<ul>
+<li>추격국 역량·공급·연계 정책은 수요 없이 불발 → W02-1/11</li>
+<li>지식의 공공성 = &quot;다음 탐색을 닫지 않는 것&quot;, 문제 제기 권리 → W02-2/01 (처음으로 강의에서 다뤄짐)</li>
+<li>파도형 vs 동심원형, <strong>AI 자동화와 숙련의 소멸·라이프스타일</strong> → W03/03</li>
+<li>혁신 공유지 &quot;혁신은 솔로 액트가 아닙니다&quot; → W03/12</li>
+<li>안전 vs 안심, 고준위 방폐장의 전문가 간 싸움 → W05-2/05</li>
+<li>NIS를 시민 의제 쪽으로 확장 = 교수님 의도 → W06/13</li>
+<li>SIS도 틀린 게 아니라 사회적 기능과 병행 → W07-2/01</li>
+<li>Frame 3.0 = 교수님 본인의 작업 → W07-1/04</li>
+<li>성장동력 산업 vs K-산업, 교수님 자문 프로젝트 4분면 → W09/05</li>
+<li>이날 퀴즈(약 20분, 두 문항 중 택1 또는 둘 다)는 문항 내용이 녹취에 없다(수업노트 W11 §0).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-examples" data-sec="c01-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Ong의 <em>Flexible Citizenship</em>(1999)은 다중 여권·투자 이민 등 자본에 따라 시민권이 유연해지는 현상을 다룬다(제목·연도는 원문 미확인 [확인 필요]).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-position" data-sec="c01-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W01/10 강의 지도(구조의 차이 / 변화 / 변화의 기작)에서 <strong>&#39;변화&#39;까지 끝내고 &#39;기작&#39;(BMI·SPT·MOIP)으로 넘어가는 경계</strong>.</li>
+<li>p21 표는 X34·X52(공급자 편향 비판의 계보)를 교수님이 직접 정리한 정본이다. 퀴즈 비교형 문제의 뼈대로 쓸 수 있다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-related" data-sec="c01-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>연결: <a href="W01.html#c10">W01/10 강의 지도</a> · <a href="W05-1.html#c13">W05-1/13 공급자 중심성</a> · <a href="W06.html#c10">W06/10 권력정치와 시민</a> · <a href="W08.html#c07">W08/07 TIS 비판</a> · <a href="W10-1.html#c06">W10-1/06 공급자 편향</a> · <a href="W11-1.html#c09">W11-1/09 CPS·형평성·시민</a> · <a href="W07-1.html#c04">W07-1/04 세 프레임</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c01-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Ong (1999) [확인 필요]</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W11_강의기록_261114.md §2-0</li><li>수업노트/W11_강의기록_261114.md §2-1</li><li>수업노트/W11_강의기록_261114.md §2-4 p18 비교표</li><li>수업노트/W11_강의기록_261114.md §2-5</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=synthesis">synthesis</a> · <a href="map.html?tag=course-map">course-map</a> · <a href="map.html?tag=producer-bias">producer-bias</a> · <a href="map.html?tag=demand">demand</a> · <a href="map.html?tag=citizen">citizen</a> · <a href="map.html?tag=Frame-3.0">Frame-3.0</a> · <a href="map.html?tag=flexible-citizenship">flexible-citizenship</a> · <a href="map.html?tag=Aihwa-Ong">Aihwa-Ong</a> · <a href="map.html?tag=social-practice">social-practice</a> · <a href="map.html?tag=technology-sovereignty">technology-sovereignty</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c01-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>지금까지 배운 이론들(Mode 2·TH, NIS, TIS, BS, MLP)에서 공통으로 &quot;빠져 있는 것&quot;은 무엇인가? 각 이론별로 한 가지씩 근거를 들어 서술하라. <span class="tag">서술형</span></li>
+<li>Frame 1.0·2.0·3.0의 주요 주체와 정책 초점을 비교하고, 교수님이 자기 작업을 어디에 위치시켰는지 쓰라. <span class="tag">비교형</span></li>
+<li>디지털 전환이 &quot;수요가 공급을 정렬한다&quot;는 주장을 교수님은 왜 의심하는가? 다음 진도(BMI·일상생활방식)와 연결해 서술하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W11-2&amp;c=c01">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W01.html#c10">혁신시스템 유형 3분류 — 강의 지도</a> · <a href="W05-1.html#c13">공급자 중심성 비판 (교수님의 핵심 주장)</a> · <a href="W06.html#c10">NIS의 한계 ① — 권력정치와 시민의 자리</a> · <a href="W08.html#c07">TIS의 여섯 가지 비판 — 특히 '정치의 주변화'</a> · <a href="W10-1.html#c06">공급자 편향 — 그리고 소비자도 DUI를 한다</a> · <a href="W11-1.html#c09">2023년 확장 — 소비·생산 시스템(CPS), 그리고 덜 이론화된 형평성과 시민</a> · <a href="W07-1.html#c04">혁신정책의 세 프레임 (Frame 1.0 · 2.0 · 3.0)</a> · <a href="W07-1.html#c09">세 프레임의 공존과 과학·산업·시장 역량</a> · <a href="W11-1.html#c02">사회적 기능이 분석의 출발점 — 그리고 Geels가 끝까지 가지 못한 곳</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

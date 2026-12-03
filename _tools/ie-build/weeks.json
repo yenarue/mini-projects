@@ -21,10 +21,10 @@
     "id": "W02-2",
     "date": "2026-09-12",
     "topic": "지식의 공공성 논쟁",
-    "subtitle": "자료만 배포 · 강의 미실시",
+    "subtitle": "정규 강의 없음 · 슬라이드 기반 (W11 중간정리 약 3분)",
     "source": "W02_지식의_공공성 논쟁 260912.pdf",
     "quiz": null,
-    "lectured": false
+    "lectured": true
   },
   {
     "id": "W03",
@@ -109,29 +109,56 @@
     "lectured": true
   },
   {
-    "id": "W10",
+    "id": "W10-1",
     "date": "2026-11-07",
-    "topic": "비즈니스 시스템 (BS) + 혁신과 생산의 사회시스템 (SSIP)",
-    "subtitle": "Business Systems · Social Systems of Innovation and Production",
-    "source": "W10_Biz system 혁신생태계론 261107.pdf · W10_혁신생산사회적 시스템 혁신생태계론 261107.pdf",
+    "topic": "비즈니스 시스템 (BS)",
+    "subtitle": "Business Systems · Whitley",
+    "source": "W10_Biz system 혁신생태계론 261107.pdf",
     "quiz": null,
     "lectured": true
   },
   {
-    "id": "W11",
+    "id": "W10-2",
+    "date": "2026-11-07",
+    "topic": "혁신과 생산의 사회시스템 (SSIP)",
+    "subtitle": "Social Systems of Innovation and Production · Amable",
+    "source": "W10_혁신생산사회적 시스템 혁신생태계론 261107.pdf",
+    "quiz": null,
+    "lectured": true
+  },
+  {
+    "id": "W11-1",
     "date": "2026-11-14",
     "topic": "사회기술시스템 (StS)",
-    "subtitle": "Socio-technical System · Geels의 MLP와 그 비판적 확장 + 중간정리",
-    "source": "W11_기술혁신에서 사회기술시스템 전환으로_ Geels의 MLP와 그 비판적 확장.pdf · W11_혁신생태계론_중간정리.pdf",
+    "subtitle": "Socio-technical System · Geels의 MLP와 그 비판적 확장",
+    "source": "W11_기술혁신에서 사회기술시스템 전환으로_ Geels의 MLP와 그 비판적 확장.pdf",
+    "quiz": null,
+    "lectured": true
+  },
+  {
+    "id": "W11-2",
+    "date": "2026-11-14",
+    "topic": "중간정리",
+    "subtitle": "혁신을 시스템으로 바라보는 여러 입장들 — 누가 빠져 있는가",
+    "source": "W11_혁신생태계론_중간정리.pdf",
     "quiz": 4,
     "lectured": true
   },
   {
-    "id": "W12",
+    "id": "W12-1",
     "date": "2026-11-21",
-    "topic": "비즈니스 모델 혁신 (BMI)",
-    "subtitle": "Business Model Innovation · 1부 개념과 작동 논리 / 2부 BMI와 디지털 전환",
-    "source": "W12_비즈니스 모델의 개념과 작동 논리 _ 1부.pdf · W12_비즈니스 모델 혁신과 디지털 전환 261121.pdf",
+    "topic": "비즈니스 모델 혁신 (BMI) 1부",
+    "subtitle": "Business Model · 개념과 작동 논리",
+    "source": "W12_비즈니스 모델의 개념과 작동 논리 _ 1부.pdf",
+    "quiz": null,
+    "lectured": true
+  },
+  {
+    "id": "W12-2",
+    "date": "2026-11-21",
+    "topic": "비즈니스 모델 혁신 (BMI) 2부",
+    "subtitle": "BMI와 디지털 전환",
+    "source": "W12_비즈니스 모델 혁신과 디지털 전환 261121.pdf",
     "quiz": null,
     "lectured": true
   },
@@ -141,7 +168,7 @@
     "topic": "사회적 실천으로서의 소비",
     "subtitle": "Social Practice Approach · 일상생활방식 접근",
     "source": "W13_사회적 실천으로서의 소비 1128.pdf",
-    "quiz": 5,
+    "quiz": null,
     "lectured": true
   },
   {

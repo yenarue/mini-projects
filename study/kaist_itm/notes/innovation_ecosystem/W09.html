@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="글로벌혁신시스템 (GIS) 개념 정리 12개">
+  <title>W09 · 글로벌혁신시스템 (GIS) — 혁신생태계론</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ie-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ie-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>혁신생태계론</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active">주차별 개념</a>
+    <a href="core.html">핵심 개념</a>
+    <a href="quiz.html">퀴즈</a>
+    <a href="map.html">개념 지도</a>
+    <a href="termpaper.html">텀페이퍼</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 태그 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01</a><a href="W02-1.html">W02-1</a><a href="W02-2.html">W02-2</a><a href="W03.html">W03</a><a href="W05-1.html">W05-1</a><a href="W05-2.html">W05-2</a><a href="W06.html">W06</a><a href="W07-1.html">W07-1</a><a href="W07-2.html">W07-2</a><a href="W08.html">W08</a><a href="W09.html" class="active" aria-current="page">W09</a><a href="W10-1.html">W10-1</a><a href="W10-2.html">W10-2</a><a href="W11-1.html">W11-1</a><a href="W11-2.html">W11-2</a><a href="W12-1.html">W12-1</a><a href="W12-2.html">W12-2</a><a href="W13.html">W13</a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W09 · 10/31 · 개념 12개</div>
+  <h1>글로벌혁신시스템 (GIS)</h1>
+  <p class="side-subtitle">Global Innovation System</p>
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c01" class="is-open">
+      <a href="#c01" data-concept="c01" class="active">
+        <span class="side-no">01</span>
+        <span class="side-title">GIS — 혁신시스템들을 국제적으로 결합한 틀</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c01-h-지금까지의-혁신시스템을-모은-자리-w08-p2-3" class="side-sub-h" data-anchor="c01-h-지금까지의-혁신시스템을-모은-자리-w08-p2-3">지금까지의 혁신시스템을 모은 자리 (W08 p2–3)</a></li>
+        <li><a href="#c01-h-gis가-다루는-문제-w08-p4" class="side-sub-h" data-anchor="c01-h-gis가-다루는-문제-w08-p4">GIS가 다루는 문제 (W08 p4)</a></li>
+        <li><a href="#c01-h-gis의-이론적-계보-w08-p5" class="side-sub-h" data-anchor="c01-h-gis의-이론적-계보-w08-p5">GIS의 이론적 계보 (W08 p5)</a></li>
+        <li><a href="#c01-h-교수의-정리-정태적-단면-vs-동태적-과정" class="side-sub-h" data-anchor="c01-h-교수의-정리-정태적-단면-vs-동태적-과정">교수님의 정리 — 정태적 단면 vs 동태적 과정</a></li>
+        <li><a href="#c01-h-왜-39-글로벌-39-인가-기업의-퍼스펙티브" class="side-sub-h" data-anchor="c01-h-왜-39-글로벌-39-인가-기업의-퍼스펙티브">왜 '글로벌'인가 — 기업의 퍼스펙티브</a></li>
+        <li><a href="#c01-quiz" class="side-sub-quiz" data-anchor="c01-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c02">
+      <a href="#c02" data-concept="c02">
+        <span class="side-no">02</span>
+        <span class="side-title">GIS의 네 기능, 시스템 경계, 구조적 연결</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c02-h-시스템-경계는-자원-형성-과정에서-찾는다-w08-p6" class="side-sub-h" data-anchor="c02-h-시스템-경계는-자원-형성-과정에서-찾는다-w08-p6">시스템 경계는 자원 형성 과정에서 찾는다 (W08 p6)</a></li>
+        <li><a href="#c02-h-네-가지-기능과-시스템-자원-w08-p7" class="side-sub-h" data-anchor="c02-h-네-가지-기능과-시스템-자원-w08-p7">네 가지 기능과 시스템 자원 (W08 p7)</a></li>
+        <li><a href="#c02-h-구조적-연결이-분산된-자원을-결합한다-w08-p8" class="side-sub-h" data-anchor="c02-h-구조적-연결이-분산된-자원을-결합한다-w08-p8">구조적 연결이 분산된 자원을 결합한다 (W08 p8)</a></li>
+        <li><a href="#c02-h-다중스케일-그림-헬스케어-gis-w08-p9-논문-fig-1" class="side-sub-h" data-anchor="c02-h-다중스케일-그림-헬스케어-gis-w08-p9-논문-fig-1">다중스케일 그림 — 헬스케어 GIS (W08 p9, 논문 Fig.1)</a></li>
+        <li><a href="#c02-quiz" class="side-sub-quiz" data-anchor="c02-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li>
+    <li data-item="c03">
+      <a href="#c03" data-concept="c03">
+        <span class="side-no">03</span>
+        <span class="side-title">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c03-h-두-축-w08-p10" class="side-sub-h" data-anchor="c03-h-두-축-w08-p10">두 축 (W08 p10)</a></li>
+        <li><a href="#c03-h-네-유형-w08-p11" class="side-sub-h" data-anchor="c03-h-네-유형-w08-p11">네 유형 (W08 p11)</a></li>
+        <li><a href="#c03-h-지역-밀착형의-예-조선" class="side-sub-h" data-anchor="c03-h-지역-밀착형의-예-조선">지역 밀착형의 예 — 조선</a></li>
+        <li><a href="#c03-quiz" class="side-sub-quiz" data-anchor="c03-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li>
+    <li data-item="c04">
+      <a href="#c04" data-concept="c04">
+        <span class="side-no">04</span>
+        <span class="side-title">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c04-h-논문-그림-w08-p12-fig-2" class="side-sub-h" data-anchor="c04-h-논문-그림-w08-p12-fig-2">논문 그림 (W08 p12, Fig.2)</a></li>
+        <li><a href="#c04-h-1-자유-이동형-태양광-w08-p13" class="side-sub-h" data-anchor="c04-h-1-자유-이동형-태양광-w08-p13">1) 자유 이동형 — 태양광 (W08 p13)</a></li>
+        <li><a href="#c04-h-2-시장-앵커형-ccs-w08-p14" class="side-sub-h" data-anchor="c04-h-2-시장-앵커형-ccs-w08-p14">2) 시장 앵커형 — CCS (W08 p14)</a></li>
+        <li><a href="#c04-h-3-지역-밀착형-초기-풍력-w08-p15" class="side-sub-h" data-anchor="c04-h-3-지역-밀착형-초기-풍력-w08-p15">3) 지역 밀착형 — 초기 풍력 (W08 p15)</a></li>
+        <li><a href="#c04-h-4-생산-앵커형-전기차-w08-p16" class="side-sub-h" data-anchor="c04-h-4-생산-앵커형-전기차-w08-p16">4) 생산 앵커형 — 전기차 (W08 p16)</a></li>
+        <li><a href="#c04-quiz" class="side-sub-quiz" data-anchor="c04-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c05">
+      <a href="#c05" data-concept="c05">
+        <span class="side-no">05</span>
+        <span class="side-title">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c05-h-한국-산업의-gis-배치-w08-p18" class="side-sub-h" data-anchor="c05-h-한국-산업의-gis-배치-w08-p18">한국 산업의 GIS 배치 (W08 p18)</a></li>
+        <li><a href="#c05-quiz" class="side-sub-quiz" data-anchor="c05-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c06">
+      <a href="#c06" data-concept="c06">
+        <span class="side-no">06</span>
+        <span class="side-title">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c06-h-산업-형성기-성숙기-w08-p17" class="side-sub-h" data-anchor="c06-h-산업-형성기-성숙기-w08-p17">산업 형성기 → 성숙기 (W08 p17)</a></li>
+        <li><a href="#c06-h-fig-7-사분면-위의-이동-1990-2015" class="side-sub-h" data-anchor="c06-h-fig-7-사분면-위의-이동-1990-2015">Fig.7 — 사분면 위의 이동, 1990 → 2015</a></li>
+        <li><a href="#c06-h-수업-중-제기된-두-가지-모호성" class="side-sub-h" data-anchor="c06-h-수업-중-제기된-두-가지-모호성">💭 수업 중 제기된 두 가지 모호성</a></li>
+        <li><a href="#c06-quiz" class="side-sub-quiz" data-anchor="c06-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c07">
+      <a href="#c07" data-concept="c07">
+        <span class="side-no">07</span>
+        <span class="side-title">기술 정당화가 더 구조적으로 작동한다 — 그리고 AX는 어디서 먼저 되나</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c07-h-gis의-차별점-기술-정당화" class="side-sub-h" data-anchor="c07-h-gis의-차별점-기술-정당화">GIS의 차별점 — 기술 정당화</a></li>
+        <li><a href="#c07-h-ax는-어느-산업에서-먼저-될까-w08-q16의-후속" class="side-sub-h" data-anchor="c07-h-ax는-어느-산업에서-먼저-될까-w08-q16의-후속">AX는 어느 산업에서 먼저 될까 — W08 Q16의 후속</a></li>
+        <li><a href="#c07-quiz" class="side-sub-quiz" data-anchor="c07-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c08">
+      <a href="#c08" data-concept="c08">
+        <span class="side-no">08</span>
+        <span class="side-title">기업·국가·시민사회가 기능을 함께 만든다 — 그리고 한국은 왜 국가가 나서나</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c08-h-세-행위자와-담당-기능-w08-p19" class="side-sub-h" data-anchor="c08-h-세-행위자와-담당-기능-w08-p19">세 행위자와 담당 기능 (W08 p19)</a></li>
+        <li><a href="#c08-h-한국의-맥락-산업-정책에서-r-amp-d-정책으로" class="side-sub-h" data-anchor="c08-h-한국의-맥락-산업-정책에서-r-amp-d-정책으로">한국의 맥락 — 산업 정책에서 R&amp;D 정책으로</a></li>
+        <li><a href="#c08-quiz" class="side-sub-quiz" data-anchor="c08-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c09">
+      <a href="#c09" data-concept="c09">
+        <span class="side-no">09</span>
+        <span class="side-title">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c09-h-가치-창출-vs-가치-획득-w08-p20" class="side-sub-h" data-anchor="c09-h-가치-창출-vs-가치-획득-w08-p20">가치 창출 vs 가치 획득 (W08 p20)</a></li>
+        <li><a href="#c09-h-플랫폼-오늘의-가치-획득자" class="side-sub-h" data-anchor="c09-h-플랫폼-오늘의-가치-획득자">플랫폼 — 오늘의 가치 획득자</a></li>
+        <li><a href="#c09-quiz" class="side-sub-quiz" data-anchor="c09-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c10">
+      <a href="#c10" data-concept="c10">
+        <span class="side-no">10</span>
+        <span class="side-title">개방경제의 과제 — 기술이전과 국내 역량 축적, 그리고 AI가 만드는 역량의 공백</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c10-h-무엇이-이전되고-무엇을-남기나-w08-p21" class="side-sub-h" data-anchor="c10-h-무엇이-이전되고-무엇을-남기나-w08-p21">무엇이 이전되고 무엇을 남기나 (W08 p21)</a></li>
+        <li><a href="#c10-h-싱가포르-자유-이동형에-맞춘-전략" class="side-sub-h" data-anchor="c10-h-싱가포르-자유-이동형에-맞춘-전략">싱가포르 — 자유 이동형에 맞춘 전략</a></li>
+        <li><a href="#c10-h-조선업-외국인-인력-quot-따지고-보면-고급-인력-quot" class="side-sub-h" data-anchor="c10-h-조선업-외국인-인력-quot-따지고-보면-고급-인력-quot">조선업 외국인 인력 — &quot;따지고 보면 고급 인력&quot;</a></li>
+        <li><a href="#c10-h-ai와-역량의-공백" class="side-sub-h" data-anchor="c10-h-ai와-역량의-공백">AI와 역량의 공백</a></li>
+        <li><a href="#c10-quiz" class="side-sub-quiz" data-anchor="c10-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c11">
+      <a href="#c11" data-concept="c11">
+        <span class="side-no">11</span>
+        <span class="side-title">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c11-h-유형별-정책-w08-p22" class="side-sub-h" data-anchor="c11-h-유형별-정책-w08-p22">유형별 정책 (W08 p22)</a></li>
+        <li><a href="#c11-quiz" class="side-sub-quiz" data-anchor="c11-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li>
+    <li data-item="c12">
+      <a href="#c12" data-concept="c12">
+        <span class="side-no">12</span>
+        <span class="side-title">GIS로 산업을 분석할 때 던질 질문 — &quot;우리끼리 우리나라 산업이라고 생각하지 말고&quot;</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c12-h-다섯-분석-질문-w08-p23" class="side-sub-h" data-anchor="c12-h-다섯-분석-질문-w08-p23">다섯 분석 질문 (W08 p23)</a></li>
+        <li><a href="#c12-h-마무리-관계와-과정-w08-p24" class="side-sub-h" data-anchor="c12-h-마무리-관계와-과정-w08-p24">마무리 — 관계와 과정 (W08 p24)</a></li>
+        <li><a href="#c12-h-한국의-두-숙제" class="side-sub-h" data-anchor="c12-h-한국의-두-숙제">한국의 두 숙제</a></li>
+        <li><a href="#c12-quiz" class="side-sub-quiz" data-anchor="c12-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">글로벌혁신시스템 (GIS)</h1>
+      <p class="week-meta">W09 · 2026-10-31 · Global Innovation System</p>
+      <p class="legend">본문은 강의 내용 기준입니다. <span class="tag tag-supp">보충</span> 표지는 외부 지식입니다.</p>
+    </div>
+    
+<section class="concept" id="c01">
+  <h2 class="concept-title">GIS — 혁신시스템들을 국제적으로 결합한 틀</h2>
+  <p class="concept-en">Global Innovation System (Binz &amp; Truffer 2017): combining NIS/RIS, SIS and TIS at the international scale</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 01</span>
+    <span>슬라이드 W08 p2, p3, p4, p5</span>
+    <span class="stars" title="시험 중요도 4/5 — GIS 정의와 계보 — 약 5분이지만 NIS·SIS·TIS를 묶는 마지막 칸이라 네 시스템 비교형(X39)의 축. 정태/동태 발언이 W08/02와 엇갈려 함정 포인트" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c01" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c01-definition"><h4>한 줄 정의</h4><p><strong>글로벌혁신시스템(GIS)</strong>은 혁신에 필요한 자원(지식·투자·시장·정당성)이 <strong>한 국가 안에 모여 있지 않고 국경을 넘어 형성된다</strong>는 전제에서, 그 자원들이 <strong>국제 네트워크에서 어떻게 연결되는지</strong> 분석하는 틀이다(Binz &amp; Truffer 2017). NIS/RIS의 <strong>영토적 기반</strong> + SIS의 <strong>산업 민감성</strong> + TIS의 <strong>과정과 기능</strong>을 국제적·다중스케일로 묶었다. &quot;따지고 보면 <strong>국가·지역·산업·기술 혁신시스템을 다 결합한 것</strong>.&quot;</p>
+</div>
+<div class="sec sec-analogy" id="c01-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>한국 치킨집이 해외에 진출한다고 하자. 레시피(지식)는 한국 본사에, 투자금은 해외 펀드에, 손님(시장)은 동남아에, 영업 허가와 위생 기준(정당성)은 그 나라 정부에 있다. 지금까지의 혁신시스템 이론은 &quot;<strong>한국 안</strong>에서 이것들이 잘 엮이나&quot;를 봤다면, GIS는 &quot;<strong>나라를 넘나들며</strong> 누가 이것들을 엮고, 돈은 누가 버나&quot;를 본다.</p>
+</div>
+<div class="sec sec-core" id="c01-core"><h4>핵심 내용</h4><h3 id="c01-h-지금까지의-혁신시스템을-모은-자리-w08-p2-3">지금까지의 혁신시스템을 모은 자리 (W08 p2–3)</h3>
+<figure class="slide"><img src="images/W08/p02.jpg" alt="W08 p2 GIS와 NIS/RIS·SIS·TIS" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p2 GIS와 NIS/RIS·SIS·TIS</figcaption></figure>
+<ul>
+<li>지금까지 NIS → SIS → TIS로 이어진 <strong>NIS 뿌리의 혁신시스템 접근</strong>을 봤다. GIS는 그 최신판(2017)으로, 스위스·스웨덴·네덜란드 등 <strong>북유럽 연구자들(Lundvall 계열)</strong>이 개발했다.</li>
+</ul>
+<figure class="slide"><img src="images/W08/p03.jpg" alt="W08 p3 혁신시스템의 국제화 Global Innovation System" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p3 혁신시스템의 국제화 Global Innovation System</figcaption></figure>
+<p>핵심 질문: &quot;<strong>산업 경쟁력은 국제 네트워크에서 어떻게 형성되는가</strong>&quot;</p>
+<h3 id="c01-h-gis가-다루는-문제-w08-p4">GIS가 다루는 문제 (W08 p4)</h3>
+<figure class="slide"><img src="images/W08/p04.jpg" alt="W08 p4 혁신에 필요한 자원은 한 국가의 경계 안에 모여 있지 않을 수 있다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p4 혁신에 필요한 자원은 한 국가의 경계 안에 모여 있지 않을 수 있다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>자원</th>
+<th>어디서 오나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>지식</td>
+<td>연구기관 · 기업 · 전문 커뮤니티</td>
+</tr>
+<tr>
+<td>투자</td>
+<td>기업자금 · 금융기관 · 공공재정</td>
+</tr>
+<tr>
+<td>시장</td>
+<td>수요국 · 조달기관 · 유통망</td>
+</tr>
+<tr>
+<td>정당성</td>
+<td>규제기관 · 표준기구 · 시민사회</td>
+</tr>
+</tbody></table></div>
+<p>&quot;국가와 지역은 중요하지만, 혁신의 자원과 관계는 <strong>국경을 넘어</strong> 형성된다.&quot;</p>
+<blockquote class="quote-prof quote-bare"><p>더 쉽게 얘기를 하면, <strong>우리 비즈니스를 해외로 확장하고 싶다</strong> 그랬을 때, 해외 확장이 굉장히 쉽게 될 건지 어려운 건지, <strong>지역에 투자를 많이 해야 되는지 R&amp;D 쪽에 투자를 더 해야 되는지</strong> — 이런 질문들에 대답을 해주려고 하는 게 이 프레임워크의 용도라고 할 수 있습니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c01-h-gis의-이론적-계보-w08-p5">GIS의 이론적 계보 (W08 p5) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p05.jpg" alt="W08 p5 GIS의 이론적 계보" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p5 GIS의 이론적 계보</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>출발 틀</th>
+<th>가져온 것</th>
+<th>키워드</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NIS / RIS</td>
+<td>국가·지역의 제도적 맥락과 학습 관계</td>
+<td><strong>영토적 기반</strong></td>
+</tr>
+<tr>
+<td>SIS</td>
+<td>산업별 지식기반과 혁신 방식의 차이</td>
+<td><strong>산업 민감성</strong></td>
+</tr>
+<tr>
+<td>TIS</td>
+<td>기술의 출현·확산과 혁신 기능</td>
+<td><strong>과정과 기능</strong></td>
+</tr>
+<tr>
+<td>→ <strong>GIS</strong></td>
+<td>산업별 혁신과 기능 형성을 <strong>국제적·다중스케일</strong>로 분석</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="c01-h-교수의-정리-정태적-단면-vs-동태적-과정">교수님의 정리 — 정태적 단면 vs 동태적 과정 <span class="tag tag-exam">시험 포인트</span></h3>
+<blockquote class="quote-prof quote-bare"><p>국가 혁신 시스템, 지역 혁신 시스템, 산업 혁신 시스템은 굳이 구분을 하자면 <strong>정태적</strong>인 의미, 어느 순간의 <strong>단면</strong>을 떠서 나라별로·지역별로·부문별로 차이가 어떻게 있는지 파악하는 거고, <strong>기술 혁신 시스템은 시간에 따라서 쭉 변하는 걸</strong> 보는 거. 처음에 어떻게 생겨나서 어떻게 확장이 되고 어떻게 자리를 잡는지.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>GIS는 여기서 <strong>중요한 것만 뽑아 통합</strong>했다. 뒤에서 보듯 사분면(W09/03)은 <strong>SIS에서</strong>, 사분면 위의 이동(W09/06)은 <strong>TIS에서</strong> 가져왔다.</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span><strong>주의 — W08/02와의 긴장</strong>: W08(TIS) 슬라이드(W07a p28)는 &quot;정태적·동태적의 <strong>서열이 아니다.</strong> 각 틀은 서로 다른 분석 단위에서 변화를 설명한다&quot;고 했고, 교수님도 W08에서 &quot;정태적이라는 구분은 정확하지 않다, <strong>셋 다 동태적</strong>&quot;이라고 스스로 고쳤다. W09에서는 다시 &quot;<strong>굳이 구분하자면</strong>&quot; 정태(NIS·RIS·SIS) vs 동태(TIS)로 나눴다. 모순이라기보다 <strong>강조점의 차이</strong>다: 셋 다 변화를 다루지만, <strong>주로 보는 것</strong>이 단면(차이)이냐 과정(형성·확산)이냐가 다르다. 퀴즈 답안에서는 W08 슬라이드 문장(&quot;서열이 아니라 분석 단위의 차이&quot;)을 기본으로 쓰고, 정태/동태는 &quot;굳이 나누자면&quot;이라는 단서와 함께 쓰는 게 안전하다.</p>
+<h3 id="c01-h-왜-39-글로벌-39-인가-기업의-퍼스펙티브">왜 &#39;글로벌&#39;인가 — 기업의 퍼스펙티브</h3>
+<ul>
+<li>이 계열 접근은 처음부터 <strong>기업의 퍼스펙티브</strong>다. &quot;왜 기업의 경쟁력이 차이 나느냐&quot;를 설명하려고 만든 것.</li>
+<li>그런데 <strong>기업은 글로벌하게 움직인다.</strong> 탈세계화·미중 패권 경쟁 얘기가 나와도 비즈니스는 근본적으로 <strong>글로벌라이즈드 월드</strong>에 산다(이민·난민 이동처럼 사람도 그렇다).</li>
+<li>교수님 본인도 어떤 사안을 분석할 때 <strong>GIS 프레임을 많이 쓴다</strong>고 했다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c01-discussion" data-sec="c01-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>💭 <strong>김예나의 실시간 메모 — 계보 감각</strong> (수업노트 W09 §1-14 메모): &quot;NIS → SIS, TIS → GIS&quot;. 그리고 <strong>TIS와 SIS는 위계가 아니라 병렬</strong>일 수 있다 — 배터리 같은 하나의 기술(TIS)이 자동차·전력 등 여러 산업(SIS)에 걸치기 때문.<ul>
+<li>🔗 녹취 대조: 교수님도 SIS(사분면)와 TIS(이동)를 <strong>서로 다른 축(구조 vs 과정)</strong>으로 놓고 GIS가 둘을 가져왔다고 설명했다. p5 도식도 셋을 <strong>병렬(+)</strong>로 놓는다.</li>
+</ul>
+</li>
+<li>💭 메모: &quot;정책 결정이 목적이면 오히려 <strong>NIS용 도구</strong> 아닌가?&quot; → p24 &quot;국가·지역도 <strong>GIS 안에서</strong> 분석&quot; — GIS는 NIS를 <strong>대체하지 않고</strong> 다중스케일 안에 넣는다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-examples" data-sec="c01-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>애플 아이폰</strong>: 설계는 캘리포니아, 핵심 부품은 한국·일본·대만, 조립은 중국(·인도), 판매는 전 세계. 어느 한 나라의 NIS로는 아이폰의 혁신 과정을 설명할 수 없다. GIS가 상정하는 전형적 상황이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-position" data-sec="c01-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W01/09 <strong>혁신시스템 접근법의 계보</strong>의 마지막 칸. NIS(W06) → SIS(W07-2) → TIS(W08) → <strong>GIS(W09)</strong>로, &quot;구조의 차이&quot; 계열(NIS·SIS)과 &quot;구조의 변화&quot; 계열(TIS)을 <strong>국제적 차원</strong>에서 합친다.</li>
+<li>다음 회차부터 SSIP·BS(제도의 차이) → StS(전환)로 넘어간다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-related" data-sec="c01-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz, C. &amp; Truffer, B. (2017). Global Innovation Systems—A conceptual framework for innovation dynamics in transnational contexts. <em>Research Policy</em>, 46, 1284–1298.</li>
+<li>연결: <a href="W09.html#c02">W09/02 네 기능과 구조적 연결</a> · <a href="W09.html#c03">W09/03 두 축 네 유형</a> · <a href="W08.html#c02">W08/02 NIS·SIS·TIS 비교</a> · <a href="W06.html#c01">W06/01 NIS</a> · <a href="W07-2.html#c01">W07-2/01 SIS</a> · <a href="W08.html#c01">W08/01 TIS</a> · <a href="W01.html#c09">W01/09 계보</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c01-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017) Global Innovation Systems—A conceptual framework for innovation dynamics in transnational contexts, Research Policy 46</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-1</li><li>수업노트/W09_강의기록_261031.md §1-2</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=binz-truffer">binz-truffer</a> · <a href="map.html?tag=NIS">NIS</a> · <a href="map.html?tag=RIS">RIS</a> · <a href="map.html?tag=SIS">SIS</a> · <a href="map.html?tag=TIS">TIS</a> · <a href="map.html?tag=lineage">lineage</a> · <a href="map.html?tag=multi-scalar">multi-scalar</a> · <a href="map.html?tag=globalization">globalization</a> · <a href="map.html?tag=firm-perspective">firm-perspective</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c01-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS가 NIS/RIS·SIS·TIS에서 각각 무엇을 가져와 결합했는지 설명하라. (영토적 기반 · 산업 민감성 · 과정과 기능) <span class="tag">서술형</span></li>
+<li>GIS가 등장한 문제의식(&quot;혁신 자원은 한 국가 안에 모여 있지 않다&quot;)을 네 자원(지식·투자·시장·정당성)으로 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: 교수님은 NIS·RIS·SIS를 &quot;정태적&quot;, TIS를 &quot;동태적&quot;이라 했고, W08 슬라이드는 &quot;정태 대 동태가 아니라 단위의 차이&quot;라 했다. 두 설명을 조화시켜 보라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c01">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c02">GIS의 네 기능, 시스템 경계, 구조적 연결</a> · <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c12">GIS로 산업을 분석할 때 던질 질문 — &quot;우리끼리 우리나라 산업이라고 생각하지 말고&quot;</a> · <a href="W08.html#c02">NIS · SIS · TIS — 분석 단위가 다르다</a> · <a href="W06.html#c01">NIS — 혁신을 시스템의 상호작용으로 본다</a> · <a href="W07-2.html#c01">SIS — 같은 기술 변화도 산업마다 다른 혁신으로</a> · <a href="W08.html#c01">TIS — 한 기술이 사회에 안착하는 과정을 보는 시스템</a> · <a href="W01.html#c09">혁신시스템 접근법의 계보</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c02">
+  <h2 class="concept-title">GIS의 네 기능, 시스템 경계, 구조적 연결</h2>
+  <p class="concept-en">Four functions/resources (knowledge, investment, market, legitimacy); boundaries by resource formation; structural couplings; multi-scalar GIS</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 02</span>
+    <span>슬라이드 W08 p6, p7, p8, p9</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★ 네 기능(지식·투자·시장·정당화) — 약 8분 + 후반 Q2에서 교수가 이 표로 실리콘밸리·대덕·신주를 직접 비교해 사례형 답안 구조를 시범" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c02" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c02-definition"><h4>한 줄 정의</h4><p>GIS는 TIS의 일곱 기능을 <strong>네 가지 핵심 자원 영역</strong>으로 묶는다: <strong>지식 창출 · 투자 동원 · 시장 형성 · 기술 정당화</strong>. 각 자원을 만드는 하위시스템의 <strong>경계는 행정구역으로 미리 정하지 않고</strong>, 실제로 자원이 형성되는 범위를 따라 경험적으로 찾는다. 성과는 각 자원의 질뿐 아니라 <strong>하위시스템들을 이어 붙이는 능력(구조적 연결)</strong>에 달려 있다.</p>
+</div>
+<div class="sec sec-analogy" id="c02-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>밴드를 꾸린다고 하자. 작곡가(지식)는 서울, 투자자(투자)는 싱가포르, 팬(시장)은 일본, 방송 심의·저작권(정당성)은 각 나라에 있다. 밴드가 뜨려면 각자가 뛰어난 것도 중요하지만, <strong>이 넷을 한 줄로 엮어 주는 매니저(구조적 연결)</strong>가 있어야 한다. GIS는 그 엮는 능력을 본다.</p>
+</div>
+<div class="sec sec-core" id="c02-core"><h4>핵심 내용</h4><h3 id="c02-h-시스템-경계는-자원-형성-과정에서-찾는다-w08-p6">시스템 경계는 자원 형성 과정에서 찾는다 (W08 p6)</h3>
+<figure class="slide"><img src="images/W08/p06.jpg" alt="W08 p6 시스템 경계는 자원 형성 과정에서 찾는다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p6 시스템 경계는 자원 형성 과정에서 찾는다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>수준</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>지역</td>
+<td>산업 클러스터 · 사용자 관계</td>
+</tr>
+<tr>
+<td>국가</td>
+<td>정책 · 규제 · 투자제도</td>
+</tr>
+<tr>
+<td>국제</td>
+<td>기업망 · 표준기구 · 연구망</td>
+</tr>
+<tr>
+<td>초국가</td>
+<td>전문가 공동체 · NGO · 시장망</td>
+</tr>
+</tbody></table></div>
+<p>&quot;시스템의 공간 범위는 이론으로 <strong>미리 고정하지 않고 경험적으로</strong> 확인한다.&quot;</p>
+<ul>
+<li>행정구역으로 딱 자르는 게 아니다. 예: <strong>평택–아산(천안)</strong>은 경기도와 충남으로 갈리지만 기업·대학이 몰려 사실상 <strong>같은 생활권</strong>이다.</li>
+<li>RIS는 NIS의 축소판이고, 지난주 <strong>신주·대덕 비교(W08/08)가 사실상 RIS 얘기</strong>였다.</li>
+</ul>
+<h3 id="c02-h-네-가지-기능과-시스템-자원-w08-p7">네 가지 기능과 시스템 자원 (W08 p7) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p07.jpg" alt="W08 p7 네 가지 기능과 시스템 자원" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p7 네 가지 기능과 시스템 자원</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>형성되는 자원</th>
+<th>분석 질문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>지식 창출·확산</strong></td>
+<td>지식 자원</td>
+<td>어디서 만들어지고 누구에게 확산되는가?</td>
+</tr>
+<tr>
+<td><strong>투자 동원</strong></td>
+<td>금융 자원</td>
+<td>어떤 기업·공공·금융 네트워크가 위험을 감당하는가?</td>
+</tr>
+<tr>
+<td><strong>시장 구성·접근</strong></td>
+<td>시장 자원</td>
+<td>수요·가격·표준·유통 경로가 어떻게 만들어지는가?</td>
+</tr>
+<tr>
+<td><strong>기술 정당성 획득</strong></td>
+<td>정당성 자원</td>
+<td>어떤 규제와 사회적 판단을 통해 기술이 수용되는가?</td>
+</tr>
+</tbody></table></div>
+<p>&quot;저자들은 TIS의 여러 기능을 GIS 분석에서 <strong>네 가지 핵심 자원 영역</strong>으로 묶어 다룬다.&quot;</p>
+<ul>
+<li>네 기능이 어떻게 움직이고 어떤 네트워크로 연결되는지, <strong>어떤 산업에서 어느 기능이 더 어렵고 중요한지</strong>를 따져 구분한다.</li>
+<li><strong>기술 정당화의 현재 사례</strong>: 미국에서는 데이터센터 건설 반대·일자리 감소 반대 등 AI가 사회 문제가 되고 있는데, 한국은 곳곳에 데이터센터를 짓겠다고 한다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>어떻게 보면 <strong>한국 사람들은 아직도 환호하는</strong> 부분이 있고, 물론 정부가 계속해서 유도하는 것도 있습니다만, AI라는 신기술을 사람들이 어떻게 받아들여야 될지 그걸 두고 봐야죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span>TIS 일곱 기능(W08/03)과의 대응: 기업가적 활동·지식 개발·지식 확산 → <strong>지식</strong>, 자원 동원 → <strong>투자</strong>, 시장 형성 → <strong>시장</strong>, 정당성 형성 → <strong>정당성</strong>. 탐색 방향은 여러 자원에 걸친다. GIS는 기능을 줄인 대신 <strong>어느 공간 스케일에서 형성되는가</strong>를 더했다.</p>
+<h3 id="c02-h-구조적-연결이-분산된-자원을-결합한다-w08-p8">구조적 연결이 분산된 자원을 결합한다 (W08 p8)</h3>
+<figure class="slide"><img src="images/W08/p08.jpg" alt="W08 p8 구조적 연결이 분산된 자원을 결합한다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p8 구조적 연결이 분산된 자원을 결합한다</figcaption></figure>
+<ul>
+<li>네 하위시스템(지식: 대학·기업 연구소 / 투자: 금융기관·공공재정 / 시장: 수요자·조달·유통 / 정당성: 규제·표준·시민사회)을 <strong>기업·표준기구·연구망·중개자</strong>가 잇는다.</li>
+<li>&quot;GIS의 성과는 각 자원의 질뿐 아니라 서로 다른 하위시스템을 <strong>이어 붙이는 능력</strong>에도 달려 있다.&quot;</li>
+<li>기업이 비즈니스를 하려면 네 하위시스템을 다 이어야 한다. <strong>연결이 기업 힘에 부치면 정부가, 또는 시민사회가 같이 할 수 있다</strong> — 예: 행안부가 드라이브를 건 <strong>햇빛(태양광) 마을</strong>.</li>
+</ul>
+<h3 id="c02-h-다중스케일-그림-헬스케어-gis-w08-p9-논문-fig-1">다중스케일 그림 — 헬스케어 GIS (W08 p9, 논문 Fig.1)</h3>
+<figure class="slide"><img src="images/W08/p09.jpg" alt="W08 p9 Binz &amp; Truffer Fig.1 헬스케어 GIS의 가상 구조" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p9 Binz &amp; Truffer Fig.1 헬스케어 GIS의 가상 구조</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기호</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>[kc]</strong></td>
+<td>지식 창출 (knowledge creation)</td>
+</tr>
+<tr>
+<td><strong>[im]</strong></td>
+<td>투자 동원 (investment mobilization)</td>
+</tr>
+<tr>
+<td><strong>[mf]</strong></td>
+<td>시장 형성 (market formation)</td>
+</tr>
+<tr>
+<td><strong>[le]</strong></td>
+<td>기술 정당화 (technology legitimation)</td>
+</tr>
+<tr>
+<td>MTSO / CONS / TNC / RI</td>
+<td>계측·시험·표준화 기구 / 컨설팅 펌 / 다국적 기업 / 연구소</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>NIS·RIS 위에 GIS가 있다. <strong>지역·국가·초국가·글로벌</strong> 레벨의 연결망이 만들어지며 GIS가 구성된다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>그림 읽기: 지식 창출[kc]은 <strong>국가(NIS)와 지역(RIS)</strong>에서, 투자 동원[im]은 <strong>글로벌</strong> 수준에서, 시장 형성·정당화[mf, le]는 <strong>초국가 시장 세그먼트</strong>에서 일어난다. 즉 <strong>자원마다 형성되는 스케일이 다르다</strong> — 이것이 &quot;경계를 미리 정하지 않는다&quot;의 의미다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c02-discussion" data-sec="c02-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>W09 Q2 — 실리콘밸리·대덕·신주를 네 기능으로 비교</strong> (수업노트 W09 §2 Q2): 교수님이 이 네 기능 표로 세 단지를 비교했다. 실리콘밸리는 지식(대학)·투자·시장·정당화가 <strong>모두 민간</strong>, 대덕은 <strong>시장 형성이 안 됐다</strong>, 신주는 <strong>해외 민간 시장</strong>. 전체 표와 답변은 → <a href="W08.html#c08">W08/08</a> (질문이 W08 대덕·신주 사례에 대한 것이라 그쪽에 정리).<ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>네 기능 표를 <strong>사례 비교 도구</strong>로 쓰는 법을 교수님이 직접 시범 보인 장면. 퀴즈 사례형 답안의 모범 구조다.</li>
+</ul>
+</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-examples" data-sec="c02-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>한국 바이오시밀러</strong>: 지식(국내 연구 + 해외 원천특허 만료), 투자(국내 대기업·해외 자본), 시장(유럽·미국 처방 시장), 정당성(EMA·FDA 허가)이 <strong>모두 다른 스케일</strong>에 있다. 셀트리온·삼성바이오에피스의 성장은 이 넷을 <strong>잇는 능력</strong>의 문제였다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-position" data-sec="c02-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W08 TIS의 기능 분석(W08/03–04)을 <strong>공간 스케일</strong>과 결합한 것. W06/05에서 교수님이 말한 &quot;<strong>액터는 다 있는데 네트워크가 작동 안 한다</strong>&quot;를 GIS 언어로 하면 <strong>구조적 연결의 실패</strong>다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-related" data-sec="c02-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017) Fig.1</li>
+<li>연결: <a href="W09.html#c01">W09/01 GIS</a> · <a href="W09.html#c07">W09/07 기술 정당화</a> · <a href="W09.html#c08">W09/08 기업·국가·시민사회</a> · <a href="W08.html#c03">W08/03 일곱 기능</a> · <a href="W08.html#c08">W08/08 대덕 vs 신주</a> · <a href="W06.html#c05">W06/05 기술 인프라와 네트워크</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c02-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-2</li><li>수업노트/W09_강의기록_261031.md §1-3</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=functions">functions</a> · <a href="map.html?tag=knowledge-creation">knowledge-creation</a> · <a href="map.html?tag=investment-mobilization">investment-mobilization</a> · <a href="map.html?tag=market-formation">market-formation</a> · <a href="map.html?tag=technology-legitimation">technology-legitimation</a> · <a href="map.html?tag=system-boundary">system-boundary</a> · <a href="map.html?tag=structural-coupling">structural-coupling</a> · <a href="map.html?tag=multi-scalar">multi-scalar</a> · <a href="map.html?tag=MTSO">MTSO</a> · <a href="map.html?tag=TNC">TNC</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c02-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS의 네 기능(지식 창출·투자 동원·시장 형성·기술 정당화)을 쓰고, 각 기능이 만드는 자원과 분석 질문을 설명하라. <span class="tag">서술형</span></li>
+<li>&quot;시스템 경계는 자원 형성 과정에서 찾는다&quot;는 말의 의미를 설명하라. (평택–아산, Fig.1의 자원별 스케일) <span class="tag">서술형</span></li>
+<li>사례형: 한 산업 단지(실리콘밸리·대덕·신주 등)를 네 기능으로 비교하라. <span class="tag">비교형</span></li>
+<li>비교형: TIS의 일곱 기능과 GIS의 네 기능은 어떻게 대응하며, GIS가 더한 것은 무엇인가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c02">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c01">GIS — 혁신시스템들을 국제적으로 결합한 틀</a> · <a href="W09.html#c07">기술 정당화가 더 구조적으로 작동한다 — 그리고 AX는 어디서 먼저 되나</a> · <a href="W09.html#c08">기업·국가·시민사회가 기능을 함께 만든다 — 그리고 한국은 왜 국가가 나서나</a> · <a href="W08.html#c03">TIS의 일곱 기능 — 그리고 '정당성 형성'</a> · <a href="W08.html#c08">황혜란의 대덕 vs 신주 — 같은 개발국가 출발, 다른 진화</a> · <a href="W06.html#c05">Freeman의 기술 인프라 — 액터가 아니라 네트워크</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c03">
+  <h2 class="concept-title">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</h2>
+  <p class="concept-en">Two dimensions (innovation mode: DUI–STI; valuation: customized–standardized) and four GIS types: market-anchored, footloose, spatially sticky, production-anchored</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 03</span>
+    <span>슬라이드 W08 p10, p11</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★★ 두 축 네 유형 — GIS의 핵심 도구로 이후 사례·한국 산업·이동·정책 슬라이드가 모두 이 사분면 위에서 진행. 조선 = 지역 밀착형 설명. STI/DUI 네 단위 비교형(X40)" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c03" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c03-definition"><h4>한 줄 정의</h4><p>GIS는 산업을 두 축으로 나눈다. <strong>혁신 방식</strong>(현장 학습 DUI ↔ 과학기술 STI)과 <strong>가치평가 방식</strong>(지역·사용자 맞춤화 ↔ 공통 규격 표준화). 이 둘이 만드는 네 칸이 <strong>시장 앵커형(STI+맞춤) · 자유 이동형(STI+표준) · 지역 밀착형(DUI+맞춤) · 생산 앵커형(DUI+표준)</strong>이다. 유형에 따라 <strong>산업이 국경을 얼마나 쉽게 넘는지</strong>가 달라진다. &quot;사분면은 <strong>고정 분류나 경쟁력 점수표가 아니다</strong>.&quot;</p>
+</div>
+<div class="sec sec-analogy" id="c03-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>음식으로 생각해 보자.</p>
+<ul>
+<li><strong>자유 이동형</strong>(STI+표준): <strong>콜라</strong>. 레시피만 있으면 어느 나라 공장에서나 똑같이 만들고, 전 세계에서 똑같은 맛으로 팔린다.</li>
+<li><strong>시장 앵커형</strong>(STI+맞춤): <strong>병원 급식</strong>. 영양학 지식은 세계 공통이지만 환자·병원·규정마다 메뉴를 맞춰야 한다.</li>
+<li><strong>지역 밀착형</strong>(DUI+맞춤): <strong>동네 노포 김치찌개</strong>. 할머니 손맛(암묵지)과 단골 입맛에 맞춘 것이라 다른 도시에 분점을 내면 맛이 안 난다.</li>
+<li><strong>생산 앵커형</strong>(DUI+표준): <strong>라면 공장</strong>. 제품은 표준화돼 전 세계로 팔리지만, 수율·품질을 내는 <strong>공장 현장의 노하우</strong>가 특정 지역에 쌓여 있다.</li>
+</ul>
+</div>
+<div class="sec sec-core" id="c03-core"><h4>핵심 내용</h4><h3 id="c03-h-두-축-w08-p10">두 축 (W08 p10)</h3>
+<figure class="slide"><img src="images/W08/p10.jpg" alt="W08 p10 산업 유형을 만드는 두 축" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p10 산업 유형을 만드는 두 축</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>축</th>
+<th>한쪽 끝</th>
+<th>다른 쪽 끝</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>혁신 방식</strong></td>
+<td><strong>DUI</strong> — 경험·사용·상호작용 학습</td>
+<td><strong>STI</strong> — 과학·기술 지식과 공식 R&amp;D</td>
+</tr>
+<tr>
+<td><strong>가치평가 방식</strong></td>
+<td><strong>맞춤화</strong> — 지역·사용자 맥락에 맞춰 가치 형성</td>
+<td><strong>표준화</strong> — 공통 규격과 균질한 수요로 대량시장</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>&quot;두 축은 양극 사이의 <strong>연속선</strong>이며, 산업과 <strong>가치사슬 단계</strong>에 따라 조합이 달라진다.&quot;</li>
+<li>&quot;사분면은 산업 비교를 위한 <strong>분석 틀</strong>이며, 고정 분류나 경쟁력 점수표가 아니다.&quot;</li>
+<li>이 부분은 <strong>SIS(Pavitt 계열)에서 가져온 것</strong>이다. DUI는 현장 중심, STI는 R&amp;D·대학·연구소 중심의 하이테크·지식집약.</li>
+<li><strong>가치평가 방식</strong> = 시장이 받아들이는 잣대. 맞춤화는 사안·고객·프로젝트마다 다르고, 표준화는 범용이라 <strong>규제 기준만 맞추면</strong> 된다.</li>
+</ul>
+<h3 id="c03-h-네-유형-w08-p11">네 유형 (W08 p11) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p11.jpg" alt="W08 p11 혁신 방식과 가치평가가 만드는 네 유형" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p11 혁신 방식과 가치평가가 만드는 네 유형</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>맞춤화</strong></th>
+<th><strong>표준화</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>STI</strong></td>
+<td><strong>시장 앵커형</strong> (market-anchored)<br>국제 지식망 + <strong>지역별 시장 형성</strong></td>
+<td><strong>자유 이동형</strong> (footloose)<br>지식·투자·시장 자원이 <strong>국제적으로 이동</strong></td>
+</tr>
+<tr>
+<td><strong>DUI</strong></td>
+<td><strong>지역 밀착형</strong> (spatially sticky)<br>현장 학습 + <strong>지역 제도·사용자 관계에 뿌리</strong></td>
+<td><strong>생산 앵커형</strong> (production-anchored)<br><strong>지역 생산 역량</strong> + 세계 대량시장</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>외우는 법: 이름의 <strong>&#39;앵커(닻)&#39;가 어디 내려져 있나</strong>를 보면 된다.</p>
+<ul>
+<li><p><strong>시장 앵커형</strong>: 닻이 <strong>시장(지역별 가치평가)</strong>에. 지식은 국제적이지만 팔리는 곳이 지역에 묶인다.</p>
+</li>
+<li><p><strong>생산 앵커형</strong>: 닻이 <strong>생산(현장 노하우)</strong>에. 시장은 세계적이지만 만드는 곳이 지역에 묶인다.</p>
+</li>
+<li><p><strong>지역 밀착형</strong>: 지식도 시장도 <strong>둘 다</strong> 지역에 묶인다.</p>
+</li>
+<li><p><strong>자유 이동형</strong>: 닻이 <strong>없다</strong>. 어디서든 만들고 어디로든 판다.</p>
+</li>
+<li><p>번역은 &quot;시장 안착형&quot;이라고도 하지만 교수님은 <strong>&quot;앵커형&quot;이 더 나은 표현</strong> 같다고 했다.</p>
+</li>
+</ul>
+<h3 id="c03-h-지역-밀착형의-예-조선">지역 밀착형의 예 — 조선 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>지역 밀착형은 쉽게 다른 나라로 못 넘긴다. &quot;<strong>우리나라에서 잘 된다고 다른 나라 가서도 잘 되지 않는다.</strong>&quot;</li>
+<li><strong>한화오션</strong>이 미국에서 군함을 수주해 현지 생산하려 해도 한국 조선소의 생산성을 금세 달성하기는 어렵다. 빨리 하려면 사람을 많이 데려가야 하는데 미국은 또 못 들어오게 할 것.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>지역 밀착형이라는 게 결국은 지역의 여러 가지 제도나 이런 거에 맞춰야 되는 부분도 있고, <strong>지역에 있는 일꾼들이 그만큼 중요하다는 얘기</strong>입니다. 거기에 쌓여 있는 <strong>타싯 놀리지</strong>나 이런 것들이 훨씬 중요하다는 얘기죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span>W02-1/01 <strong>암묵지</strong>가 왜 &quot;국경을 넘기 어려운 자원&quot;인지를 보여 주는 대목. 암묵지는 <strong>사람에 체화</strong>되어 있어 사람이 옮겨 가지 않으면 함께 옮겨 가지 않는다.</p>
+</div>
+<details class="sec sec-fold" id="c03-discussion" data-sec="c03-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>💭 <strong>김예나의 실시간 메모</strong> (수업노트 W09 §1-6): 분류할 때 <strong>주관적 해석이 많이 들어갈 것 같다.</strong> &quot;표준화가 잘 되었다&quot;는 게 정확히 무슨 뜻이지? → 이 문제의식은 W09/06(시점과 분석 단위에 따라 위치가 달라진다)에서 이어진다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>슬라이드 스스로 &quot;<strong>가치사슬 단계</strong>에 따라 조합이 달라진다&quot;고 적어 두었다. 같은 산업 안에서도 설계(STI)와 조립(DUI)이 다른 칸에 놓일 수 있다는 뜻이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-examples" data-sec="c03-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>와인</strong>(지역 밀착형의 교과서 사례): 떼루아(토양·기후)와 양조가의 경험, 지역 원산지 규정(AOC)이 가치를 결정한다. W07-2/07 SIS 물적 기반 사례와 같은 산업을 GIS 축으로 다시 볼 수 있다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-position" data-sec="c03-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span><strong>STI/DUI의 네 번째 단위.</strong> 기업 단위(W02-1/03 Jensen et al.) → 국가 단위(W06/07) → 산업 단위(W07-2/04) → <strong>국제 이동성 단위(W09/03)</strong>. W02에서 배운 미시 개념이 학기 내내 다른 크기로 재등장한다.</li>
+<li>이 사분면이 이후 W09/04(사례), W09/05(한국 산업), W09/06(이동), W09/11(유형별 정책)의 <strong>기본 지도</strong>다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-related" data-sec="c03-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017); Jensen et al. (2007) Forms of knowledge and modes of innovation</li>
+<li>연결: <a href="W09.html#c04">W09/04 네 사례</a> · <a href="W09.html#c05">W09/05 한국 산업 배치</a> · <a href="W09.html#c06">W09/06 유형 이동</a> · <a href="W09.html#c11">W09/11 유형별 정책</a> · <a href="W02-1.html#c03">W02-1/03 STI·DUI</a> · <a href="W07-2.html#c04">W07-2/04 산업별 DUI·STI 조합</a> · <a href="W06.html#c07">W06/07 NIS 안의 STI·DUI</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c03-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li><li>Jensen et al. (2007)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-4</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=typology">typology</a> · <a href="map.html?tag=quadrant">quadrant</a> · <a href="map.html?tag=STI">STI</a> · <a href="map.html?tag=DUI">DUI</a> · <a href="map.html?tag=customization">customization</a> · <a href="map.html?tag=standardization">standardization</a> · <a href="map.html?tag=market-anchored">market-anchored</a> · <a href="map.html?tag=footloose">footloose</a> · <a href="map.html?tag=spatially-sticky">spatially-sticky</a> · <a href="map.html?tag=production-anchored">production-anchored</a> · <a href="map.html?tag=shipbuilding">shipbuilding</a> · <a href="map.html?tag=tacit-knowledge">tacit-knowledge</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c03-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS의 두 축(혁신 방식, 가치평가 방식)을 설명하고, 이로부터 나오는 네 유형의 이름과 특징을 쓰라. <span class="tag">서술형</span></li>
+<li>조선업이 왜 &#39;지역 밀착형&#39;인지, 한화오션의 미국 진출을 예로 설명하라. <span class="tag">서술형</span></li>
+<li>&quot;사분면은 고정 분류나 경쟁력 점수표가 아니다&quot;라는 단서의 의미를 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: STI/DUI 구분이 W02(기업)·W06(국가)·W07(산업)·W09(GIS)에서 각각 어떻게 쓰였는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c03">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c04">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</a> · <a href="W09.html#c05">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</a> · <a href="W09.html#c06">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</a> · <a href="W09.html#c11">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</a> · <a href="W02-1.html#c03">STI mode vs DUI mode</a> · <a href="W07-2.html#c04">산업별 학습 방식 — DUI와 STI의 조합</a> · <a href="W06.html#c07">NIS 안의 STI·DUI 결합 — 지식이 역량이 되는 경로</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c04">
+  <h2 class="concept-title">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</h2>
+  <p class="concept-en">Four cases in Binz &amp; Truffer (2017): solar PV (footloose), CCS (market-anchored), early wind (spatially sticky), electric vehicles (production-anchored)</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 04</span>
+    <span>슬라이드 W08 p12, p13, p14, p15, p16</span>
+    <span class="stars" title="시험 중요도 4/5 — 논문 네 사례 — 약 10분으로 GIS 강의에서 가장 길었다. '결국 중국 돈 벌어주는 것' 태양광 비판과 덴마크 풍력이 TIS 사례와 비교형(X42)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c04" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c04-definition"><h4>한 줄 정의</h4><p>Binz &amp; Truffer는 네 유형을 <strong>클린테크 네 산업</strong>으로 보여 준다. <strong>태양광(PV)</strong>은 자유 이동형이라 정책으로 만든 시장의 이익이 <strong>중국으로</strong> 갔고, <strong>CCS</strong>는 시장 앵커형이라 <strong>지역의 제도·수용성</strong>이 시장 형성의 조건이며, <strong>초기 풍력</strong>은 지역 밀착형으로 <strong>덴마크 마을 공동체</strong>에서 시작했고, <strong>전기차</strong>는 생산 앵커형으로 <strong>지역 생산 기반</strong>에 STI 지식이 더해지고 있다.</p>
+</div>
+<div class="sec sec-analogy" id="c04-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>같은 &#39;친환경&#39;이라도 장사 방식이 완전히 다르다. <strong>태양광 패널</strong>은 규격품이라 제일 싸게 만드는 나라가 다 가져간다. <strong>CCS</strong>는 공장마다 붙이는 맞춤 설비라 그 지역이 받아들여야 팔린다. <strong>풍력</strong>은 처음엔 바람 부는 동네 사람들이 직접 만들어 보며 배웠다. <strong>전기차</strong>는 제품은 비슷해 보여도 공장 현장의 노하우가 경쟁력을 가른다.</p>
+</div>
+<div class="sec sec-core" id="c04-core"><h4>핵심 내용</h4><h3 id="c04-h-논문-그림-w08-p12-fig-2">논문 그림 (W08 p12, Fig.2)</h3>
+<figure class="slide"><img src="images/W08/p12.jpg" alt="W08 p12 Binz &amp; Truffer Fig.2 네 유형과 사례" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p12 Binz &amp; Truffer Fig.2 네 유형과 사례</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>사례</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>자유 이동형 (STI+표준)</td>
+<td><strong>성숙한 태양광(PV)</strong></td>
+</tr>
+<tr>
+<td>시장 앵커형 (STI+맞춤)</td>
+<td><strong>탄소 포집·저장(CCS)</strong></td>
+</tr>
+<tr>
+<td>지역 밀착형 (DUI+맞춤)</td>
+<td><strong>초기 풍력</strong></td>
+</tr>
+<tr>
+<td>생산 앵커형 (DUI+표준)</td>
+<td><strong>전기차</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="c04-h-1-자유-이동형-태양광-w08-p13">1) 자유 이동형 — 태양광 (W08 p13) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p13.jpg" alt="W08 p13 자유 이동형 GIS 태양광" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p13 자유 이동형 GIS 태양광</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>자원</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>지식</td>
+<td>특허·설계·공정 지식이 국제 네트워크로 확산</td>
+</tr>
+<tr>
+<td>투자</td>
+<td>국제 금융과 기업투자가 생산 확대를 지원</td>
+</tr>
+<tr>
+<td>시장</td>
+<td>표준화된 제품이 세계 시장에서 <strong>가격 경쟁</strong></td>
+</tr>
+<tr>
+<td>정당성</td>
+<td>국제 표준과 시험 규격이 시장 접근을 뒷받침</td>
+</tr>
+</tbody></table></div>
+<p>&quot;정책으로 만든 시장의 이익이 <strong>자국 제조사에만 남는다고 보장하기 어렵다.</strong>&quot;</p>
+<ul>
+<li>과학 집약적이지만 <strong>표준화</strong>가 많이 됐다. 지식이 공개적으로(publicly available) 많이 나와 있어, 트레이드 시크릿이나 공정에 녹은 암묵지 때문에 &quot;해도 안 되는&quot; 게 아니다. 그러면 <strong>규모의 경제와 단가 싸움</strong> → <strong>중국이 독차지</strong>했다. 한국 태양광도 처음엔 좀 있었지만 중국이 완전히 장악했다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>자유 이동형이기 때문에 얼마든지 딴 데서 만들어가지고 와서 할 수도 있습니다. 유럽의 그린 정책이 비판을 받는 게 그거잖아요. 재생에너지 비중을 높인다, 탄소중립 목표를 세우고 막 했는데, <strong>결국은 중국 돈 벌어주는 것밖에 더 되느냐.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c04-h-2-시장-앵커형-ccs-w08-p14">2) 시장 앵커형 — CCS (W08 p14)</h3>
+<figure class="slide"><img src="images/W08/p14.jpg" alt="W08 p14 시장 앵커형 GIS CCS" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p14 시장 앵커형 GIS CCS</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>국제적으로 연결되는 지식</th>
+<th>지역 맥락에 고정되는 가치평가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>지질학·화학 등 과학 기반 지식</td>
+<td>규제와 투자 전망</td>
+</tr>
+<tr>
+<td>국제 연구 컨소시엄</td>
+<td>기술의 <strong>사회적 정당성</strong></td>
+</tr>
+<tr>
+<td>IEA · IPCC 같은 국제 중개자</td>
+<td>현지 시장과 정책 수용성</td>
+</tr>
+</tbody></table></div>
+<p>&quot;국제적 기술진보만으로 사업화가 되지 않는다. <strong>지역의 제도와 사회적 수용이 시장 형성의 조건</strong>이다.&quot;</p>
+<ul>
+<li>STI이지만 CCS는 <strong>단독으로 작동하는 기술이 아니다.</strong> 탄소를 발생시키는 설비에 붙여 써야 하니 <strong>지역 맥락에 따라 가치가 달라진다.</strong></li>
+</ul>
+<h3 id="c04-h-3-지역-밀착형-초기-풍력-w08-p15">3) 지역 밀착형 — 초기 풍력 (W08 p15) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p15.jpg" alt="W08 p15 지역 밀착형 GIS 초기 풍력" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p15 지역 밀착형 GIS 초기 풍력</figcaption></figure>
+<p>현장 문제(기후·입지·농업 관행) → 공동 학습(제조사–사용자의 반복 개선) → 제도적 정착(정책·규제·지역 정당성) → 시장 확장(국제 지식망·장기 공급 관계). &quot;초기에는 <strong>지역에 축적된 경험과 제도적 지지</strong>가 선도 이점을 만들 수 있다.&quot;</p>
+<ul>
+<li><strong>덴마크</strong>에서 시작. 석유가 없어 오일쇼크를 세게 맞았고, 땅은 넓은데 사람이 적어 <strong>학교를 중심으로 커뮤니티</strong>가 형성돼 있었다. 시민사회 지도자 그룹이 2차 오일쇼크 무렵 <strong>수십 kW짜리 소형 터빈</strong>으로 시작 → 잘 되자 정부가 MW급 대형 R&amp;D를 시작했지만 초창기엔 <strong>날개가 부서지는</strong> 등 시행착오 → 결국 성공, <strong>Vestas</strong>가 세계적 기업이 된다.</li>
+<li>이후 독일(큰 시장)이 테이크오프하고, 캘리포니아 풍력 붐, 중국으로 넘어갔다. 중국은 정부 주도가 지나쳐 <strong>전력망에 연결되지도 않은 채 돌아가는 터빈</strong>도 있었다고 한다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>처음 시작은 지역 밀착형으로 시작이 되겠죠. 가치 평가도 지역에 많이 연결이 돼 있고, 기술 자체도 <strong>해봐야 아는 DUI적 학습이 굉장히 중요</strong>해서 지역 밀착형으로 시작이 됐고, 점점 확장을 하면서…</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span>W08/06(TIS 사례 2)에서 같은 덴마크·Vestas 이야기를 <strong>기능 분석</strong>으로 봤다면, 여기서는 <strong>유형과 공간</strong>으로 본다. 같은 사례가 두 틀에서 어떻게 다르게 읽히는지 비교해 두면 좋다.</p>
+<h3 id="c04-h-4-생산-앵커형-전기차-w08-p16">4) 생산 앵커형 — 전기차 (W08 p16)</h3>
+<figure class="slide"><img src="images/W08/p16.jpg" alt="W08 p16 생산 앵커형 GIS 전기차" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p16 생산 앵커형 GIS 전기차</figcaption></figure>
+<ul>
+<li>지역 생산 기반(엔지니어링 지식, 공급업체와 제조 클러스터, 현장 문제해결 역량) + 표준화된 세계시장(공통 제품 범주, 글로벌 유통, 국제 가격 경쟁).</li>
+<li>&quot;전기차·소프트웨어·자율주행 기술은 기존 DUI 기반에 <strong>STI 지식이 더해지며</strong> 산업 GIS를 재편할 수 있다.&quot; (2017년 논문 당시의 예상)</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c04-discussion" data-sec="c04-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>태양광 사례는 <strong>&quot;녹색 산업정책의 딜레마&quot;</strong>다. 수요 쪽(보조금·발전차액)으로 시장을 만들었는데 그 시장이 <strong>자유 이동형</strong>이면 이익이 가장 싼 생산국으로 간다. → W09/09(가치 창출 vs 획득)와 W09/11(유형별 정책)로 이어진다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W06/11의 &quot;중국은 태양광에 엄청나게 투자하면서 쓰레기도 엄청나게 만든다&quot;와 함께 읽으면, 같은 태양광이 <strong>역량 vs 방향</strong>(W06)과 <strong>가치 획득</strong>(W09) 두 문제를 동시에 보여 준다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-examples" data-sec="c04-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>미국 IRA(인플레이션감축법, 2022)</strong>: 전기차·배터리·태양광 보조금에 <strong>현지 생산·부품 조달 요건</strong>을 붙였다. 자유 이동형 산업에서 &quot;정책으로 만든 시장의 이익이 자국에 남지 않는&quot; 문제를 <strong>보호 요건</strong>으로 막으려 한 사례다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-position" data-sec="c04-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W09/03 사분면의 <strong>실증 사례</strong>. 다음 W09/06에서 이 네 산업이 <strong>시간에 따라 칸을 옮긴다</strong>(Fig.7)는 것을 본다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-related" data-sec="c04-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017) Fig.2</li>
+<li>연결: <a href="W09.html#c03">W09/03 두 축 네 유형</a> · <a href="W09.html#c06">W09/06 유형 이동</a> · <a href="W09.html#c09">W09/09 가치 창출 vs 획득</a> · <a href="W09.html#c11">W09/11 유형별 정책</a> · <a href="W08.html#c06">W08/06 독일 풍력과 Vestas</a> · <a href="W03.html#c12">W03/12 혁신 공유지</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c04-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-5</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=case">case</a> · <a href="map.html?tag=solar-PV">solar-PV</a> · <a href="map.html?tag=CCS">CCS</a> · <a href="map.html?tag=wind">wind</a> · <a href="map.html?tag=vestas">vestas</a> · <a href="map.html?tag=denmark">denmark</a> · <a href="map.html?tag=electric-vehicle">electric-vehicle</a> · <a href="map.html?tag=china">china</a> · <a href="map.html?tag=green-policy">green-policy</a> · <a href="map.html?tag=footloose">footloose</a> · <a href="map.html?tag=market-anchored">market-anchored</a> · <a href="map.html?tag=spatially-sticky">spatially-sticky</a> · <a href="map.html?tag=production-anchored">production-anchored</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c04-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>Binz &amp; Truffer의 네 사례(태양광·CCS·초기 풍력·전기차)를 각각 어느 유형에 놓았는지 쓰고, 그 이유를 두 축으로 설명하라. <span class="tag">서술형</span></li>
+<li>&quot;유럽의 그린 정책은 결국 중국 돈 벌어주는 것 아니냐&quot;는 비판을 GIS의 자유 이동형 개념으로 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: 덴마크 풍력·Vestas 사례를 TIS(W08/06)와 GIS(W09/04)로 각각 분석하면 무엇이 다르게 보이는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c04">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c06">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</a> · <a href="W09.html#c09">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</a> · <a href="W09.html#c11">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</a> · <a href="W08.html#c06">사례 2 — 독일 풍력터빈과 덴마크 Vestas</a> · <a href="W03.html#c12">Ostrom의 공유지와 Potts의 혁신 공유지 (Phase 0)</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c05">
+  <h2 class="concept-title">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</h2>
+  <p class="concept-en">Placing Korean growth-engine industries on the GIS quadrant</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 05</span>
+    <span>슬라이드 W08 p18</span>
+    <span class="stars" title="시험 중요도 4/5 — 한국 성장동력 산업 배치 — 교수가 직접 만든 슬라이드. 국가 지정 산업(STI)과 실제로 뜬 산업(DUI)의 대비가 W06/06·W07-2/09와 묶이는 응용 소재(X45)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c05" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c05-definition"><h4>한 줄 정의</h4><p>교수님이 직접 만든 슬라이드(p18)는 한국 산업을 GIS 사분면에 배치한다. <strong>빨간 글씨</strong>(제약·바이오, 로봇, 첨단소재)는 <strong>국가가 성장동력으로 지정했던 산업</strong>으로 STI 쪽 위 칸에, <strong>파란 글씨</strong>(화장품, K-Pop, 게임, 식품)는 DUI 쪽 아래 칸에 있다. <span class="tag tag-supp">보충</span>국가가 고른 산업과 실제로 세계로 뻗은 산업이 <strong>다른 칸</strong>에 있다는 것이 그림의 숨은 메시지다.</p>
+</div>
+<div class="sec sec-analogy" id="c05-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>학교가 &quot;이과 상위권&quot; 학생(바이오·로봇)에게 장학금을 몰아줬는데, 정작 전교에서 유명해진 건 동아리에서 춤추고 화장하고 게임하던 학생들(K-Pop·화장품·게임)이었다. 사분면에 놓아 보면 둘이 <strong>아예 다른 칸</strong>에 있다.</p>
+</div>
+<div class="sec sec-core" id="c05-core"><h4>핵심 내용</h4><h3 id="c05-h-한국-산업의-gis-배치-w08-p18">한국 산업의 GIS 배치 (W08 p18) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p18.jpg" alt="W08 p18 한국 성장동력 산업의 GIS 사분면 배치" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p18 한국 성장동력 산업의 GIS 사분면 배치</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>맞춤화</th>
+<th>표준화</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>STI</strong></td>
+<td>시장 앵커형: <strong>로봇 · 첨단소재</strong></td>
+<td>자유 이동형: <strong>제약/바이오</strong></td>
+</tr>
+<tr>
+<td><strong>DUI</strong></td>
+<td>지역 밀착형: <strong>화장품 · K-Pop</strong></td>
+<td>생산 앵커형: <strong>게임 · 식품</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>빨간 글씨는 &quot;<strong>우리나라의 성장 동력 산업으로 지정이 됐던</strong> 그런 산업들&quot;.<table class="deflist"><tbody>
+<tr><th scope="row" class="deflist-term">제약·바이오</th><td class="deflist-desc">STI가 강하면서 <strong>규격을 통과해야</strong> 하니 표준화 → 자유 이동형.</td></tr>
+<tr><th scope="row" class="deflist-term">로봇·첨단소재</th><td class="deflist-desc">STI 학습이 중요하지만 가치평가가 <strong>용도·사용자에 따라</strong> 달라지니 시장 앵커형.</td></tr>
+<tr><th scope="row" class="deflist-term">화장품·K-Pop</th><td class="deflist-desc">DUI가 강하고 맞춤화 쪽(지역 밀착형).</td></tr>
+<tr><th scope="row" class="deflist-term">게임·식품</th><td class="deflist-desc">표준화가 많이 돼 있고, 과학기술보다 DUI 쪽 지식 생성이 커서 <strong>생산 앵커형</strong>.</td></tr>
+</tbody></table>
+</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>(…) 화장품, K팝은 DUI가 강하면서 커스터마이제이션 쪽에, 그다음에 <strong>게임이나 식품은 표준화가 많이 돼 있으니까</strong> 생산 앵커형. 과학기술 혁신보다는 <strong>두잉·유징·인터랙팅</strong> 쪽에 놀리지 제너레이션이 더 크니까.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span><strong>W06/06과 함께 읽기</strong>: W06에서 교수님은 &quot;국가가 고른 성장동력보다 <strong>유저 커뮤니티가 붙은</strong> K-pop·게임·화장품이 더 컸다&quot;, &quot;<strong>BTS가 그게 될 줄 누가 알았어</strong>&quot;라고 했다. 이 슬라이드는 그 말을 <strong>그림 한 장</strong>으로 보여 준다: 국가 지정 산업(빨강)은 STI 칸, 실제로 뜬 산업(파랑)은 DUI 칸.</p>
+</div>
+<details class="sec sec-fold" id="c05-discussion" data-sec="c05-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>💭 <strong>김예나의 실시간 메모</strong> (수업노트 W09 §1-6): <strong>게임이 왜 생산 앵커형(DUI + 표준화)이지?</strong> 감이 잘 안 온다.<ul>
+<li>🔗 같은 날 후반 Q13에서 교수님은 게임을 &quot;<strong>진짜 코크리에이션</strong>, 소비자랑 같이 크는 산업&quot;이라 설명했다. DUI라는 점은 일치하지만, <strong>소비자와의 인터랙션</strong>은 오히려 맞춤화·지역 밀착 쪽 성격에 가깝다.</li>
+<li>💭 메모의 분해: <strong>게임 엔진</strong>(Unity·Unreal — 공식 R&amp;D, 전 세계 같은 규격)은 <strong>자유 이동형</strong>, 콘텐츠·라이브 운영은 DUI. 그렇다면 &quot;게임 = 생산 앵커형&quot;은 산업 전체를 뭉뚱그린 <strong>평균값</strong>일 수 있다 → <a href="W09.html#c06">W09/06</a>의 &quot;분석 단위&quot; 문제.</li>
+</ul>
+</li>
+<li>💬 동기 메모: 수업 중 띄운 장표가 업로드 자료와 달랐다. 업로드 덱에 없던 그림은 다음에 띄운 <strong>Fig.7(사분면 위의 산업 이동)</strong>이다 → W09/06.</li>
+<li><strong>W11(11/14) 중간정리 — 교수님이 최근 자문한 프로젝트</strong> (수업노트 W11 §2-4): 『산업의 추격, 추월, 추락』과 비슷한 대형 프로젝트를 한 정책연구기관(녹취 불명확, STEPI로 추정)이 진행했다. 출발 질문: &quot;<strong>왜 성장동력 산업을 지정하고 나라에서 그렇게 했는데 경쟁력이 잘 안 생기는</strong>, 딴 애들은 그냥 화장품, 게임, 케이팝, 푸드 이런 것들은 <strong>성장동력 지정하고는 상관없이 스스로 잘 컸는데 왜 그럴까</strong>.&quot; 8–9개 산업, 내년 보고서. 연구진은 STI·DUI만 썼고, 교수님은 <strong>표준화·맞춤화 축을 붙여 4분면으로 분석하라</strong>고 코멘트했다 — 이 파일의 사분면과 같은 구조. Term paper 후보(수업노트 W11 정제 노트): 성장동력 지정 산업 vs 자생 산업을 STI/DUI × 표준화/맞춤화로 비교.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-examples" data-sec="c05-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>K-뷰티의 지역 밀착성</strong>: 한국 화장품은 피부 타입·기후·유행에 맞춘 빠른 신제품(맞춤화)과, ODM 기업(코스맥스·한국콜마) 중심의 현장 제조 노하우(DUI)가 결합해 있다. 해외 브랜드도 한국 ODM에 생산을 맡기는 이유다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-position" data-sec="c05-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>GIS를 <strong>한국 산업정책 비판</strong>으로 연결하는 슬라이드. W07-1/01(한국 R&amp;D가 다 첨단기술로 쏠림)과 같은 문제의식을 GIS 언어로 보여 준다.</li>
+<li><strong>Term paper 후보</strong>(수업노트 표시): 게임 산업의 GIS 위치와 &#39;상충하는 규제&#39;(W07-2/09 Q13).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-related" data-sec="c05-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>교수님 작성 슬라이드 (Binz &amp; Truffer 2017 사분면에 한국 산업을 배치)</li>
+<li>연결: <a href="W09.html#c03">W09/03 두 축 네 유형</a> · <a href="W09.html#c06">W09/06 유형 이동</a> · <a href="W06.html#c06">W06/06 정부가 사용자가 되다 (K-pop)</a> · <a href="W07-2.html#c09">W07-2/09 사용자 공동혁신형</a> · <a href="W07-1.html#c01">W07-1/01 한국의 R&amp;D 투자</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c05-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-6</li><li>수업노트/W11_강의기록_261114.md §2-4 p14 — 중간정리: 교수 자문 프로젝트, 성장동력 vs K-산업 4분면</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=korea">korea</a> · <a href="map.html?tag=growth-engine">growth-engine</a> · <a href="map.html?tag=bio">bio</a> · <a href="map.html?tag=pharma">pharma</a> · <a href="map.html?tag=robot">robot</a> · <a href="map.html?tag=advanced-materials">advanced-materials</a> · <a href="map.html?tag=cosmetics">cosmetics</a> · <a href="map.html?tag=k-pop">k-pop</a> · <a href="map.html?tag=game">game</a> · <a href="map.html?tag=food">food</a> · <a href="map.html?tag=quadrant">quadrant</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c05-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>한국의 제약·바이오, 로봇·첨단소재, 화장품·K-Pop, 게임·식품을 GIS 사분면에 배치하고 그 근거를 쓰라. <span class="tag">서술형</span></li>
+<li>국가가 지정한 성장동력 산업과 실제로 세계로 뻗은 산업의 사분면 위치 차이가 한국 혁신정책에 주는 시사점은? <span class="tag">비교형</span></li>
+<li>비판형: 게임 산업을 하나의 칸(생산 앵커형)에 놓는 것의 한계를 논하라. (분석 단위 문제) <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c05">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c06">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</a> · <a href="W06.html#c06">정부가 사용자가 되다 — 한국 vs 라틴아메리카</a> · <a href="W07-2.html#c09">한국 산업 사례와 '사용자 공동혁신형' — 휴대폰·게임·음악재생기</a> · <a href="W07-1.html#c01">한국의 R&amp;D 투자와 산업정책에서 과학기술혁신정책으로</a> · <a href="W11-2.html#c01">중간정리 — 강의 지도와 관통하는 질문 '누가 빠져 있는가'</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c06">
+  <h2 class="concept-title">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</h2>
+  <p class="concept-en">Evolution of GIS configurations (Fig.7): types shift with standardization, dominant designs and changing knowledge bases</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 06</span>
+    <span>슬라이드 W08 p17, Fig.7 보조그림</span>
+    <span class="stars" title="시험 중요도 4/5 — 유형 이동(Fig.7) — 수업 중 띄운 별도 그림. 강의는 1분 남짓이지만 시점·분석 단위 모호성이 토론 질문·Term paper 후보로 표시됨" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c06" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c06-definition"><h4>한 줄 정의</h4><p>산업은 사분면의 한 칸에 고정되지 않는다. <strong>표준화, 지배적 설계(dominant design), 사용자 요구와 지식기반의 변화</strong>가 유형을 옮긴다. 태양광은 STI+맞춤에서 <strong>완전 표준화</strong>로, 풍력은 지역 밀착형에서 <strong>육상은 표준화·해상은 더 맞춤화</strong>로 갈라졌다. 이것이 GIS에 들어간 <strong>TIS(시간·과정) 요소</strong>다. 단 &quot;유형 이동은 <strong>자동적 단계가 아니다</strong>.&quot;</p>
+</div>
+<div class="sec sec-analogy" id="c06-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>스마트폰도 처음엔 연구소에서 실험하던 물건(STI+맞춤)이었지만 이제는 어느 공장에서나 찍어 내는 규격품(표준화)이 됐다. 반대로 같은 &#39;바람으로 전기 만들기&#39;라도 육지 풍차는 규격품이 됐고, 바다 풍차는 바다마다 조건이 달라 여전히 <strong>맞춤 공사</strong>다. 같은 산업도 <strong>나이와 갈래</strong>에 따라 사는 칸이 바뀐다.</p>
+</div>
+<div class="sec sec-core" id="c06-core"><h4>핵심 내용</h4><h3 id="c06-h-산업-형성기-성숙기-w08-p17">산업 형성기 → 성숙기 (W08 p17)</h3>
+<figure class="slide"><img src="images/W08/p17.jpg" alt="W08 p17 산업이 성장하면 GIS의 위치도 바뀐다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p17 산업이 성장하면 GIS의 위치도 바뀐다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>산업</th>
+<th>형성기</th>
+<th>성숙기</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>태양광</td>
+<td>보호된 초기 시장, 기술·생산 실험</td>
+<td><strong>표준화된 모듈</strong>, 국제 가격 경쟁</td>
+</tr>
+<tr>
+<td>풍력</td>
+<td>지역의 실험과 정책적 시장 형성</td>
+<td><strong>육상</strong>: 표준화 확대 / <strong>해상</strong>: 제도 맥락 유지</td>
+</tr>
+<tr>
+<td>전기차</td>
+<td>기존 자동차의 생산 클러스터</td>
+<td>소프트웨어·배터리 <strong>새 지식기반의 부상</strong></td>
+</tr>
+</tbody></table></div>
+<p>&quot;유형 이동은 자동적 단계가 아니다. 논문은 산업별 변화 경로를 <strong>가설로</strong> 제시한다.&quot;</p>
+<h3 id="c06-h-fig-7-사분면-위의-이동-1990-2015">Fig.7 — 사분면 위의 이동, 1990 → 2015 <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/fig7.jpg" alt="Binz &amp; Truffer 2017 Fig.7 네 클린테크 산업의 GIS 배치 변화 (수업 중 띄운 보조그림, 업로드 덱에는 없음)" loading="lazy" decoding="async" width="1137" height="598"><figcaption>Binz &amp; Truffer 2017 Fig.7 네 클린테크 산업의 GIS 배치 변화 (수업 중 띄운 보조그림, 업로드 덱에는 없음)</figcaption></figure>
+<ul>
+<li>수업 중 띄운 그림(업로드 덱에 없어 별도 파일로 받음).</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>산업</th>
+<th>1990</th>
+<th>2015</th>
+<th>교수님 설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>태양광</strong></td>
+<td>STI + 맞춤</td>
+<td>STI + <strong>표준</strong> (자유 이동형)</td>
+<td>과학 집약 + 지역 맞춤으로 시작 → <strong>아주 표준화된 제품</strong></td>
+</tr>
+<tr>
+<td><strong>CCS</strong></td>
+<td>STI 상단</td>
+<td>STI 하단 (DUI 쪽으로)</td>
+<td>처음엔 매우 과학 집약적, 점점 <strong>생산</strong> 쪽으로</td>
+</tr>
+<tr>
+<td><strong>풍력</strong></td>
+<td>DUI + 맞춤 (지역 밀착형)</td>
+<td><strong>육상</strong>: 표준 (생산 앵커형) / <strong>해상</strong>: 더 맞춤</td>
+<td>&quot;제주도 가면 다 보셨죠?&quot; 육상은 표준화, 해상은 상황 맞춤</td>
+</tr>
+<tr>
+<td><strong>자동차 → 전기차</strong></td>
+<td>DUI + 표준 (생산 앵커형)</td>
+<td>STI 쪽 + 맞춤 쪽</td>
+<td>과학 집약성이 높아지며 맞춤화 쪽으로</td>
+</tr>
+</tbody></table></div>
+<blockquote class="quote-prof quote-bare"><p>이렇게 변화한다는 걸, 또 <strong>한 곳에 있는 게 아니고 시간이 지나면서 변화할 수 있다</strong>는 걸 보여줍니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>이동의 동력은 W03/02 <strong>기술경제패러다임</strong>과 산업수명주기의 <strong>지배적 설계</strong> 개념으로 설명할 수 있다. 지배적 설계가 정해지면 표준화가 진행되고(→ 오른쪽), 새 지식기반(배터리·소프트웨어)이 들어오면 STI가 강해진다(→ 위쪽).</p>
+<h3 id="c06-h-수업-중-제기된-두-가지-모호성">💭 수업 중 제기된 두 가지 모호성 <span class="tag tag-exam">시험 포인트</span></h3>
+<p><strong>① 시점의 모호성</strong> (김예나·동기 메모, 수업노트 W09 §1-7)</p>
+<ul>
+<li>💭 <strong>싸이월드·페이스북은 대표적인 지역 밀착형 아닌가?</strong> 페이스북은 지역 밀착형의 끝판(하버드 캠퍼스 SNS)에서 시작해 점점 표준이 됐다. GPT 같은 AI 생태계도 개개인이 하던 방식이 표준화되는 중이다.</li>
+<li>💬 동기: 분류를 <strong>어느 시점에 했느냐에 따라</strong> 결과가 너무 달라진다. K-Pop도 처음엔 지역 밀착형이었는데 지금은 표준화 쪽에 가깝다.</li>
+<li>💭 → <strong>2차원 표가 아니라 시간 축까지 넣은 3차원</strong>이어야 하지 않나.</li>
+</ul>
+<p><strong>② 분석 단위의 모호성</strong> (김예나 메모, §1-14)</p>
+<ul>
+<li>💭 <strong>게임 엔진</strong>(Unity·Unreal)은 자유 이동형일 듯. 그렇다면 &quot;게임 = 생산 앵커형&quot;은 산업 평균값이다. 사분면을 <strong>산업 / 기술 / 가치사슬 단계</strong> 중 어느 단위로 그리느냐에 따라 위치가 달라진다.</li>
+<li>p10도 &quot;산업과 <strong>가치사슬 단계</strong>에 따라 조합이 달라진다&quot;고 적고 있다.</li>
+</ul>
+<p><strong>→ 해소의 실마리 — 원 논문의 목적</strong></p>
+<ul>
+<li>💬 동기가 원 논문을 찾아봄: 핵심 목적은 &quot;정부·정책입안자가 기술을 육성할 때 <strong>어디에 돈과 정책 역량을 써야 하는가</strong>&quot;였다.</li>
+<li>💭 → <strong>정책 결정 시점의 스냅샷을 찍으려고 만든 도구</strong>다. 사후 궤적 분석에 쓰기엔 변수가 크다.</li>
+<li>🔗 남는 질문: <strong>이동의 원인을 설명하는 이론은 GIS 안에 있나, 아니면 TIS(기능 동학)나 StS(전환)에서 빌려와야 하나?</strong></li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c06-discussion" data-sec="c06-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>수업노트 <strong>토론 질문 후보</strong> (실시간 메모 🎯):<ol>
+<li>GIS 사분면은 정책 결정 시점의 스냅샷인데 산업은 사분면 위를 이동한다. 정책은 <strong>현재 위치</strong>와 <strong>이동 방향</strong> 중 어디에 맞춰야 하나?</li>
+<li>유형을 옮기는 동력(표준화·지배적 설계)을 설명하는 이론은 GIS 내부에 있나, TIS·StS에서 빌려와야 하나?</li>
+<li>정책용 스냅샷으로 쓸 때 사분면을 <strong>어느 단위</strong>로 그려야 하나? (게임 산업 vs 게임 엔진)</li>
+</ol>
+</li>
+<li><strong>Term paper 후보</strong>(수업노트 표시): 사분면 위에서 산업(기업·서비스)이 <strong>어떻게 이동했는지 추적</strong>하는 케이스 — 싸이월드·페이스북, K-Pop, AI 생태계. GIS + TIS 결합 분석틀. <span class="tag tag-supp">보충</span>&quot;정책 스냅샷 도구를 사후 궤적 분석에 써도 되는가&quot;라는 <strong>방법론적 한계</strong>도 Proposal 논점이 될 수 있다.</li>
+<li>싸이월드는 같은 날 W09/09에서 교수님도 꺼냈다 — 다만 <strong>&quot;한국어가 스탠다드가 안 돼서&quot; 자유 이동형이 되지 못한 사례</strong>로.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-examples" data-sec="c06-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>해상풍력의 맞춤화</strong>: 해상풍력은 수심·해저 지반·어업권·항만 인프라에 따라 기초 구조물과 설치 방식이 달라진다. 한국에서도 어민 수용성과 인허가가 사업 속도를 좌우해, 육상보다 <strong>지역 제도와 정당성</strong>이 더 중요해졌다. Fig.7의 &quot;해상은 더 맞춤화&quot; 화살표가 이것이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-position" data-sec="c06-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>GIS가 TIS에서 <strong>시간 축</strong>을 가져온 부분(W09/01 계보). W08/02의 &quot;셋 다 동태적이다&quot;를 GIS가 그림으로 보여 준다.</li>
+<li>이동의 원인은 후반부 <strong>StS·전환론</strong>(레짐 변화)으로 이어지는 질문이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-related" data-sec="c06-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017) Fig.7</li>
+<li>연결: <a href="W09.html#c03">W09/03 두 축 네 유형</a> · <a href="W09.html#c04">W09/04 네 사례</a> · <a href="W09.html#c05">W09/05 한국 산업 배치</a> · <a href="W09.html#c11">W09/11 유형별 정책</a> · <a href="W08.html#c01">W08/01 TIS</a> · <a href="W08.html#c02">W08/02 분석 단위 비교</a> · <a href="W03.html#c02">W03/02 기술경제패러다임</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c06-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-7</li><li>수업노트/W09_강의기록_261031.md §1-12 메모, §1-14 메모</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=dynamics">dynamics</a> · <a href="map.html?tag=type-shift">type-shift</a> · <a href="map.html?tag=dominant-design">dominant-design</a> · <a href="map.html?tag=standardization">standardization</a> · <a href="map.html?tag=solar-PV">solar-PV</a> · <a href="map.html?tag=wind">wind</a> · <a href="map.html?tag=offshore-wind">offshore-wind</a> · <a href="map.html?tag=CCS">CCS</a> · <a href="map.html?tag=electric-vehicle">electric-vehicle</a> · <a href="map.html?tag=time">time</a> · <a href="map.html?tag=unit-of-analysis">unit-of-analysis</a> · <a href="map.html?tag=cyworld">cyworld</a> · <a href="map.html?tag=facebook">facebook</a> · <a href="map.html?tag=k-pop">k-pop</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c06-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>태양광·풍력·CCS·전기차가 1990년에서 2015년 사이 사분면 위에서 어떻게 이동했는지 설명하고, 이동을 이끈 요인을 쓰라. <span class="tag">서술형</span></li>
+<li>풍력이 육상과 해상으로 갈라진 이유를 GIS의 두 축으로 설명하라. <span class="tag">서술형</span></li>
+<li>비판형: GIS 사분면 분류가 <strong>시점</strong>과 <strong>분석 단위</strong>에 따라 달라진다는 비판을 사례(K-Pop, 게임 엔진 등)를 들어 논하고, 원 논문의 목적(정책 스냅샷)에 비추어 평가하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c06">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c04">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</a> · <a href="W09.html#c05">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</a> · <a href="W09.html#c11">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</a> · <a href="W08.html#c01">TIS — 한 기술이 사회에 안착하는 과정을 보는 시스템</a> · <a href="W08.html#c02">NIS · SIS · TIS — 분석 단위가 다르다</a> · <a href="W03.html#c02">기술경제패러다임(TEP)과 혁신의 네 층위</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c07">
+  <h2 class="concept-title">기술 정당화가 더 구조적으로 작동한다 — 그리고 AX는 어디서 먼저 되나</h2>
+  <p class="concept-en">Technology legitimation as GIS's distinctive function; where AI transformation (AX) comes first: data and cost reduction</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 07</span>
+    <span>슬라이드 W08 p7</span>
+    <span class="stars" title="시험 중요도 4/5 — 기술 정당화 — 교수가 GIS의 '차별점'이라고 직접 꼽았고 AX 질문(W08 Q16)의 후속 답. 정당성 계보 비교형(X41), 예나의 타다 질문(Q3)과 연결" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c07" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c07-definition"><h4>한 줄 정의</h4><p>교수님이 꼽은 GIS의 <strong>차별점은 &#39;기술 정당화(technology legitimation)&#39; 기능</strong>이다. 시장은 돈이 되면 움직이지만, <strong>지식 창출</strong>과 <strong>기술 정당화</strong>는 더 <strong>구조적으로</strong> 작동한다 — 특히 지금은 정당화가 그렇다. 같은 맥락에서 <strong>AX는 데이터로 비용을 크게 줄일 수 있는 섹터가 먼저</strong> 하고(바이오), 자율주행처럼 <strong>정당화 문제</strong>가 걸린 곳은 늦어진다.</p>
+</div>
+<div class="sec sec-analogy" id="c07-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>새 놀이기구를 만들었다. 기술(지식)도 있고, 투자자도 있고, 타고 싶은 손님(시장)도 있다. 그런데 <strong>&quot;안전한가? 동네 소음은? 누가 책임지나?&quot;</strong>라는 사회의 허락(정당화)이 없으면 문을 못 연다. 그리고 이 허락은 돈만으로는 빨리 안 나온다 — 그래서 &quot;구조적&quot;이다.</p>
+</div>
+<div class="sec sec-core" id="c07-core"><h4>핵심 내용</h4><h3 id="c07-h-gis의-차별점-기술-정당화">GIS의 차별점 — 기술 정당화 <span class="tag tag-exam">시험 포인트</span></h3>
+<blockquote class="quote-prof quote-bare"><p>다른 프레임워크보다 좀 차이가 있을 수 있는 게 <strong>테크놀로지 레지티메이션이라는 기능이 여기에 들어가 있어서</strong>, 분석할 때 이게 하나의 축을 가질 수 있죠. (…) 시장의 작동은 비즈니스가 된다고 그러면 일단은 움직이는 게 크게 어렵지 않지만, <strong>놀리지 제너레이션은 그게 만들어진 게 아니니까 더 구조적으로 작동</strong>하는 거고, 그리고 <strong>테크놀로지 레지티메이션이 오히려 더 구조적으로 현재는 작동</strong>을 하고 있는 것 같습니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>작동 방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>시장 형성·투자 동원</td>
+<td>비즈니스가 되면 <strong>비교적 쉽게</strong> 움직인다</td>
+</tr>
+<tr>
+<td>지식 창출</td>
+<td>이미 만들어진 게 아니라 <strong>축적이 필요</strong> → 구조적</td>
+</tr>
+<tr>
+<td><strong>기술 정당화</strong></td>
+<td>규제·사회적 판단 → <strong>현재 가장 구조적으로</strong> 작동</td>
+</tr>
+</tbody></table></div>
+<p>p7: 기술 정당성 획득 = &quot;<strong>어떤 규제와 사회적 판단을 통해 기술이 수용되는가?</strong>&quot;</p>
+<ul>
+<li>같은 강의 앞부분 예: 미국은 <strong>데이터센터 건설 반대·일자리 감소 반대</strong>로 AI가 사회 문제가 되는데, 한국은 &quot;<strong>아직도 환호하는</strong>&quot; 부분이 있다.</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>&quot;구조적&quot;의 뜻: 돈(투자)이나 수요(시장)는 <strong>조건이 맞으면 빨리</strong> 바뀌지만, 사회가 기술을 받아들이는 <strong>규범·제도·신뢰</strong>는 천천히, 정치적으로 바뀐다. W08/03에서 교수님이 TIS에 대해 &quot;딱 시민은 아니지만 <strong>레지티메이션까지 집어넣었다</strong>&quot;고 한 평가가, GIS에서는 아예 <strong>네 기둥 중 하나</strong>로 올라왔다.</p>
+<h3 id="c07-h-ax는-어느-산업에서-먼저-될까-w08-q16의-후속">AX는 어느 산업에서 먼저 될까 — W08 Q16의 후속 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>지난주(W08 Q16) &quot;DX·AX는 산업별로 어디가 더 잘 되나&quot;는 질문을 이 틀로 다시 짚었다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>AX를 했었을 때 <strong>데이터 가지고서 코스트를 다운시킬 수 있는 섹터가 먼저</strong> 할 거고, 근데 거기서 중요한 게 <strong>데이터가 많이 있어야 돼요. 데이터가 없는 데는 못해요.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>섹터</th>
+<th>AX 상황</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>바이오</strong></td>
+<td>지금 가장 많이 함 — <strong>신약 개발 비용을 데이터로 줄일 게 딱 보이니까</strong></td>
+</tr>
+<tr>
+<td>공정 자동화·자동차</td>
+<td>표준화가 돼 있어 하려 함</td>
+</tr>
+<tr>
+<td>피지컬 AI</td>
+<td>아직 그만큼은 아님</td>
+</tr>
+<tr>
+<td><strong>자율주행차</strong></td>
+<td><strong>기술 정당화</strong> 문제 — 지역이 받아들일지, 정말 필요한지</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span>AX 확산의 조건을 GIS 네 기능으로 다시 쓰면: <strong>지식</strong>(데이터가 있나) + <strong>시장</strong>(비용을 줄일 수요가 있나) + <strong>정당화</strong>(사회가 받아들이나). 바이오는 앞의 둘이 강하고, 자율주행은 셋째에서 막힌다.</p>
+</div>
+<details class="sec sec-fold" id="c07-discussion" data-sec="c07-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>W09 Q3(김예나 질문) — 타다</strong>: TIS 저해 메커니즘은 &#39;결핍&#39;처럼 보이는데, 타다는 수요·기업·자원이 다 있었는데도 <strong>기존 레짐의 적극적 방어</strong>에 막혔다. 교수님은 &quot;이것이 <strong>기술 정당화</strong>와 딱 맞는 얘기&quot;이며 &quot;<strong>혁신은 승자와 패자가 갈리는 정치</strong>&quot;라고 답했다. 질문이 W08 TIS 강의에 대한 것이라 전체는 → <a href="W08.html#c04">W08/04</a>.<ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>이 문답이 &quot;정당화가 더 구조적으로 작동한다&quot;의 <strong>한국 사례</strong>다. 정당화는 단순히 &quot;사람들이 몰라서&quot;가 아니라 <strong>이해관계의 충돌</strong>이기 때문에 구조적이다.</li>
+</ul>
+</li>
+<li><strong>W09 Q5·Q15 — AI 확산의 산업별 차이</strong> → <a href="W07-2.html#c11">W07-2/11</a>: &quot;AI는 <strong>데이터를 통해 힘을 발휘</strong>한다. 데이터가 안 모이거나 비용 절감 역할을 못 하면 의미가 없다.&quot;</li>
+<li>수업노트 <strong>토론 질문 후보</strong>: 교수님은 GIS의 차별점을 기술 정당화로 꼽았다. 시장 형성·투자 동원보다 정당화가 &quot;<strong>더 구조적으로</strong>&quot; 작동한다는 주장은 타당한가?</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-examples" data-sec="c07-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>로보택시의 정당화 경합</strong>: 미국 샌프란시스코에서는 Waymo·Cruise 로보택시가 상업 운행 허가를 받았지만, 2023년 Cruise 차량 사고 이후 캘리포니아 당국이 Cruise의 운행 허가를 정지했다. 기술·투자·수요가 있어도 <strong>정당성</strong>이 흔들리면 시장이 멈춘다는 예다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-position" data-sec="c07-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>정당성의 계보: W03/18 <strong>사회적 허용</strong>(McCloskey의 부르주아적 합의) → W05-1/06 <strong>강건한 지식</strong> → W08/03 <strong>TIS의 정당성 형성</strong> → <strong>W09/07 GIS의 기술 정당화</strong>. 교수님이 학기 내내 &quot;<strong>사회가 인정해야 기술이 자리 잡는다</strong>&quot;를 다른 이론으로 반복해 보여 주고 있다.</li>
+<li>W08/07의 TIS 비판 &quot;<strong>정치의 주변화</strong>&quot;에 대한 부분적 답이기도 하다. 다만 정당화는 여전히 &#39;기능&#39;으로 다뤄질 뿐, 누가 정하는가(권력)는 따로 물어야 한다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-related" data-sec="c07-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c02">W09/02 네 기능</a> · <a href="W09.html#c08">W09/08 기업·국가·시민사회</a> · <a href="W08.html#c03">W08/03 일곱 기능과 정당성</a> · <a href="W08.html#c04">W08/04 촉진·저해 메커니즘 (타다)</a> · <a href="W08.html#c07">W08/07 정치의 주변화</a> · <a href="W07-2.html#c11">W07-2/11 디지털 확산</a> · <a href="W03.html#c18">W03/18 부르주아적 합의</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c07-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-8</li><li>수업노트/W09_강의기록_261031.md §1-9</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=technology-legitimation">technology-legitimation</a> · <a href="map.html?tag=AX">AX</a> · <a href="map.html?tag=AI">AI</a> · <a href="map.html?tag=data">data</a> · <a href="map.html?tag=bio">bio</a> · <a href="map.html?tag=autonomous-vehicle">autonomous-vehicle</a> · <a href="map.html?tag=data-center">data-center</a> · <a href="map.html?tag=physical-AI">physical-AI</a> · <a href="map.html?tag=politics">politics</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c07-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>교수님이 GIS의 차별점으로 꼽은 &#39;기술 정당화&#39; 기능을 설명하고, 왜 시장 형성보다 &quot;더 구조적으로&quot; 작동한다고 했는지 쓰라. <span class="tag">서술형</span></li>
+<li>AX가 어떤 산업에서 먼저 확산되는지 GIS(또는 SIS) 관점에서 설명하라. (데이터·비용 절감·정당화) <span class="tag">서술형</span></li>
+<li>비교형: 정당성이 W03(사회적 허용), W08(TIS 정당성 형성), W09(GIS 기술 정당화)에서 각각 어떻게 다뤄졌는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c07">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c02">GIS의 네 기능, 시스템 경계, 구조적 연결</a> · <a href="W09.html#c08">기업·국가·시민사회가 기능을 함께 만든다 — 그리고 한국은 왜 국가가 나서나</a> · <a href="W08.html#c03">TIS의 일곱 기능 — 그리고 '정당성 형성'</a> · <a href="W08.html#c04">기능 진단과 촉진·저해 메커니즘</a> · <a href="W08.html#c07">TIS의 여섯 가지 비판 — 특히 '정치의 주변화'</a> · <a href="W07-2.html#c11">SIS 분석 질문과 디지털의 산업별 확산 (SIS 정리)</a> · <a href="W03.html#c18">McCloskey의 부르주아적 합의와 혁신의 사회적 허용</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c08">
+  <h2 class="concept-title">기업·국가·시민사회가 기능을 함께 만든다 — 그리고 한국은 왜 국가가 나서나</h2>
+  <p class="concept-en">Firms, the state and civil society co-produce GIS functions; Korea's shift from industrial policy to R&amp;D policy</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 08</span>
+    <span>슬라이드 W08 p19</span>
+    <span class="stars" title="시험 중요도 3/5 — 기업·국가·시민사회 — 약 3분. 시민의 세 역할과 한국의 '산업 정책 대신 R&amp;D 정책' 역사 설명이 개발국가 주제로 이어진다(X47)" aria-label="시험 중요도 3/5" role="img" data-stars="3"><span class="stars-on" aria-hidden="true">★★★</span><span class="stars-off" aria-hidden="true">★★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c08" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c08-definition"><h4>한 줄 정의</h4><p>경쟁력은 기업 혼자가 아니라 <strong>기업(지식·투자) · 국가(투자·시장) · 시민·사용자·시민사회(시장·정당성)</strong>의 활동이 상호작용하며 만들어진다. 시민은 <strong>소비자로 시장가치</strong>에, <strong>사용자로 혁신</strong>에, <strong>시민사회 행위자로 기술 정당성</strong>에 관여한다. 한국은 이 중 <strong>국가</strong>가 유독 크게 나서는데, 그 뿌리는 개발국가 산업정책 → 정보통신 정책 → <strong>IMF 이후 &quot;산업 정책 대신 R&amp;D 정책&quot;</strong>으로 이어진 흐름이다.</p>
+</div>
+<div class="sec sec-analogy" id="c08-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>마을 축제가 성공하려면 상인(기업)이 부스를 차리고, 구청(국가)이 도로를 막아 주고 허가를 내주고, 주민(시민)이 놀러 오고 &quot;시끄럽다&quot;며 반대하지 않아야 한다. 셋 중 하나만 빠져도 축제가 안 된다. 그런데 한국 축제는 유독 <strong>구청이 기획부터 섭외까지 다 하는</strong> 경우가 많다.</p>
+</div>
+<div class="sec sec-core" id="c08-core"><h4>핵심 내용</h4><h3 id="c08-h-세-행위자와-담당-기능-w08-p19">세 행위자와 담당 기능 (W08 p19) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p19.jpg" alt="W08 p19 기업·국가·시민사회가 기능을 함께 만든다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p19 기업·국가·시민사회가 기능을 함께 만든다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>행위자</th>
+<th>활동</th>
+<th>주로 맡는 기능</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>기업</strong></td>
+<td>R&amp;D와 생산투자, 제휴·라이선스, 시장진입과 브랜딩</td>
+<td>지식 · 투자</td>
+</tr>
+<tr>
+<td><strong>국가·공공기관</strong></td>
+<td>연구지원과 조달, 규제·표준, 시장조성과 정책실험</td>
+<td>투자 · 시장</td>
+</tr>
+<tr>
+<td><strong>시민·사용자·시민사회</strong></td>
+<td>사용과 소비, 수요와 문제 제기, 공론화와 기술 수용</td>
+<td><strong>시장 · 정당성</strong></td>
+</tr>
+</tbody></table></div>
+<p>&quot;시민은 <strong>소비자</strong>로 시장가치 형성에, <strong>사용자</strong>로 혁신에, <strong>시민사회 행위자</strong>로 기술 정당성에 관여한다.&quot;</p>
+<ul>
+<li>경쟁력은 기업만 한다고 되는 게 아니다. <strong>국가는 룰 세팅·프레임워크</strong>를 맡는다.</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>W06/10의 <strong>시민의 세 얼굴</strong>(시민-사용자 · 시민-소비자 · 시민-시티즌십 구성원)이 GIS의 기능과 <strong>정확히 대응</strong>한다: 사용자 → 혁신(지식), 소비자 → 시장, 시티즌십 구성원 → 정당성. 교수님이 NIS 비판에서 말한 &quot;확장할 자리&quot;를 GIS 슬라이드가 기능으로 배치했다.</p>
+<h3 id="c08-h-한국의-맥락-산업-정책에서-r-amp-d-정책으로">한국의 맥락 — 산업 정책에서 R&amp;D 정책으로 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li><strong>성장동력 R&amp;D 프로그램으로 산업을 추진하는 나라는 많지 않다.</strong> 한국은 왜 국가가 나서나:</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>시기</th>
+<th>국가의 역할</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>박정희 시대</td>
+<td><strong>개발국가 산업정책</strong> — 산업을 직접 육성</td>
+</tr>
+<tr>
+<td>노태우 ~ 김영삼</td>
+<td>이동통신사(노태우 때부터), <strong>정보통신 정책</strong>(정보 초고속망)</td>
+</tr>
+<tr>
+<td><strong>IMF 이후</strong></td>
+<td>산업을 직접 지원할 수 없으니 <strong>R&amp;D를 통해 산업을 지원</strong></td>
+</tr>
+<tr>
+<td>지금</td>
+<td>이 흐름이 이어져 <strong>국가가 나서는 구조</strong></td>
+</tr>
+</tbody></table></div>
+<blockquote class="quote-prof quote-bare"><p>그 이후로 이제 <strong>산업 정책 대신에 R&amp;D 정책을 하기 시작한</strong> 거예요. (…) IMF 터지면서 더 이상 산업을 옛날처럼 지원을 할 수가 없으니까 <strong>R&amp;D 쪽을 통해가지고 산업을 지원</strong>을 한 거죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>문제는 &quot;<strong>국가가 잘 아느냐 — 잘 모르죠.</strong>&quot; (개발국가는 학기 말에 다룰 예정)</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>이것이 W07-1/01에서 본 <strong>한국 R&amp;D 투자의 규모와 쏠림</strong>(GDP 대비 약 5%, 거의 모든 부처가 R&amp;D, 정책 무게중심이 산업정책 → 과학기술혁신정책)의 <strong>역사적 이유</strong>다. WTO 체제와 IMF 구조조정으로 직접 보조금이 막히자, 허용되는 수단인 <strong>R&amp;D 지원</strong>이 사실상의 산업정책이 됐다.</p>
+</div>
+<details class="sec sec-fold" id="c08-discussion" data-sec="c08-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>같은 강의 W09/02: &quot;연결이 <strong>기업 힘에 부치면 정부가, 또는 시민사회가</strong> 같이 할 수 있다&quot; — 행안부의 <strong>햇빛(태양광) 마을</strong>. 시민사회가 기능(시장·정당성)을 만드는 예.</li>
+<li><strong>W09 Q16</strong> — &quot;<strong>공무원 시장</strong>&quot;: 나랏돈이니 공무원이 프로그램을 세팅하고 임기 안의 성과를 따진다 → <a href="W07-1.html#c05">W07-1/05</a>. &quot;국가가 잘 아느냐&quot;의 구체적 모습.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-examples" data-sec="c08-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>CDMA 상용화(1996)</strong>: 정부(정보통신부)가 표준을 정하고, ETRI가 기술을 개발하고, 삼성·LG가 단말기와 장비를 만들고, 소비자가 세계 최초 상용 서비스의 첫 사용자가 됐다. 세 행위자의 기능 분담이 한국식으로 <strong>국가 주도</strong>로 짜인 대표 사례다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-position" data-sec="c08-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>GIS 안에 <strong>시민의 자리</strong>를 명시한 슬라이드. W03/16 · W05-1/09 · W06/10에 이어 &quot;각 이론에서 시민은 어디에 있나&quot; 비교의 GIS판이다.</li>
+<li>한국의 국가 역할은 학기 말 <strong>개발국가(Developmental State)</strong> 주제로 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-related" data-sec="c08-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c02">W09/02 네 기능</a> · <a href="W09.html#c07">W09/07 기술 정당화</a> · <a href="W07-1.html#c01">W07-1/01 한국의 R&amp;D 투자</a> · <a href="W06.html#c10">W06/10 권력정치와 시민의 자리</a> · <a href="W06.html#c06">W06/06 정부가 사용자가 되다</a> · <a href="W03.html#c17">W03/17 국가 역할의 전환</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c08-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-10</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=actors">actors</a> · <a href="map.html?tag=firm">firm</a> · <a href="map.html?tag=state">state</a> · <a href="map.html?tag=civil-society">civil-society</a> · <a href="map.html?tag=citizen">citizen</a> · <a href="map.html?tag=korea">korea</a> · <a href="map.html?tag=industrial-policy">industrial-policy</a> · <a href="map.html?tag=RD-policy">RD-policy</a> · <a href="map.html?tag=IMF">IMF</a> · <a href="map.html?tag=developmental-state">developmental-state</a> · <a href="map.html?tag=information-highway">information-highway</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c08-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS에서 기업·국가·시민사회가 각각 어떤 기능을 만드는지 쓰고, 시민의 세 역할(소비자·사용자·시민사회 행위자)을 설명하라. <span class="tag">서술형</span></li>
+<li>한국에서 국가가 R&amp;D를 통해 산업을 지원하게 된 역사적 흐름(개발국가 산업정책 → 정보통신 정책 → IMF 이후 R&amp;D 정책)을 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: W06/10 시민의 세 얼굴과 W09 p19의 시민의 세 역할을 대응시켜라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c08">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c02">GIS의 네 기능, 시스템 경계, 구조적 연결</a> · <a href="W09.html#c07">기술 정당화가 더 구조적으로 작동한다 — 그리고 AX는 어디서 먼저 되나</a> · <a href="W07-1.html#c01">한국의 R&amp;D 투자와 산업정책에서 과학기술혁신정책으로</a> · <a href="W06.html#c10">NIS의 한계 ① — 권력정치와 시민의 자리</a> · <a href="W06.html#c06">정부가 사용자가 되다 — 한국 vs 라틴아메리카</a> · <a href="W03.html#c17">국가 역할의 전환 — 지휘관에서 제도 건축가로</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c09">
+  <h2 class="concept-title">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</h2>
+  <p class="concept-en">Value creation vs value capture in GIS: platforms, standards, IP; Cyworld and the language standard; German PV support</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 09</span>
+    <span>슬라이드 W08 p20</span>
+    <span class="stars" title="시험 중요도 4/5 — 가치 창출 vs 획득 — 플랫폼·싸이월드 발언이 기억에 남고 GIS의 정치경제 축. 분배 질문의 국내/국가 간 비교형(X44)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c09" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c09-definition"><h4>한 줄 정의</h4><p>국제 네트워크에서 <strong>가치를 함께 만든다고(창출) 이익을 함께 나누는(획득) 것은 아니다.</strong> 가치는 국제 연구망·현지 생산·공공시장에서 <strong>창출</strong>되지만, <strong>핵심 설계·지식재산·표준·플랫폼·고객 관계</strong>를 쥔 쪽이 <strong>획득</strong>한다. 우리가 Claude·Gemini·GPT를 쓰면 그 가치는 다 미국으로 간다. <strong>싸이월드</strong>는 &quot;한국어가 스탠다드가 안 돼서&quot; 페이스북이 되지 못했다.</p>
+</div>
+<div class="sec sec-analogy" id="c09-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>배달앱을 생각해 보자. 음식은 식당이 만들고, 배달은 라이더가 하고, 주문은 손님이 한다 — 가치는 모두가 <strong>같이 만든다.</strong> 그런데 수수료와 데이터는 <strong>앱(플랫폼)이 가져간다.</strong> 연결의 조건(수수료율·노출 순위)을 정하는 쪽이 이익을 쥔다.</p>
+</div>
+<div class="sec sec-core" id="c09-core"><h4>핵심 내용</h4><h3 id="c09-h-가치-창출-vs-가치-획득-w08-p20">가치 창출 vs 가치 획득 (W08 p20) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p20.jpg" alt="W08 p20 글로벌 연결이 이익의 균등한 배분을 보장하지 않는다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p20 글로벌 연결이 이익의 균등한 배분을 보장하지 않는다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>가치 창출</th>
+<th>가치 획득</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>국제 연구망</td>
+<td><strong>핵심 설계와 지식재산</strong></td>
+</tr>
+<tr>
+<td>현지 생산과 사용자 경험</td>
+<td><strong>표준·플랫폼 통제</strong></td>
+</tr>
+<tr>
+<td>공공시장과 기술 정당성</td>
+<td><strong>고객 관계와 고부가 서비스</strong></td>
+</tr>
+</tbody></table></div>
+<p>세 질문:</p>
+<ol>
+<li><strong>누가 핵심 자원에 접근하는가?</strong></li>
+<li><strong>누가 연결의 조건을 정하는가?</strong></li>
+<li><strong>누가 이익과 학습 역량을 확보하는가?</strong></li>
+</ol>
+<p>&quot;논문은 <strong>독일 PV 시장지원</strong>의 성과가 독일 제조사에만 귀속되지 않고 여러 국가로 확산된 사례를 든다.&quot; — 다 <strong>중국</strong>으로 갔다(W09/04).</p>
+<h3 id="c09-h-플랫폼-오늘의-가치-획득자">플랫폼 — 오늘의 가치 획득자 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li><strong>플랫폼 사업자</strong>가 대표적이다. 우리가 Claude·Gemini·GPT를 쓰면 그 가치가 <strong>다 미국으로 몰려간다.</strong> 플랫폼 비즈니스는 사분면에 놓으면 <strong>자유 이동형</strong>.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>지금 클로드나 이런 애들은 한국에 와서 만들어도 되죠. (…) 우리 제일 처음에 <strong>싸이월드</strong> 여러분 다 아시겠지만, 그게 페이스북처럼 됐었다면 한국에서 다 했겠지. <strong>스탠다드가 영어고 한국어가 스탠다드가 안 됐기 때문에 못한</strong> 것들이요.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>핵심 논리: <strong>자유 이동형 산업에서는 어디서 만드느냐보다 &quot;누가 표준·플랫폼을 쥐느냐&quot;가 이익을 정한다.</strong> 태양광(제조 표준화 → 가장 싼 생산국)과 플랫폼(서비스 표준화 → 표준 언어·네트워크 효과를 가진 쪽)은 둘 다 자유 이동형이지만, 이익이 가는 곳이 반대다. 표준이 <strong>가격 경쟁</strong>으로 이어지면 제조국이, <strong>네트워크 효과</strong>로 이어지면 플랫폼 소유자가 가져간다.</p>
+</div>
+<details class="sec sec-fold" id="c09-discussion" data-sec="c09-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>💭 <strong>김예나의 실시간 메모와 교수님 발언이 만난 지점</strong> (수업노트 W09 §1-11): 교수님이 싸이월드를 꺼낸 시점에 메모에도 &quot;싸이월드·페이스북은 지역 밀착형으로 시작해 표준화로 넘어간 것 아닌가&quot;가 적혀 있었다. 교수님은 싸이월드를 <strong>언어 표준 때문에 자유 이동형이 되지 못한 사례</strong>로 썼다 → <a href="W09.html#c06">W09/06</a>.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W06/10 NIS 비판의 질문 &quot;<strong>혁신의 이익과 비용은 어떻게 나뉘나, 누가 역량을 얻나</strong>&quot;가 국제 차원으로 확장된 것이다. NIS가 국내 분배를 덜 다뤘다면, GIS 슬라이드는 <strong>국가 간 분배</strong>를 정면으로 묻는다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c09-examples" data-sec="c09-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>아이폰의 가치 획득</strong>: 아이폰 한 대의 부가가치 분석(Kraemer, Linden &amp; Dedrick 등)에서 조립국(중국)이 가져가는 몫은 매우 작고, 설계·브랜드·OS를 쥔 애플과 핵심 부품사(한국·일본 등)가 큰 몫을 가져간다는 연구가 잘 알려져 있다. &quot;현지 생산 = 가치 창출, 핵심 설계 = 가치 획득&quot;의 전형이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c09-position" data-sec="c09-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>GIS의 <strong>정치경제</strong> 축(p24). 혁신시스템을 &quot;얼마나 잘 연결되나&quot;에서 &quot;<strong>누가 이익을 가져가나</strong>&quot;로 옮기는 슬라이드다. 다음 W09/10(기술이전과 국내 역량)이 &quot;그렇다면 무엇을 남겨야 하나&quot;로 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c09-related" data-sec="c09-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c04">W09/04 태양광 사례</a> · <a href="W09.html#c06">W09/06 유형 이동 (싸이월드)</a> · <a href="W09.html#c10">W09/10 기술이전과 국내 역량</a> · <a href="W09.html#c12">W09/12 GIS 분석 질문</a> · <a href="W06.html#c10">W06/10 권력정치와 시민</a> · <a href="W08.html#c07">W08/07 정치의 주변화</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c09-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-11</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=value-creation">value-creation</a> · <a href="map.html?tag=value-capture">value-capture</a> · <a href="map.html?tag=platform">platform</a> · <a href="map.html?tag=standard">standard</a> · <a href="map.html?tag=IP">IP</a> · <a href="map.html?tag=cyworld">cyworld</a> · <a href="map.html?tag=facebook">facebook</a> · <a href="map.html?tag=AI-platform">AI-platform</a> · <a href="map.html?tag=german-PV">german-PV</a> · <a href="map.html?tag=distribution">distribution</a> · <a href="map.html?tag=political-economy">political-economy</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c09-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>가치 창출과 가치 획득을 구분하고, 글로벌 연결이 이익의 균등 배분을 보장하지 않는 이유를 설명하라. (독일 PV, 플랫폼) <span class="tag">서술형</span></li>
+<li>싸이월드가 페이스북이 되지 못한 이유에 대한 교수님의 설명을 GIS 관점에서 쓰라. <span class="tag">서술형</span></li>
+<li>비교형: NIS의 한계(W06/10 이익·비용 배분)와 GIS의 가치 획득 문제는 어떻게 이어지는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c09">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c04">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</a> · <a href="W09.html#c06">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</a> · <a href="W09.html#c10">개방경제의 과제 — 기술이전과 국내 역량 축적, 그리고 AI가 만드는 역량의 공백</a> · <a href="W09.html#c12">GIS로 산업을 분석할 때 던질 질문 — &quot;우리끼리 우리나라 산업이라고 생각하지 말고&quot;</a> · <a href="W06.html#c10">NIS의 한계 ① — 권력정치와 시민의 자리</a> · <a href="W08.html#c07">TIS의 여섯 가지 비판 — 특히 '정치의 주변화'</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c10">
+  <h2 class="concept-title">개방경제의 과제 — 기술이전과 국내 역량 축적, 그리고 AI가 만드는 역량의 공백</h2>
+  <p class="concept-en">Technology transfer and domestic capability accumulation in open economies; Singapore; migrant shipbuilding workers; AI and the hollowing-out of capabilities</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 10</span>
+    <span>슬라이드 W08 p21</span>
+    <span class="stars" title="시험 중요도 4/5 — 기술이전과 국내 역량 — 약 8분으로 길게 다뤘고 조선 외국인 노동자 '고급 인력', AI 역량 공백 발언이 강한 논점. 토론 질문 후보(X46)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c10" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c10-definition"><h4>한 줄 정의</h4><p>보호무역 시대에도 수요국 시장에 들어가려면 <strong>기술·생산 이전</strong>이 요구될 수 있다. 생산공정·설비·인력·공급망은 옮겨 가더라도 <strong>핵심 설계·R&amp;D·시스템 통합·표준·지재권·서비스</strong>는 국내에 남겨야 한다. &quot;이전은 현지 학습을 키우고 <strong>미래 경쟁자도 만들 수 있다.</strong>&quot; 역량은 <strong>쉽게 옮겨지지 않기 때문에</strong> 현장에서 일하는 외국인 노동자도 &quot;따지고 보면 고급 인력&quot;이고, 반대로 AI가 주니어를 대체하면 <strong>10년 뒤 그 역량을 가진 사람이 없어진다.</strong></p>
+</div>
+<div class="sec sec-analogy" id="c10-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>맛집이 해외 분점을 낸다. 주방 설비와 재료 공급망은 보내 줄 수밖에 없다(이전). 그러면 현지 직원들이 일하면서 실력이 늘고(현지 축적), 언젠가 독립해 경쟁 가게를 차릴 수도 있다. 그래서 <strong>비법 소스 레시피와 신메뉴 개발(핵심 역량)</strong>은 본점에 남긴다. 그런데 본점이 바쁘다고 막내 요리사 일을 전부 기계에 맡기면, 10년 뒤엔 <strong>소스를 만들 줄 아는 사람이 아무도 없다.</strong></p>
+</div>
+<div class="sec sec-core" id="c10-core"><h4>핵심 내용</h4><h3 id="c10-h-무엇이-이전되고-무엇을-남기나-w08-p21">무엇이 이전되고 무엇을 남기나 (W08 p21) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p21.jpg" alt="W08 p21 개방경제의 과제: 기술이전과 국내 역량 축적" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p21 개방경제의 과제: 기술이전과 국내 역량 축적</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>이전되는 것</th>
+<th>현지에 축적되는 것</th>
+<th>국내에 남길 기반</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>생산공정과 설비</td>
+<td>흡수·개량 역량</td>
+<td><strong>핵심 설계와 R&amp;D</strong></td>
+</tr>
+<tr>
+<td>기술 지식과 인력</td>
+<td>공급업체와 연구기반</td>
+<td><strong>시스템 통합 능력</strong></td>
+</tr>
+<tr>
+<td>공급망과 협력 관계</td>
+<td>사용자·시장 지식</td>
+<td><strong>표준·지식재산·서비스</strong></td>
+</tr>
+</tbody></table></div>
+<p>&quot;이전 뒤에 <strong>누가 학습하고</strong>, 가치사슬의 고부가가치 활동을 <strong>누가 확보</strong>하는가?&quot;
+&quot;이전은 현지 학습을 키우고 <strong>미래 경쟁자도 만들 수 있다.</strong> 국내 학습 기반과 핵심 역량을 어떻게 축적할지가 관건이다.&quot;</p>
+<ul>
+<li>받는 쪽 입장에선 또 얘기가 다르다. <strong>한국도 해외 기업에 R&amp;D 시설을 한국에 두라고 요구한다</strong> — 훌륭한 인력이 있다는 뜻.</li>
+<li><strong>미국과의 투자·협상</strong>도 다 여기에 들어간다. 한두 건이 아니라 <strong>장기적 의미</strong>를 생각해야 한다.</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span>한국 자신이 &quot;받는 쪽&quot;으로 성장한 나라다. W02-1/09 <strong>역방향 기술 궤적</strong>(성숙기술 흡수 → 개량 → 자체 R&amp;D)이 바로 p21 가운데 열 &quot;현지에 축적되는 것&quot;의 성공 사례이고, 그래서 한국은 이 슬라이드의 <strong>양쪽 입장</strong>을 다 안다.</p>
+<h3 id="c10-h-싱가포르-자유-이동형에-맞춘-전략">싱가포르 — 자유 이동형에 맞춘 전략</h3>
+<ul>
+<li><strong>바이오·제약 메카</strong>를 전략적으로 선택. 금융 투자 동원이 잘 되고, 표준을 만들 수 있고, STI 집약적인 <strong>자유 이동형 산업</strong>에 맞는 강점을 살렸다.</li>
+<li>비자도 등급이 다르다(박사급 vs 가사도우미·일용직).</li>
+</ul>
+<h3 id="c10-h-조선업-외국인-인력-quot-따지고-보면-고급-인력-quot">조선업 외국인 인력 — &quot;따지고 보면 고급 인력&quot; <span class="tag tag-exam">시험 포인트</span></h3>
+<blockquote class="quote-prof quote-bare"><p>그런 사람들은 고급 인력입니다. 진짜 거기서 거친 일을 하지만 따지고 보면 고급이 되는 거예요. 왜냐하면 <strong>그 캐파가 쉽게 옮겨지지가 않기 때문에</strong>, 그 사람들이 거기 일하면 일할수록 더 고급 인력이 되는 거죠. <strong>그 생각을 잘 해봐야 돼요.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>산업적으로 어떤 의미인지 분석하는 것과 사회 구성원으로서 어떻게 대할지는 다르지만, <strong>쉽게 대응하면 안 된다.</strong></li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>조선은 <strong>지역 밀착형</strong>(W09/03)이다. 지역 밀착형에서 역량은 <strong>현장 사람에게 체화된 암묵지</strong>이므로, 현장에서 오래 일한 사람은 &quot;단순 노동력&quot;이 아니라 <strong>옮기기 어려운 핵심 자원</strong>이 된다. 이주 노동 정책을 GIS의 역량 축적 관점에서 다시 보라는 주장이다.</p>
+<h3 id="c10-h-ai와-역량의-공백">AI와 역량의 공백 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>중국은 산업 관련 AI 모델을 계속 <strong>오픈</strong>하며 시스템을 장악하려 한다. 사람들이 하던 일이 점점 대체된다.</li>
+<li>GPS가 지도 보는 능력을 대체했듯 AI는 <strong>케이퍼빌리티를 대체</strong>한다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>AI가 인텔리전스인지 아닌지는 논란이 있어요. 그러나 <strong>적어도 케이퍼빌리티는 확실하다.</strong> 근데 그것이 갖는 <strong>플립사이드는, 그걸 쓰면 쓸수록 사람들의 역량이 사라지는</strong> 거죠. (…) 주니어 레벨의 근로자들을 대체한다고 치면, 10년 지난 후에는 <strong>그런 역량을 가진 사람이 없어요.</strong> 현재 역량을 가진 사람이 다 은퇴했을 거고.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>이 얘기는 논문에는 빠져 있지만, 나중에 <strong>비즈니스 모델</strong>을 다룰 때 더 자세히 하겠다고 했다.</li>
+</ul>
+<p class="supp"><span class="tag tag-supp">보충</span>p21의 &quot;국내에 남길 기반&quot;은 <strong>설계·R&amp;D·통합 능력</strong>인데, 이 능력은 주니어 시절의 현장 경험을 거쳐 길러진다. AI가 주니어 단계를 없애면 <strong>&quot;국내에 남길 기반&quot;을 키우는 사다리 자체가 사라진다.</strong> 기술이전의 문제(해외로 빠져나감)와 AI 대체의 문제(사람에게서 빠져나감)가 같은 구조다.</p>
+</div>
+<details class="sec sec-fold" id="c10-discussion" data-sec="c10-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>수업노트 <strong>토론 질문 후보</strong>: AI가 주니어 역량을 대체하면 10년 뒤 생기는 <strong>역량의 공백</strong>을 GIS의 &quot;가치 획득·국내 역량 축적&quot; 논리로 어떻게 다룰 수 있나?</li>
+<li><strong>W07-2/10과 같은 원칙</strong>: W07 Q2에서 교수님은 &quot;<strong>뭘 넘겨야 될지, 뭘 남겨야 될지</strong>&quot;, &quot;기술 단위까지 내려가서&quot; 판단하라고 했다. p21이 그 판단을 <strong>표 한 장</strong>으로 정리한 것이다 → <a href="W07-2.html#c10">W07-2/10</a>.</li>
+<li><strong>W09 Q14 — 기반 산업의 기술안보</strong> → <a href="W07-2.html#c10">W07-2/10</a>: 공급망에서 어디가 빠지면 타격받는지 <strong>정부가 모니터링</strong>해야.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c10-examples" data-sec="c10-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>중국 고속철의 기술이전</strong>: 2000년대 중국은 자국 시장 접근 조건으로 일본·독일·프랑스 기업에 기술이전을 요구했고, 이를 흡수·개량해 자국 기업(CRRC)이 세계 시장에서 이전해 준 기업들과 경쟁하게 됐다. p21의 &quot;이전은 <strong>미래 경쟁자</strong>도 만들 수 있다&quot;의 대표 사례로 자주 거론된다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c10-position" data-sec="c10-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W09/09(누가 이익을 가져가나)의 <strong>처방 쪽</strong> 질문: 그렇다면 무엇을 지켜야 하나. W06/07의 <strong>흡수역량</strong>, W02-1/01 <strong>암묵지</strong>가 국제 정치경제 맥락에서 다시 쓰인다.</li>
+<li>AI 역량 공백 논의는 이후 <strong>BMI(비즈니스 모델 혁신)</strong> 주차로 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c10-related" data-sec="c10-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c09">W09/09 가치 창출 vs 획득</a> · <a href="W09.html#c11">W09/11 유형별 정책</a> · <a href="W09.html#c12">W09/12 한국의 과제 (한화오션)</a> · <a href="W07-2.html#c10">W07-2/10 기술 안보</a> · <a href="W06.html#c07">W06/07 흡수역량</a> · <a href="W02-1.html#c01">W02-1/01 암묵지</a> · <a href="W02-1.html#c09">W02-1/09 역방향 기술궤적</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c10-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-12</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=technology-transfer">technology-transfer</a> · <a href="map.html?tag=capability">capability</a> · <a href="map.html?tag=absorptive-capacity">absorptive-capacity</a> · <a href="map.html?tag=singapore">singapore</a> · <a href="map.html?tag=shipbuilding">shipbuilding</a> · <a href="map.html?tag=migrant-workers">migrant-workers</a> · <a href="map.html?tag=tacit-knowledge">tacit-knowledge</a> · <a href="map.html?tag=AI">AI</a> · <a href="map.html?tag=junior-replacement">junior-replacement</a> · <a href="map.html?tag=capability-gap">capability-gap</a> · <a href="map.html?tag=US-negotiation">US-negotiation</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c10-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>개방경제에서 기술이전 시 &#39;이전되는 것 / 현지에 축적되는 것 / 국내에 남길 기반&#39;을 구분하고, &quot;이전은 미래 경쟁자도 만든다&quot;의 의미를 설명하라. <span class="tag">서술형</span></li>
+<li>교수님이 조선업 외국인 노동자를 &quot;고급 인력&quot;이라고 한 이유를 GIS(지역 밀착형·암묵지) 관점에서 쓰라. <span class="tag">서술형</span></li>
+<li>AI가 &quot;케이퍼빌리티를 대체&quot;할 때 생기는 역량 공백 문제를 설명하고, 국내 역량 축적 논리와 연결하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c10">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c09">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</a> · <a href="W09.html#c11">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</a> · <a href="W09.html#c12">GIS로 산업을 분석할 때 던질 질문 — &quot;우리끼리 우리나라 산업이라고 생각하지 말고&quot;</a> · <a href="W07-2.html#c10">대량생산 산업 사례와 기술 안보 — DRAM·자동차·철강·제약</a> · <a href="W06.html#c07">NIS 안의 STI·DUI 결합 — 지식이 역량이 되는 경로</a> · <a href="W02-1.html#c01">지식의 속성 — 암묵지와 형식지</a> · <a href="W02-1.html#c09">후발국의 역방향 기술 궤적</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c11">
+  <h2 class="concept-title">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</h2>
+  <p class="concept-en">Policy tailored to GIS type: footloose, market-anchored, spatially sticky, production-anchored; international coordination failures</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 11</span>
+    <span>슬라이드 W08 p22</span>
+    <span class="stars" title="시험 중요도 4/5 — 유형별 정책 — 표 자체가 출제형이고 교수가 '이게 혁신생태계론'이라며 수업의 목적과 연결. SIS의 산업별 정책 함의와 비교형" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c11" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c11-definition"><h4>한 줄 정의</h4><p>국내 지원의 효과와 국제적 파급은 <strong>유형별로 다르게</strong> 나타나므로 정책도 유형에 맞춰야 한다. <strong>자유 이동형</strong>은 국제 표준·무역망 활용 + 국내 연구·생산 역량, <strong>시장 앵커형</strong>은 공공 실증·선도시장, <strong>지역 밀착형</strong>은 인내 자본·틈새시장의 현장 학습, <strong>생산 앵커형</strong>은 지역 클러스터 + 국제 지식망·수출시장 연결. 조정되지 않으면 <strong>보조금 경쟁·과잉설비·무역갈등</strong> 같은 국제적 조정 실패가 생긴다.</p>
+</div>
+<div class="sec sec-analogy" id="c11-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>같은 &quot;식물 키우기&quot;라도 처방이 다르다. 선인장(자유 이동형)은 어디 둬도 잘 자라니 <strong>좋은 화분과 유통</strong>만 챙기면 되고, 난초(시장 앵커형)는 <strong>그 집 환경에 맞춰</strong> 길들여야 하고, 텃밭 작물(지역 밀착형)은 <strong>그 땅에서 오래 가꿔야</strong> 하고, 비닐하우스 딸기(생산 앵커형)는 <strong>하우스 노하우</strong>를 지키며 전국으로 팔아야 한다. 모든 식물에 같은 비료를 주면 안 된다.</p>
+</div>
+<div class="sec sec-core" id="c11-core"><h4>핵심 내용</h4><h3 id="c11-h-유형별-정책-w08-p22">유형별 정책 (W08 p22) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p22.jpg" alt="W08 p22 정책은 산업 GIS의 구조에 맞춰 설계한다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p22 정책은 산업 GIS의 구조에 맞춰 설계한다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>정책 방향</th>
+<th>교수님 보충</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>자유 이동형</strong></td>
+<td>국제 표준·무역망을 활용하면서 <strong>국내 연구·생산 역량</strong> 강화</td>
+<td>싱가포르의 입장. 약점은 <strong>무역이 막히면 곤란</strong></td>
+</tr>
+<tr>
+<td><strong>시장 앵커형</strong></td>
+<td><strong>공공 실증과 선도시장</strong>을 통해 현지 가치평가와 정당성 형성</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>지역 밀착형</strong></td>
+<td><strong>환자(인내) 자본과 틈새시장</strong>에서 사용자·생산자의 <strong>현장 학습</strong> 지원</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>생산 앵커형</strong></td>
+<td><strong>지역 클러스터</strong> 강화 + 국제 지식망·수출시장과 연결</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>&quot;정책이 조정되지 않으면 <strong>보조금 경쟁, 과잉설비, 무역갈등</strong> 같은 국제적 조정 실패가 나타날 수 있다.&quot;</p>
+<ul>
+<li><strong>자유 이동형의 약점</strong>: 제조업이 없으니 무역이 막히면 곤란해진다. 기술이 삶 속에 자리 잡을수록 <strong>안보 문제</strong>와 연결된다 — <strong>소부장</strong>처럼 하나가 빠지면 기능이 멈춘다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>이게 저희 수업의 혁신 시스템론, 혁신 생태계론이 되는데, <strong>전체 산업 체계랄까 지식 체계가 흘러가는 것 속에서 그 특성들을 파악을 하면서 비즈니스를 어떻게 할지</strong>, 비즈니스 전략을 어떻게 해야 될지 그 고민을 지금 저희가 하고 있습니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>처방의 논리: 각 유형에서 <strong>&#39;닻&#39;이 내려진 곳</strong>을 지원한다.</p>
+<ul>
+<li>시장 앵커형 → 닻이 <strong>시장</strong> → 공공이 첫 시장(실증·조달)을 열어 준다.</li>
+<li>생산 앵커형 → 닻이 <strong>생산 현장</strong> → 클러스터를 지킨다.</li>
+<li>지역 밀착형 → 닻이 <strong>현장 학습</strong> → 빨리 돈 되길 기다리지 않는 <strong>인내 자본</strong>.</li>
+<li>자유 이동형 → 닻이 <strong>없음</strong> → 국제망에 올라타되 <strong>핵심 역량만은 국내에</strong>(W09/10).</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c11-discussion" data-sec="c11-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>🔗 실시간 메모 연결: p22 &quot;정책은 산업 GIS의 구조에 맞춰 설계한다&quot;는 동기가 찾은 <strong>원 논문의 목적</strong>(정책 결정용 스냅샷)과 맞는다 → <a href="W09.html#c06">W09/06</a>. 유형마다 처방이 다르다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>SIS의 정책 함의와 같은 구조</strong>: W07-2/11에서 교수님은 &quot;산업마다 혁신 방식이 다르면 <strong>정책도 산업마다 달라야</strong>&quot;, &quot;다 과기부 흉내를 낸다&quot;고 했다. GIS는 이것을 <strong>국제적 이동성</strong> 기준으로 한 번 더 나눈다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>태양광(W09/04)은 <strong>자유 이동형에 시장 앵커형 처방(수요 보조금)</strong>을 쓴 셈이라 이익이 밖으로 샜다고 읽을 수 있다. 유형을 잘못 진단하면 처방이 엇나간다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c11-examples" data-sec="c11-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>보조금 경쟁과 과잉설비</strong>: 2020년대 미국 IRA, EU의 그린딜 산업계획, 중국의 전기차·배터리·태양광 지원이 맞물리며 &quot;보조금 경쟁&quot;과 중국의 &quot;과잉생산&quot; 논쟁이 불거졌다. p22 마지막 문장의 실제 모습이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c11-position" data-sec="c11-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W07-1/04 <strong>세 프레임</strong>이 &quot;정책의 시대적 패러다임&quot;이라면, GIS는 <strong>산업 유형에 따른 정책 맞춤</strong>이다. 두 축을 겹치면 &quot;어느 프레임으로, 어느 유형에, 무엇을&quot; 지원할지가 나온다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c11-related" data-sec="c11-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c03">W09/03 두 축 네 유형</a> · <a href="W09.html#c04">W09/04 네 사례</a> · <a href="W09.html#c06">W09/06 유형 이동과 원 논문의 목적</a> · <a href="W09.html#c10">W09/10 국내 역량</a> · <a href="W07-2.html#c11">W07-2/11 SIS의 정책 함의</a> · <a href="W07-1.html#c04">W07-1/04 세 프레임</a> · <a href="W07-2.html#c10">W07-2/10 기술 안보</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c11-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-13</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=policy">policy</a> · <a href="map.html?tag=footloose">footloose</a> · <a href="map.html?tag=market-anchored">market-anchored</a> · <a href="map.html?tag=spatially-sticky">spatially-sticky</a> · <a href="map.html?tag=production-anchored">production-anchored</a> · <a href="map.html?tag=singapore">singapore</a> · <a href="map.html?tag=security">security</a> · <a href="map.html?tag=supply-chain">supply-chain</a> · <a href="map.html?tag=coordination-failure">coordination-failure</a> · <a href="map.html?tag=subsidy-race">subsidy-race</a> · <a href="map.html?tag=overcapacity">overcapacity</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c11-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS 네 유형별로 어떤 정책이 적합한지 쓰고, 그 이유를 각 유형의 특성(무엇이 지역에 묶여 있나)으로 설명하라. <span class="tag">서술형</span></li>
+<li>자유 이동형 전략(싱가포르)의 약점을 교수님의 설명(무역·안보·소부장)으로 쓰라. <span class="tag">서술형</span></li>
+<li>사례형: 유럽의 태양광 지원이 자국 산업에 이익을 남기지 못한 이유를 &#39;유형에 맞지 않는 정책&#39;으로 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: SIS의 정책 함의(산업별 맞춤)와 GIS의 정책 함의(유형별 맞춤)는 어떻게 다른가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c11">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c04">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</a> · <a href="W09.html#c06">산업이 성장하면 GIS의 위치도 바뀐다 — 유형 이동과 그 모호성</a> · <a href="W09.html#c10">개방경제의 과제 — 기술이전과 국내 역량 축적, 그리고 AI가 만드는 역량의 공백</a> · <a href="W07-2.html#c11">SIS 분석 질문과 디지털의 산업별 확산 (SIS 정리)</a> · <a href="W07-1.html#c04">혁신정책의 세 프레임 (Frame 1.0 · 2.0 · 3.0)</a> · <a href="W07-2.html#c10">대량생산 산업 사례와 기술 안보 — DRAM·자동차·철강·제약</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c12">
+  <h2 class="concept-title">GIS로 산업을 분석할 때 던질 질문 — &quot;우리끼리 우리나라 산업이라고 생각하지 말고&quot;</h2>
+  <p class="concept-en">Five GIS analytical questions (function, coupling, distribution, change, policy); summary; Korea's task: agriculture, Hanwha Ocean in the US</p>
+  <div class="concept-meta">
+    <span>W09 · 개념 12</span>
+    <span>슬라이드 W08 p23, p24</span>
+    <span class="stars" title="시험 중요도 4/5 — GIS 분석 질문과 한국의 과제 — 다섯 질문은 Term paper 분석 목차(X43). '우리끼리 우리나라 산업이라고 생각하지 말고', '시장은 처음부터 해외'로 GIS를 강조하는 이유를 밝혔다" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c12" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c12-definition"><h4>한 줄 정의</h4><p>GIS는 국제경쟁력을 <strong>관계와 과정</strong>으로 설명한다. 핵심 질문은 &quot;<strong>국제적으로 분산된 자원을 누가 연결하고, 그 연결의 성과를 누가 확보하는가.</strong>&quot; 분석은 사분면에서 시작해 <strong>기능 · 연결 · 분배 · 변화 · 정책</strong> 다섯 질문으로 이어진다. &quot;<strong>한국 사회는 GIS 맥락 속에서 고민을 해야 됩니다. 그냥 우리끼리 우리나라 산업이라고 생각하지 말고.</strong>&quot;</p>
+</div>
+<div class="sec sec-analogy" id="c12-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>해외여행 계획을 세울 때 &quot;우리 집에 뭐가 있나&quot;만 보지 않는다. 비자(정당성)는 어떻게 받나, 돈(투자)은 어디서 환전하나, 현지에서 뭘 팔고 사나(시장), 현지 사람과 어떻게 어울리나(연결), 그리고 <strong>돌아올 때 뭘 얻어 오나(분배)</strong>를 함께 본다. GIS는 산업을 이렇게 본다.</p>
+</div>
+<div class="sec sec-core" id="c12-core"><h4>핵심 내용</h4><h3 id="c12-h-다섯-분석-질문-w08-p23">다섯 분석 질문 (W08 p23) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W08/p23.jpg" alt="W08 p23 GIS로 산업을 분석할 때 던질 질문" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p23 GIS로 산업을 분석할 때 던질 질문</figcaption></figure>
+<p>&quot;사분면은 <strong>시작점</strong>이다. 기능·연결·분배·변화를 이어서 묻는다.&quot;</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>초점</th>
+<th>질문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>기능</strong></td>
+<td>지식·투자·시장·정당성은 <strong>어디서</strong> 형성되는가?</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>연결</strong></td>
+<td>어떤 기업·기관·네트워크가 기능들을 <strong>연결</strong>하는가?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>분배</strong></td>
+<td>누가 자원 접근과 표준·시장 관계를 <strong>통제</strong>하는가?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>변화</strong></td>
+<td>산업의 혁신 방식과 가치평가가 <strong>왜 이동</strong>하는가?</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>정책</strong></td>
+<td>국내 역량을 축적하면서 <strong>국제 파급을 어떻게 관리</strong>하는가?</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>다섯 질문은 이 강의의 파일 순서와 그대로 대응한다: 기능(W09/02) · 연결(W09/02, 08) · 분배(W09/09) · 변화(W09/06) · 정책(W09/10, 11). <strong>Term paper에서 GIS를 쓴다면 이 표가 분석 목차</strong>다 — W07-2/11의 SIS 다섯 질문과 같은 용도.</p>
+<h3 id="c12-h-마무리-관계와-과정-w08-p24">마무리 — 관계와 과정 (W08 p24)</h3>
+<figure class="slide"><img src="images/W08/p24.jpg" alt="W08 p24 GIS는 국제경쟁력을 관계와 과정으로 설명한다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W08 p24 GIS는 국제경쟁력을 관계와 과정으로 설명한다</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>이론</th>
+<th>구조</th>
+<th>정치경제</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>국가 경계에 한정된 NIS를 넘어 SIS·TIS의 통찰을 글로벌로 연결. <strong>국가·지역도 GIS 안에서</strong> 분석</td>
+<td>지식·투자·시장·정당성의 <strong>다중스케일 하위시스템</strong></td>
+<td>경쟁력 형성과 <strong>성과 배분</strong>, 기술이전과 국내 역량</td>
+</tr>
+</tbody></table></div>
+<blockquote class="quote-prof quote-bare"><p>국제적으로 분산된 자원을 <strong>누가 연결하고 그 성과를 누가 확보하는가</strong>라는 질문이 핵심 이슈가 될 거고, (…) <strong>한국 사회는 GIS 맥락 속에서 고민을 해야 됩니다. 그냥 우리끼리 우리나라 산업이라고 생각하지 말고.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>국내 역량을 쌓으면서 국제 파급을 관리하는 건 쉬운 문제가 아니다 — <strong>다른 나라와의 파트너십</strong>, 그리고 동등하지 않은 세계의 <strong>권력 관계 속 밸런싱</strong>이 계속 고민거리.</li>
+</ul>
+<h3 id="c12-h-한국의-두-숙제">한국의 두 숙제 <span class="tag tag-exam">시험 포인트</span></h3>
+<p><strong>① 농업 — 해외 대농장은 쉽지 않다</strong></p>
+<ul>
+<li>농업은 완전히 <strong>지역 밀착형</strong>. 식품 산업이 되면 생산 앵커형으로 넘어갈 수 있다.</li>
+<li>캄차카·러시아에 거대 농장을 만들자는 주장도 있지만, 농업은 DUI·지역성이 강해 쉽지 않다. 하려면 그 나라와 아주 밀접한 관계를 갖고 &quot;<strong>같이 농사를 짓는</strong>&quot; 개념이어야.</li>
+</ul>
+<p><strong>② 한화오션의 미국 조선소 — &quot;기계 쫙 가져와서&quot;는 안 된다</strong></p>
+<ul>
+<li>시장(군함 수주)을 주니 가긴 갔지만, 조선은 <strong>지역 밀착형</strong>이라 현장 인력이 성숙하고 지역 네트워크가 만들어져야 한다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>그 역량이 <strong>현장에서 나오는 거</strong>기 때문에 지역의 사람들이 성숙이 돼야 되죠. (…) 여기서 기계 쫙 가지고 와서 쫙 만들어내고, 실험실 옮겨가지고 쫙 만들어내고 — <strong>그런 일이 절대로 일어날 수가 없기 때문에</strong> 한화오션은 굉장히 지금 어려운 도전을 하고 있는 거죠. (…) 지역은 됐는데 <strong>밀착이 잘 될지가 숙제</strong>가 되는 거죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<p class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>두 사례의 공통 교훈: <strong>지역 밀착형 산업은 해외로 옮길 때 &#39;설비&#39;가 아니라 &#39;현장 학습 관계&#39;를 옮겨야 한다.</strong> 그래서 파트너십(&quot;같이 농사&quot;, 현지 인력 성숙)이 필수다. W09/10의 &quot;역량은 쉽게 옮겨지지 않는다&quot;의 해외 진출판.</p>
+</div>
+<details class="sec sec-fold" id="c12-discussion" data-sec="c12-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>W09 Q2 — &quot;시장 형성은 처음부터 해외에&quot;</strong> (수업노트 W09 §2 Q2, 전체는 <a href="W08.html#c08">W08/08</a>):</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>제가 글로벌 이노베이션 시스템을 또 강조하는 까닭은, 이 <strong>마켓 포메이션은 저희는 해외로 일단은 처음부터 시작을 해야 돼요.</strong> 해외로 놓고 시작을 해야지 우리 시장 사이즈만 가지고서는 이게 잘 되지 않습니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>교수님이 <strong>GIS를 왜 강조하는지</strong> 직접 밝힌 문장. W08/09 Q18의 &quot;<strong>세계 시장과 바로 연결된 앵커를 잡아라</strong>&quot;와 같은 주장이다.</li>
+<li>💭 <strong>김예나의 실시간 메모</strong>: &quot;그럼 NIS용 도구인가?&quot; → 다시 생각하니 <strong>글로벌 단위로 혁신시스템을 보고 평가</strong>하려는 것이니 GIS가 맞다(p24 &quot;국가·지역도 GIS 안에서&quot;).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c12-examples" data-sec="c12-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>미국 조선 협력(MASGA)</strong>: 2025년 한미 통상 협상에서 한국은 미국 조선업 재건 협력 패키지를 제안했고, 한화는 2024년 필라델피아 조선소(Hanwha Philly Shipyard)를 인수했다. 교수님이 말한 &quot;시장을 주니 가긴 갔지만 밀착이 숙제&quot;의 실제 배경이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c12-position" data-sec="c12-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>GIS 강의의 결론이자, <strong>혁신시스템 계열(NIS·SIS·TIS·GIS)의 마무리</strong>. 다음은 제도의 차이(SSIP·BS)와 전환(StS)이다.</li>
+<li>교수님의 일관된 입장: <strong>시장(수요)이 먼저</strong>, 그리고 한국의 시장은 <strong>처음부터 세계</strong>. W08/09(&quot;수요가 있는 곳에&quot;)와 W09가 한 줄로 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c12-related" data-sec="c12-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Binz &amp; Truffer (2017)</li>
+<li>연결: <a href="W09.html#c01">W09/01 GIS</a> · <a href="W09.html#c02">W09/02 네 기능</a> · <a href="W09.html#c09">W09/09 가치 창출 vs 획득</a> · <a href="W09.html#c10">W09/10 국내 역량</a> · <a href="W09.html#c11">W09/11 유형별 정책</a> · <a href="W07-2.html#c11">W07-2/11 SIS 분석 질문</a> · <a href="W08.html#c09">W08/09 수요가 있는 곳에</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c12-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Binz &amp; Truffer (2017)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W09_강의기록_261031.md §1-14</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=analytical-questions">analytical-questions</a> · <a href="map.html?tag=summary">summary</a> · <a href="map.html?tag=political-economy">political-economy</a> · <a href="map.html?tag=korea">korea</a> · <a href="map.html?tag=agriculture">agriculture</a> · <a href="map.html?tag=hanwha-ocean">hanwha-ocean</a> · <a href="map.html?tag=shipbuilding">shipbuilding</a> · <a href="map.html?tag=partnership">partnership</a> · <a href="map.html?tag=power-balance">power-balance</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c12-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>GIS로 산업을 분석할 때 던지는 다섯 질문(기능·연결·분배·변화·정책)을 쓰고, 한 산업에 적용해 보라. <span class="tag">서술형</span></li>
+<li>&quot;국제적으로 분산된 자원을 누가 연결하고, 그 성과를 누가 확보하는가&quot;라는 GIS의 핵심 질문을 설명하고, 교수님이 한국에 GIS 관점이 필요하다고 한 이유를 쓰라. <span class="tag">서술형</span></li>
+<li>사례형: 한화오션의 미국 조선소 진출이 어려운 도전인 이유를 GIS 유형으로 설명하라. <span class="tag">서술형</span></li>
+<li>비교형: SIS 분석 질문(W07-2/11)과 GIS 분석 질문(W09/12)을 비교하라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W09&amp;c=c12">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W09.html#c01">GIS — 혁신시스템들을 국제적으로 결합한 틀</a> · <a href="W09.html#c02">GIS의 네 기능, 시스템 경계, 구조적 연결</a> · <a href="W09.html#c09">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</a> · <a href="W09.html#c10">개방경제의 과제 — 기술이전과 국내 역량 축적, 그리고 AI가 만드는 역량의 공백</a> · <a href="W09.html#c11">정책은 산업 GIS의 구조에 맞춰 설계한다 — 유형별 처방</a> · <a href="W07-2.html#c11">SIS 분석 질문과 디지털의 산업별 확산 (SIS 정리)</a> · <a href="W08.html#c09">수요가 있는 곳에 가야 한다 — 지역 혁신 생태계의 조건</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

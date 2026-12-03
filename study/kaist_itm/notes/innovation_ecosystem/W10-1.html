@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="비즈니스 시스템 (BS) 개념 정리 7개">
+  <title>W10-1 · 비즈니스 시스템 (BS) — 혁신생태계론</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ie-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ie-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>혁신생태계론</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active">주차별 개념</a>
+    <a href="core.html">핵심 개념</a>
+    <a href="quiz.html">퀴즈</a>
+    <a href="map.html">개념 지도</a>
+    <a href="termpaper.html">텀페이퍼</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 태그 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01</a><a href="W02-1.html">W02-1</a><a href="W02-2.html">W02-2</a><a href="W03.html">W03</a><a href="W05-1.html">W05-1</a><a href="W05-2.html">W05-2</a><a href="W06.html">W06</a><a href="W07-1.html">W07-1</a><a href="W07-2.html">W07-2</a><a href="W08.html">W08</a><a href="W09.html">W09</a><a href="W10-1.html" class="active" aria-current="page">W10-1</a><a href="W10-2.html">W10-2</a><a href="W11-1.html">W11-1</a><a href="W11-2.html">W11-2</a><a href="W12-1.html">W12-1</a><a href="W12-2.html">W12-2</a><a href="W13.html">W13</a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W10-1 · 11/07 · 개념 7개</div>
+  <h1>비즈니스 시스템 (BS)</h1>
+  <p class="side-subtitle">Business Systems · Whitley</p>
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c01" class="is-open">
+      <a href="#c01" data-concept="c01" class="active">
+        <span class="side-no">01</span>
+        <span class="side-title">비즈니스 시스템 — 나라마다 기업이 조직되는 모양이 다르다</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c01-h-whitley는-누구인가-경영학-쪽에서-온-시스템론-w10a-p1-3" class="side-sub-h" data-anchor="c01-h-whitley는-누구인가-경영학-쪽에서-온-시스템론-w10a-p1-3">Whitley는 누구인가 — 경영학 쪽에서 온 시스템론 (W10a p1–3)</a></li>
+        <li><a href="#c01-h-1990년대-글로벌-수렴론에-대한-반박-w10a-p4" class="side-sub-h" data-anchor="c01-h-1990년대-글로벌-수렴론에-대한-반박-w10a-p4">1990년대 글로벌 수렴론에 대한 반박 (W10a p4)</a></li>
+        <li><a href="#c01-h-기업-시스템을-결정하는-네-가지-제도-w10a-p5" class="side-sub-h" data-anchor="c01-h-기업-시스템을-결정하는-네-가지-제도-w10a-p5">기업 시스템을 결정하는 네 가지 제도 (W10a p5)</a></li>
+        <li><a href="#c01-h-한계-여전히-공급-쪽-시각" class="side-sub-h" data-anchor="c01-h-한계-여전히-공급-쪽-시각">한계 — 여전히 공급 쪽 시각</a></li>
+        <li><a href="#c01-quiz" class="side-sub-quiz" data-anchor="c01-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c02">
+      <a href="#c02" data-concept="c02">
+        <span class="side-no">02</span>
+        <span class="side-title">역량 파괴 위험 × 전유성 위험 — 하위 부문별 위험 지형도</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c02-h-2000년대의-확장-공공과학-시스템과-세부-산업-w10a-p6" class="side-sub-h" data-anchor="c02-h-2000년대의-확장-공공과학-시스템과-세부-산업-w10a-p6">2000년대의 확장 — 공공과학 시스템과 세부 산업 (W10a p6)</a></li>
+        <li><a href="#c02-h-위험-지형도-w10a-p7" class="side-sub-h" data-anchor="c02-h-위험-지형도-w10a-p7">위험 지형도 (W10a p7)</a></li>
+        <li><a href="#c02-quiz" class="side-sub-quiz" data-anchor="c02-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c03">
+      <a href="#c03" data-concept="c03">
+        <span class="side-no">03</span>
+        <span class="side-title">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c03-h-lme-vs-cme-w10a-p8" class="side-sub-h" data-anchor="c03-h-lme-vs-cme-w10a-p8">LME vs CME (W10a p8)</a></li>
+        <li><a href="#c03-h-스웨덴-미들웨어의-미스터리와-에릭슨-w10a-p9-10" class="side-sub-h" data-anchor="c03-h-스웨덴-미들웨어의-미스터리와-에릭슨-w10a-p9-10">스웨덴 미들웨어의 미스터리와 에릭슨 (W10a p9–10)</a></li>
+        <li><a href="#c03-h-한국-맥락-노조의-반대가-quot-이슈가-안-되는-quot-구조" class="side-sub-h" data-anchor="c03-h-한국-맥락-노조의-반대가-quot-이슈가-안-되는-quot-구조">한국 맥락 — 노조의 반대가 &quot;이슈가 안 되는&quot; 구조</a></li>
+        <li><a href="#c03-h-여담-로봇-산업은-왜-안-되나-quot-대기업이-사-줘야-quot" class="side-sub-h" data-anchor="c03-h-여담-로봇-산업은-왜-안-되나-quot-대기업이-사-줘야-quot">여담 — 로봇 산업은 왜 안 되나: &quot;대기업이 사 줘야&quot;</a></li>
+        <li><a href="#c03-quiz" class="side-sub-quiz" data-anchor="c03-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li>
+    <li data-item="c04">
+      <a href="#c04" data-concept="c04">
+        <span class="side-no">04</span>
+        <span class="side-title">동아시아 자본주의의 격변 — 개발국가와 개발 시민권</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c04-h-2010년대의-전개-격변과-복원력-w10a-p11" class="side-sub-h" data-anchor="c04-h-2010년대의-전개-격변과-복원력-w10a-p11">2010년대의 전개: 격변과 복원력 (W10a p11)</a></li>
+        <li><a href="#c04-h-용어-발전국가-vs-개발국가" class="side-sub-h" data-anchor="c04-h-용어-발전국가-vs-개발국가">용어: 발전국가 vs 개발국가</a></li>
+        <li><a href="#c04-h-개발-시민권-국민도-동의했다" class="side-sub-h" data-anchor="c04-h-개발-시민권-국민도-동의했다">개발 시민권 — 국민도 동의했다</a></li>
+        <li><a href="#c04-h-압축-근대-compressed-modernity" class="side-sub-h" data-anchor="c04-h-압축-근대-compressed-modernity">압축 근대(compressed modernity)</a></li>
+        <li><a href="#c04-h-국가-대기업-연합과-약해진-통제력" class="side-sub-h" data-anchor="c04-h-국가-대기업-연합과-약해진-통제력">국가–대기업 연합과 약해진 통제력</a></li>
+        <li><a href="#c04-quiz" class="side-sub-quiz" data-anchor="c04-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c05">
+      <a href="#c05" data-concept="c05">
+        <span class="side-no">05</span>
+        <span class="side-title">아시아 자본주의 매트릭스 — 일본·한국·대만·중국</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c05-h-4국-4색의-진화-w10a-p12" class="side-sub-h" data-anchor="c05-h-4국-4색의-진화-w10a-p12">4국 4색의 진화 (W10a p12)</a></li>
+        <li><a href="#c05-h-한국-gis-네-기능을-모두-국가가-지도했다" class="side-sub-h" data-anchor="c05-h-한국-gis-네-기능을-모두-국가가-지도했다">한국 — GIS 네 기능을 모두 국가가 지도했다</a></li>
+        <li><a href="#c05-h-일본-ntt와-아이폰-쇼크-w10a-p13" class="side-sub-h" data-anchor="c05-h-일본-ntt와-아이폰-쇼크-w10a-p13">일본 — NTT와 아이폰 쇼크 (W10a p13)</a></li>
+        <li><a href="#c05-h-대만-tsmc는-시장이-키웠다-w10a-p15" class="side-sub-h" data-anchor="c05-h-대만-tsmc는-시장이-키웠다-w10a-p15">대만 — TSMC는 시장이 키웠다 (W10a p15)</a></li>
+        <li><a href="#c05-h-중국-당-국가-자본주의" class="side-sub-h" data-anchor="c05-h-중국-당-국가-자본주의">중국 — 당–국가 자본주의</a></li>
+        <li><a href="#c05-quiz" class="side-sub-quiz" data-anchor="c05-quiz">예상 퀴즈 포인트 4</a></li>
+      </ul>
+    </li>
+    <li data-item="c06">
+      <a href="#c06" data-concept="c06">
+        <span class="side-no">06</span>
+        <span class="side-title">공급자 편향 — 그리고 소비자도 DUI를 한다</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c06-h-2020년대의-맹점-누락된-퍼즐-w10a-p16" class="side-sub-h" data-anchor="c06-h-2020년대의-맹점-누락된-퍼즐-w10a-p16">2020년대의 맹점 — 누락된 퍼즐 (W10a p16)</a></li>
+        <li><a href="#c06-h-무너진-균형-생산자-편향성의-저울-w10a-p17" class="side-sub-h" data-anchor="c06-h-무너진-균형-생산자-편향성의-저울-w10a-p17">무너진 균형 — 생산자 편향성의 저울 (W10a p17)</a></li>
+        <li><a href="#c06-h-시장이-키운-산업-게임-화장품-k-pop-식품" class="side-sub-h" data-anchor="c06-h-시장이-키운-산업-게임-화장품-k-pop-식품">시장이 키운 산업 — 게임·화장품·K-pop·식품</a></li>
+        <li><a href="#c06-h-화이트보드-gis-사분면-위의-한국-산업-소비자도-dui를-한다" class="side-sub-h" data-anchor="c06-h-화이트보드-gis-사분면-위의-한국-산업-소비자도-dui를-한다">화이트보드 — GIS 사분면 위의 한국 산업: 소비자도 DUI를 한다</a></li>
+        <li><a href="#c06-quiz" class="side-sub-quiz" data-anchor="c06-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c07">
+      <a href="#c07" data-concept="c07">
+        <span class="side-no">07</span>
+        <span class="side-title">수요 기반 혁신 — 제도는 구조가 아니라 흐름이다</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c07-h-프레임워크-뒤집기-공급의-축-수요의-축-w10a-p18" class="side-sub-h" data-anchor="c07-h-프레임워크-뒤집기-공급의-축-수요의-축-w10a-p18">프레임워크 뒤집기 — 공급의 축 + 수요의 축 (W10a p18)</a></li>
+        <li><a href="#c07-h-소비자들이-생각하는-세계" class="side-sub-h" data-anchor="c07-h-소비자들이-생각하는-세계">소비자들이 생각하는 세계</a></li>
+        <li><a href="#c07-h-요약-진화하는-제도의-설계도-w10a-p19" class="side-sub-h" data-anchor="c07-h-요약-진화하는-제도의-설계도-w10a-p19">요약 — 진화하는 제도의 설계도 (W10a p19)</a></li>
+        <li><a href="#c07-h-제도는-구조가-아니라-흐름이다-w10a-p20" class="side-sub-h" data-anchor="c07-h-제도는-구조가-아니라-흐름이다-w10a-p20">제도는 구조가 아니라 흐름이다 (W10a p20)</a></li>
+        <li><a href="#c07-quiz" class="side-sub-quiz" data-anchor="c07-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">비즈니스 시스템 (BS)</h1>
+      <p class="week-meta">W10-1 · 2026-11-07 · Business Systems · Whitley</p>
+      <p class="legend">본문은 강의 내용 기준입니다. <span class="tag tag-supp">보충</span> 표지는 외부 지식입니다.</p>
+    </div>
+    
+<section class="concept" id="c01">
+  <h2 class="concept-title">비즈니스 시스템 — 나라마다 기업이 조직되는 모양이 다르다</h2>
+  <p class="concept-en">Business System (Whitley): national institutions shape how firms are organised; four institutions (state, finance, labour &amp; skills, trust &amp; authority)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 01</span>
+    <span>슬라이드 W10a p1, p2, p3, p4, p5</span>
+    <span class="stars" title="시험 중요도 4/5 — ★★ 비즈니스 시스템의 정의와 네 제도(국가·금융·노동·신뢰). §1-1–1-3에서 약 7분으로 짧지만 '팀워크와 전술' 비유와 '여전히 공급적 시각'이라는 비판의 출발점이 여기 있다. NIS·BS·SSIP 출발점 비교형(X48)이고, 수렴론 반박은 X49와 이어진다" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c01" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c01-definition"><h4>한 줄 정의</h4><p>비즈니스 시스템(Business System, 기업 시스템)은 <strong>한 나라에서 기업이 조직되고 경쟁하는 지배적인 방식</strong>이다. Whitley는 이것이 시장만으로 정해지지 않고 <strong>국가 구조·금융 체계·노동 및 기술 형성·신뢰와 권위</strong>라는 네 제도의 결합으로 정해진다고 본다. 교수님의 표현으로는 축구의 <strong>&quot;팀워크와 전술&quot;</strong>이 나라마다 다르다는 이야기다.</p>
+</div>
+<div class="sec sec-analogy" id="c01-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>같은 축구라도 스페인은 짧은 패스(티키타카), 잉글랜드는 롱볼과 몸싸움, 이탈리아는 수비(카테나치오)로 이긴다. 선수 개인 실력보다 <strong>리그 문화·유소년 육성·구단 재정</strong>이 오래 쌓여 팀 스타일을 만든다. 비즈니스 시스템은 그 &quot;리그 문화&quot;에 해당하고, 기업은 그 안에서 뛰는 팀이다.</p>
+</div>
+<div class="sec sec-core" id="c01-core"><h4>핵심 내용</h4><h3 id="c01-h-whitley는-누구인가-경영학-쪽에서-온-시스템론-w10a-p1-3">Whitley는 누구인가 — 경영학 쪽에서 온 시스템론 (W10a p1–3)</h3>
+<figure class="slide"><img src="images/W10a/p02.jpg" alt="W10a p2 Whitley의 연구 흐름" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p2 Whitley의 연구 흐름</figcaption></figure>
+<ul>
+<li>Whitley(Manchester Business School)는 <strong>경영학 주류</strong> 쪽 사람이다. 지금까지의 혁신시스템론(NIS·SIS·TIS·GIS)이 &quot;과학기술 혁신학 입장에서 혁신 시스템이 잘 돌아가게 하는&quot; 이야기였다면, Whitley는 <strong>비즈니스가 실제로 굴러가는 방식</strong>에서 출발한다.</li>
+<li>연구 흐름: 1970년대부터 나라마다 비즈니스 하는 모습이 다르다는 관찰 → 첫 책에서 유형화 → 과학기술을 빼고는 설명이 안 되니 <strong>공공과학 시스템</strong>을 추가 → 동아시아(중국 포함)로 확장(<em>Changing Asian Business Systems</em>, 2016).</li>
+<li>p2에 <em>Business Systems</em>, <em>Divergent Capitalisms</em> 표지가 나온다. (저서 연도는 녹취가 불명확해 <code>[확인 필요]</code>)</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>아주 쉽게 얘기하면 <strong>팀워크, 전술</strong> 이런 게 있지. 팀워크와 전술은 국가마다 다 그 시스템에서 쭉 발전되어 온 맥락이기 때문에 <strong>국가마다 다르다</strong>라는 얘기인데, 거기에 이제 금융, 노동, 그 다음에 시장 이런 것들이 다 있겠죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c01-h-1990년대-글로벌-수렴론에-대한-반박-w10a-p4">1990년대 글로벌 수렴론에 대한 반박 (W10a p4)</h3>
+<figure class="slide"><img src="images/W10a/p04.jpg" alt="W10a p4 수렴론과 Whitley의 반박" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p4 수렴론과 Whitley의 반박</figcaption></figure>
+<ul>
+<li>오일쇼크 이후 <strong>Thatcher·Reagan의 신자유주의</strong>와 세계화로 <strong>영미식 비즈니스 룰</strong>이 &quot;너희도 우리 식으로 하라&quot;며 들어왔다(수렴론).</li>
+<li>이에 대한 유럽 정치경제학의 대응이 <strong>자본주의의 다양성(Varieties of Capitalism)</strong>이고, Whitley도 별개로 &quot;나라마다 비즈니스 하는 모습이 다르다&quot;는 결론에 도달했다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p><strong>자본주의에도 여러 가지 형태가 있다. 영미식의 주주 자본만 있는 것이 아니다.</strong> 그게 이제 정치경제학의 하나의 큰 흐름이죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c01-h-기업-시스템을-결정하는-네-가지-제도-w10a-p5">기업 시스템을 결정하는 네 가지 제도 (W10a p5) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p05.jpg" alt="W10a p5 네 가지 제도" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p5 네 가지 제도</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>제도</th>
+<th>무엇을 보나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>국가 구조</strong></td>
+<td>개입주의 vs 규제주의, 정책 네트워크의 응집성</td>
+</tr>
+<tr>
+<td><strong>금융 체계</strong></td>
+<td>자본 시장 중심(단기 수익) vs 은행/관계 중심(장기 투자)</td>
+</tr>
+<tr>
+<td><strong>노동 및 기술 형성</strong></td>
+<td>직업 훈련의 공공성, 노사 교섭의 집중도</td>
+</tr>
+<tr>
+<td><strong>신뢰와 권위</strong></td>
+<td>공식적 제도에 대한 신뢰도, 가부장적 vs 참여적 권위</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>&quot;이 4가지 제도의 결합이 <strong>&#39;소유 구조&#39;, &#39;기업 간 동맹&#39;, &#39;노사 통합&#39;</strong>의 형태를 결정짓는다.&quot;</li>
+<li>핵심은 기업 활동이 <strong>시장으로만 결정되는 게 아니다</strong>는 것. 조직론을 참고했겠지만 자기 나름의 논리로 확장했다.</li>
+</ul>
+<h3 id="c01-h-한계-여전히-공급-쪽-시각">한계 — 여전히 공급 쪽 시각</h3>
+<blockquote class="quote-prof quote-bare"><p>이게 여전히 <strong>공급적인 시각을 많이 가지고 있어요. 수요를 많이 다루지 못하</strong>고. 그래서 그게 우리한테 맡겨준 숙제이기도 한데, <strong>전 세계가 해야 되는 숙제</strong>이기도 한데.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>이 비판은 덱 후반(W10-1/06 공급자 편향, W10-1/07 수요 기반 혁신)에서 교수님의 자기 주장으로 이어진다. <strong>기존 담론 소개(01–05) → 비판(06) → 교수님의 대안(07)</strong>의 3단 구조.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c01-discussion" data-sec="c01-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>💭 <strong>김예나의 실시간 메모</strong>(수업노트 W10 §1-1): &quot;비즈니스 시스템이 뭐야? 기업 시스템 이론인 건가?&quot; → 개별 회사가 아니라 <strong>그 나라에서 기업이 조직되는 지배적 패턴</strong>. 제도 → 기업 조직 방식 → 혁신 전략 순서로 읽는다.</li>
+<li>교수님은 마무리에서 비즈니스 시스템이 기술경영 대학원생의 <strong>주류 비즈니스 관점과 더 맞을 수 있다</strong>고 했다. 일반 비즈니스 입장에서 기술은 새로 부과되는 요소이고, 그것이 전체를 어떻게 흔드는지를 보는 틀이라는 것(수업노트 W10 §1-13).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-examples" data-sec="c01-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Hall &amp; Soskice(2001)의 <em>Varieties of Capitalism</em>이 LME/CME 이분법을 대중화했다. Whitley의 비즈니스 시스템은 이보다 먼저, 더 많은 유형(동아시아 포함)을 다룬 비교 틀로 자주 함께 인용된다. (원문 미확인)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-position" data-sec="c01-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W01/09 강의 지도에서 BS는 <strong>Business Studies 계열</strong>, W01/10에서는 <strong>구조의 차이</strong>(NIS·SIS·SSIP·BizS)에 놓인다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>NIS(W06)가 <strong>지식 흐름</strong>에서 국가 차이를 보았다면, BS는 <strong>기업 조직 방식</strong>에서 국가 차이를 본다. W06/02의 &quot;수렴 vs 발산&quot; 질문을 기업 단위에서 다시 묻는 셈이다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>SSIP(W10-2/01)는 같은 질문을 <strong>나라 전체의 제도 조합(성장 모델)</strong>에서 묻는다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-related" data-sec="c01-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Whitley; Casper &amp; Whitley (2004) Managing competences in entrepreneurial technology firms (Core Reading, 원문 미확인)</li>
+<li>연결: <a href="W10-1.html#c02">W10-1/02 위험 지형도</a> · <a href="W10-1.html#c03">W10-1/03 LME·CME와 에릭슨</a> · <a href="W10-1.html#c06">W10-1/06 공급자 편향</a> · <a href="W10-2.html#c01">W10-2/01 SSIP</a> · <a href="W06.html#c02">W06/02 수렴 vs 발산</a> · <a href="W01.html#c09">W01/09 접근법의 계보</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c01-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Whitley (1999) Divergent Capitalisms</li><li>Whitley (2007) Business Systems and Organizational Capabilities</li><li>Casper &amp; Whitley (2004)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-1</li><li>수업노트/W10_강의기록_261107.md §1-2</li><li>수업노트/W10_강의기록_261107.md §1-3</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=Whitley">Whitley</a> · <a href="map.html?tag=varieties-of-capitalism">varieties-of-capitalism</a> · <a href="map.html?tag=convergence">convergence</a> · <a href="map.html?tag=institutions">institutions</a> · <a href="map.html?tag=state">state</a> · <a href="map.html?tag=finance">finance</a> · <a href="map.html?tag=labour">labour</a> · <a href="map.html?tag=trust">trust</a> · <a href="map.html?tag=ownership">ownership</a> · <a href="map.html?tag=supply-side">supply-side</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c01-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>Whitley의 비즈니스 시스템을 정의하고, 기업 시스템을 결정하는 네 가지 제도를 쓰라. <span class="tag">서술형</span></li>
+<li>1990년대 글로벌 수렴론에 대해 비즈니스 시스템론·자본주의 다양성론은 어떻게 반박했는가? <span class="tag">서술형</span></li>
+<li>비교형: NIS·BS·SSIP는 각각 무엇을 단위로 국가 간 차이를 설명하는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c01">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c02">역량 파괴 위험 × 전유성 위험 — 하위 부문별 위험 지형도</a> · <a href="W10-1.html#c03">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</a> · <a href="W10-1.html#c06">공급자 편향 — 그리고 소비자도 DUI를 한다</a> · <a href="W10-2.html#c01">SSIP — 제도들이 맞물려 만드는 나라의 성장 모델</a> · <a href="W06.html#c02">NIS의 네 가지 질문과 수렴 vs 발산</a> · <a href="W07-2.html#c05">Malerba의 SIS — 산업을 이루는 여섯 요소와 그 작동</a> · <a href="W01.html#c09">혁신시스템 접근법의 계보</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c02">
+  <h2 class="concept-title">역량 파괴 위험 × 전유성 위험 — 하위 부문별 위험 지형도</h2>
+  <p class="concept-en">Competence destruction risk × appropriability risk: risk map of sub-sectors (biotech, software)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 02</span>
+    <span>슬라이드 W10a p6, p7</span>
+    <span class="stars" title="시험 중요도 3/5 — 역량 파괴 위험 × 전유성 위험 지형도. §1-4–1-5에서 약 4분. 표 하나로 정리돼 출제할 수는 있지만 대개 LME/CME 답안(W10-1/3)에 흡수된다. SIS 누적성과의 비교형(X55)" aria-label="시험 중요도 3/5" role="img" data-stars="3"><span class="stars-on" aria-hidden="true">★★★</span><span class="stars-off" aria-hidden="true">★★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c02" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c02-definition"><h4>한 줄 정의</h4><p>2000년대 Whitley는 국가 유형을 넘어 <strong>세부 산업(sub-sector)마다 위험 구조가 다르다</strong>는 데 주목했다. 두 축은 <strong>역량 파괴 위험</strong>(기존 기술·조직 역량이 무용지물이 되는 급진적 변화의 정도)과 <strong>전유성 위험</strong>(혁신을 경쟁자로부터 보호하기 어려운 정도)이다. 위험 구조가 다르니 <strong>그 위험을 감당하기 좋은 제도도 다르다</strong> — 그래서 나라마다 잘하는 분야가 갈린다(W10-1/03).</p>
+</div>
+<div class="sec sec-analogy" id="c02-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><ul>
+<li><strong>역량 파괴 위험</strong>: 필름 카메라 장인이 디지털 카메라 시대에 실력을 통째로 잃는 위험.</li>
+<li><strong>전유성 위험</strong>: 맛집 레시피를 공개하자마자 옆 가게가 따라 하는 위험. 특허로 막을 수 있으면 낮고, 막을 수 없으면 높다.</li>
+</ul>
+</div>
+<div class="sec sec-core" id="c02-core"><h4>핵심 내용</h4><h3 id="c02-h-2000년대의-확장-공공과학-시스템과-세부-산업-w10a-p6">2000년대의 확장 — 공공과학 시스템과 세부 산업 (W10a p6)</h3>
+<ul>
+<li>2000년대 들어 <strong>공공과학 시스템(public science system)</strong>을 넣고, 거시적 자본주의 유형을 넘어 <strong>첨단 산업의 혁신 역량(capability)</strong>에 제도가 미치는 영향을 분석했다. 사이언스 쪽도 이야기하지만 혁신학만큼 깊지는 않다.</li>
+<li>질문: <strong>왜 영국은 신약 개발에 강하고, 독일은 플랫폼 바이오·기업용 소프트웨어에 강한가.</strong></li>
+<li>SIS(W07)에서는 <strong>DUI냐 STI냐</strong>로 산업을 나눴는데, Whitley는 거기까지 연결하지 않고 대신 <strong>위험 구조</strong>로 설명한다.</li>
+</ul>
+<h3 id="c02-h-위험-지형도-w10a-p7">위험 지형도 (W10a p7) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p07.jpg" alt="W10a p7 하위 부문별 위험 지형도" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p7 하위 부문별 위험 지형도</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>전유성 위험 낮음</th>
+<th>전유성 위험 높음</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>역량 파괴 위험 높음</strong></td>
+<td><strong>치료제 바이오테크 · 표준 소프트웨어</strong><br>(급진적 혁신 요구, 지적재산권 보호 용이)</td>
+<td><strong>미들웨어 소프트웨어</strong><br>(극도의 불확실성과 높은 외부 표준 의존성)</td>
+</tr>
+<tr>
+<td><strong>역량 파괴 위험 낮음</strong></td>
+<td></td>
+<td><strong>플랫폼 바이오테크 · 기업용 소프트웨어</strong><br>(점진적/누적적 혁신 요구, 복잡한 조직 자산 필요)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>미들웨어</strong>의 예: 모바일의 <strong>WAP(Wireless Application Protocol)</strong> 같은 인프라형 소프트웨어. 메신저가 카카오톡에 흡수되듯 기존 역량이 파괴되고, 만든 것이 남들을 키워 주니 전유성도 낮다.</li>
+<li>플랫폼 바이오테크(진단 키트, DNA DB 등)·기업용 소프트웨어(Oracle 같은)는 역량 파괴 위험이 낮고 점진적·누적적이다.</li>
+<li>핵심 주장: 이런 의사결정이 <strong>기업 혼자 알아서 하는 게 아니라 그 나라의 기업 시스템에 간접적으로 영향을 받는다.</strong></li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c02-discussion" data-sec="c02-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>TSMC 이야기(수업노트 W10 §1-10): 기술이 <strong>해자</strong>를 만들어 다른 기업이 접근하지 못하게 하는 것 = <strong>&quot;어프로프리어빌리티를 높이는&quot;</strong> 것. 전유성 개념이 대만 사례에서 다시 쓰였다 → W10-1/05.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-examples" data-sec="c02-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Teece(1986)의 <strong>전유성 체제(appropriability regime)</strong>와 보완자산 논의가 이 축의 배경이다. 특허 보호가 약한 분야에서는 보완자산을 쥔 쪽이 이익을 가져간다 — W09/09 가치 획득 논의와 같은 계열. (외부 지식)</li>
+<li class="supp"><span class="tag tag-supp">보충</span>Tushman &amp; Anderson(1986)의 <strong>역량 파괴적 vs 역량 강화적 기술 변화(competence-destroying vs enhancing)</strong> 구분이 역량 파괴 위험 축의 출처 개념이다. (외부 지식)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-position" data-sec="c02-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>W07-2/04(산업별 DUI·STI 조합), W07-2/06(기술체제와 누적성)과 같은 질문 — &quot;산업마다 혁신 방식이 다르다&quot; — 을 <strong>위험</strong>이라는 다른 렌즈로 본 것. 누적성이 높은 분야 ≈ 역량 파괴 위험이 낮은 분야.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-related" data-sec="c02-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Casper &amp; Whitley (2004) (Core Reading, 원문 미확인)</li>
+<li>연결: <a href="W10-1.html#c03">W10-1/03 LME vs CME</a> · <a href="W10-1.html#c05">W10-1/05 아시아 자본주의</a> · <a href="W07-2.html#c04">W07-2/04 산업별 DUI·STI</a> · <a href="W07-2.html#c06">W07-2/06 기술체제와 누적성</a> · <a href="W09.html#c09">W09/09 가치 창출 vs 획득</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c02-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Casper &amp; Whitley (2004)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-4</li><li>수업노트/W10_강의기록_261107.md §1-5</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=Whitley">Whitley</a> · <a href="map.html?tag=competence-destruction">competence-destruction</a> · <a href="map.html?tag=appropriability">appropriability</a> · <a href="map.html?tag=sub-sector">sub-sector</a> · <a href="map.html?tag=biotech">biotech</a> · <a href="map.html?tag=software">software</a> · <a href="map.html?tag=middleware">middleware</a> · <a href="map.html?tag=public-science-system">public-science-system</a> · <a href="map.html?tag=risk">risk</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c02-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>역량 파괴 위험과 전유성 위험을 정의하고, 치료제 바이오·미들웨어·플랫폼 바이오가 각각 어디에 놓이는지 설명하라. <span class="tag">서술형</span></li>
+<li>Whitley는 왜 산업 내 하위 부문(sub-sector)까지 내려가서 분석했는가? <span class="tag">서술형</span></li>
+<li>비교형: SIS의 DUI/STI·누적성 구분과 Whitley의 위험 지형도는 어떻게 대응하는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c02">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c01">비즈니스 시스템 — 나라마다 기업이 조직되는 모양이 다르다</a> · <a href="W10-1.html#c03">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</a> · <a href="W10-1.html#c05">아시아 자본주의 매트릭스 — 일본·한국·대만·중국</a> · <a href="W07-2.html#c04">산업별 학습 방식 — DUI와 STI의 조합</a> · <a href="W07-2.html#c06">기술체제와 누적성 — 전기차와 바이브 코딩</a> · <a href="W09.html#c09">글로벌 연결이 이익의 균등 배분을 보장하지 않는다 — 가치 창출 vs 가치 획득</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c03">
+  <h2 class="concept-title">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</h2>
+  <p class="concept-en">Comparative institutional advantage: LME vs CME; the Swedish middleware puzzle and Ericsson as anchor firm (Micro-LME)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 03</span>
+    <span>슬라이드 W10a p8, p9, p10</span>
+    <span class="stars" title="시험 중요도 4/5 — ★★ LME vs CME와 에릭슨의 Micro-LME. 본강의 약 6분에 즉석 질의 북유럽 약 5분, Q3 태양광 FIT 약 6분이 이 개념으로 이어졌다. 로봇에 대한 '대기업이 사줘야' 발언이 있다. SSIP 네 진형과의 대응(X50), 초기 시장을 누가 만드는가(X59)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c03" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c03-definition"><h4>한 줄 정의</h4><p><strong>비교 제도적 우위(comparative institutional advantage)</strong>: 나라마다 제도가 다르니 <strong>잘하는 혁신도 다르다.</strong> 자유시장경제(LME, 영·미)는 유연한 노동시장과 벤처 자본 덕에 <strong>역량 파괴적</strong> 분야에, 조정시장경제(CME, 독일)는 직업훈련과 장기 고용 덕에 <strong>역량 강화적·누적적</strong> 분야에 강하다. 그런데 CME인 스웨덴이 미들웨어 강국이 된 &quot;미스터리&quot;는 <strong>앵커 기업 에릭슨이 국가 안에 작은 LME를 만들어서</strong>였다.</p>
+</div>
+<div class="sec sec-analogy" id="c03-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>LME는 <strong>단기 계약 용병단</strong>(필요하면 바로 뽑고 바로 내보냄 → 새 전술 실험에 유리), CME는 <strong>유소년부터 키운 원클럽맨 팀</strong>(손발이 오래 맞아 정교한 플레이에 유리). 에릭슨은 원클럽맨 팀 안에 &quot;실패해도 돌아올 수 있는&quot; <strong>2군 실험팀</strong>을 따로 만든 셈이다.</p>
+</div>
+<div class="sec sec-core" id="c03-core"><h4>핵심 내용</h4><h3 id="c03-h-lme-vs-cme-w10a-p8">LME vs CME (W10a p8) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p08.jpg" alt="W10a p8 비교 제도적 우위" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p8 비교 제도적 우위</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>자유시장경제(LME) — 영국</strong></th>
+<th><strong>조정시장경제(CME) — 독일</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>집중 분야</td>
+<td>신약 개발, 표준 소프트웨어</td>
+<td>플랫폼 바이오, 기업용 소프트웨어</td>
+</tr>
+<tr>
+<td>제도</td>
+<td>유연한 노동시장(hire-and-fire) + 벤처 자본 중심 금융</td>
+<td>강력한 직업 훈련 + 장기 고용 관행</td>
+</tr>
+<tr>
+<td>맞는 혁신</td>
+<td><strong>&#39;역량 파괴적&#39;</strong> 산업의 극단적 불확실성, 유연한 프로젝트 팀</td>
+<td><strong>&#39;역량 강화적&#39;</strong> 혁신에 필요한 복잡한 조직 루틴, 누적적 지식</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>W10-1/02의 위험 지형도와 겹쳐 읽으면: 역량 파괴 위험이 높은 칸 → LME, 낮은 칸 → CME.</li>
+<li><strong>한국은 섞여 있다.</strong> IMF 이후 LME 쪽으로 많이 틀었지만, 그 전에는 직업훈련·장기 고용 관행을 가진 대기업 중심의 CME 특성이 강했다.</li>
+</ul>
+<h3 id="c03-h-스웨덴-미들웨어의-미스터리와-에릭슨-w10a-p9-10">스웨덴 미들웨어의 미스터리와 에릭슨 (W10a p9–10) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p10.jpg" alt="W10a p10 에릭슨의 생태계 엔진" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p10 에릭슨의 생태계 엔진</figcaption></figure>
+<ul>
+<li>이론상 미들웨어(둘 다 위험 높음)는 LME가 유리해야 하는데, 경직된 고용 시장을 가진 <strong>CME 스웨덴</strong>(스톡홀름)이 유럽 최대 미들웨어 생태계가 됐다.</li>
+<li>답은 <strong>앵커 기업 에릭슨</strong>: 과거 폐쇄적 시스템(독점 언어 Plex, 종신 고용) → 전략적 전환(<strong>WAP·Bluetooth 주도, Erlang 언어 오픈소스화</strong>).<ul>
+<li><strong>기술 표준의 범용화</strong>: 특정 기업 기술이 산업 범용 기술로 → 외부 창업 리스크 감소.</li>
+<li><strong>인사 정책의 전환</strong>: 사내 벤처 자본(CVC), 퇴사 후 창업한 엔지니어의 <strong>재고용 허용</strong>(경력 단절 위험 제거).</li>
+</ul>
+</li>
+<li>결론: 앵커 대기업이 <strong>&#39;기술 표준&#39;과 &#39;안전망&#39;</strong>을 제공해 경직된 국가 제도 안에서도 유연한 급진적 혁신 생태계(<strong>Micro-LME</strong>)가 만들어질 수 있다.</li>
+</ul>
+<h3 id="c03-h-한국-맥락-노조의-반대가-quot-이슈가-안-되는-quot-구조">한국 맥락 — 노조의 반대가 &quot;이슈가 안 되는&quot; 구조</h3>
+<blockquote class="quote-prof quote-bare"><p>지금 저희도 보면 노조에서, 예를 들자면 삼성에서 <strong>3대 메가 프로젝트 투자하는 거를 노조가 반대한다</strong>라고 얘기하지만 &#39;니들 왜 왔냐&#39;라고 얘기가 나오기도 하고. 만약에 <strong>코디네이트 마켓 이코노미의 맥락이었다면 그 반대가 의미가 있고 이슈가 될 텐데</strong>, 우리는 또 그런 게 없기 때문에 삼성이 할 만한 거지. 그리고 또 국가가 지원을 해주죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c03-h-여담-로봇-산업은-왜-안-되나-quot-대기업이-사-줘야-quot">여담 — 로봇 산업은 왜 안 되나: &quot;대기업이 사 줘야&quot;</h3>
+<ul>
+<li>기술혁신학회에서 소개된 프로젝트(국가 성장동력 지정 산업 vs 시장에서 실제로 큰 산업). <strong>로봇</strong>은 노무현 정부 때부터 5~6번 성장동력으로 지정됐지만 여전히 영세하다. 그나마 풀린 건 청소로봇 정도.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>왜 안 되고 있느냐. <strong>우리나라 대기업이 사줘야 되는데 안 사줘</strong>, 여전히. 딴 데 잘하는 애들이 많아. 일본 애들 거 사고, 요즘에 중국 것도 있고. <strong>시장이 받쳐주지 않으면 사실 새로운 생태계를 만드는 건 쉽지 않죠.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li class="supp"><span class="tag tag-supp">보충</span>에릭슨은 스타트업에 <strong>내부 시장</strong>을 만들어 줬고, 한국 대기업은 국산 로봇을 <strong>사 주지 않았다</strong> — 앵커 기업이 &quot;구매자&quot; 역할을 하느냐가 갈림길이라는 대비로 읽을 수 있다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c03-discussion" data-sec="c03-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>즉석 질의 — 북유럽은 어떻게 복지와 혁신을 둘 다 하나</strong>(수업노트 W10 §3): 이론상 복지·강한 노사관계가 있으면 파괴적 혁신이 잘 안 일어나는데 <strong>에릭슨이 그 반례</strong>로 등장한 것. 핀란드 <strong>노키아</strong>는 무너졌다(시장이 작아 버티지 못한 것일 수도). 사민주의 쪽은 &quot;어느 정도 지원이 되면 창의성도 올라간다&quot;고 주장하지만, &quot;생물학적으로 봤을 때 <strong>하쉬한 컨디션에서 오히려 막 뭔가 벌어지죠</strong>&quot;. 에릭슨 같은 기업이 없었다면 스웨덴도 어려웠을 것.</li>
+<li><strong>Q3 국가가 초기 구매 시장 형성에 직접 관여한 사례</strong>(수업노트 W10 §4 Q3, 에릭슨·로봇 비교에서 나온 질문): 태양광 <strong>FIT(발전차액지원제도)</strong> → 사업자 몰려 예산 바닥 → <strong>RPS</strong>로 전환. &quot;<strong>시장을 만들어줬더니 중국만 득을 봤다.</strong> 그거는 독일에서도 나오는 비판&quot;. 중국 업체를 배제하면 <strong>보복(retaliation)</strong>이 오니 글로벌로 생각해야 한다. 국가의 역할은 &quot;<strong>그 판을 짜는 역할, 그 그림을 그려주는 역할</strong>&quot;. → W09/04 태양광 &quot;결국 중국 돈 벌어주는 것&quot;, W06/06 정부가 사용자가 되다와 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-examples" data-sec="c03-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Hall &amp; Soskice(2001)의 VoC가 LME/CME 구분의 표준 출처다. Whitley의 비즈니스 시스템은 이와 병행해 발전했다. (외부 지식, 원문 미확인)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-position" data-sec="c03-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>W08/06(덴마크 Vestas: 정부의 큰 R&amp;D는 실패, 작은 것부터)과 함께 <strong>북유럽 사례</strong>를 두 틀로 볼 수 있다: TIS 기능(Vestas) vs 비즈니스 시스템의 앵커 기업(에릭슨).</li>
+<li class="supp"><span class="tag tag-supp">보충</span>로봇 여담은 W08/09 &quot;수요가 있는 곳에 가야&quot;와 W09/05 &quot;국가 지정 산업(STI) vs 실제로 뜬 산업(DUI)&quot;의 연장이다. 교수님의 <strong>수요 중심</strong> 주장이 BS 강의에서도 반복된다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-related" data-sec="c03-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Casper &amp; Whitley (2004) (Core Reading, 원문 미확인)</li>
+<li>연결: <a href="W10-1.html#c02">W10-1/02 위험 지형도</a> · <a href="W10-1.html#c07">W10-1/07 수요 기반 혁신</a> · <a href="W10-2.html#c04">W10-2/04 네 진형</a> · <a href="W08.html#c06">W08/06 덴마크 Vestas</a> · <a href="W08.html#c09">W08/09 수요가 있는 곳에</a> · <a href="W09.html#c04">W09/04 태양광</a> · <a href="W06.html#c06">W06/06 정부가 사용자가 되다</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c03-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Casper &amp; Whitley (2004)</li><li>Hall &amp; Soskice (2001)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-6</li><li>수업노트/W10_강의기록_261107.md §1-7</li><li>수업노트/W10_강의기록_261107.md §3 즉석 질의 — 북유럽과 에릭슨</li><li>수업노트/W10_강의기록_261107.md §4 Q3 — 국가의 초기 구매 시장</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=Whitley">Whitley</a> · <a href="map.html?tag=LME">LME</a> · <a href="map.html?tag=CME">CME</a> · <a href="map.html?tag=comparative-institutional-advantage">comparative-institutional-advantage</a> · <a href="map.html?tag=Ericsson">Ericsson</a> · <a href="map.html?tag=middleware">middleware</a> · <a href="map.html?tag=anchor-firm">anchor-firm</a> · <a href="map.html?tag=robot">robot</a> · <a href="map.html?tag=demand">demand</a> · <a href="map.html?tag=public-procurement">public-procurement</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c03-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>LME와 CME가 각각 어떤 분야의 혁신에 강한지, 그 제도적 이유와 함께 설명하라. <span class="tag">서술형</span></li>
+<li>스웨덴 미들웨어 사례에서 에릭슨이 한 역할을 설명하고, 이것이 비즈니스 시스템론에 주는 함의(Micro-LME)를 쓰라. <span class="tag">서술형</span></li>
+<li>교수님이 로봇 산업 부진의 원인으로 든 것은 무엇이며, 에릭슨 사례와 어떻게 대비되는가? <span class="tag">비교형</span></li>
+<li>비교형: 덴마크 Vestas(TIS)와 스웨덴 에릭슨(BS) — 북유럽 두 사례는 각 틀에서 무엇을 보여 주는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c03">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c02">역량 파괴 위험 × 전유성 위험 — 하위 부문별 위험 지형도</a> · <a href="W10-1.html#c07">수요 기반 혁신 — 제도는 구조가 아니라 흐름이다</a> · <a href="W10-2.html#c04">SSIP 네 가지 진형 — 시장 주도형·사회민주주의형·중위 코포라티즘형·공공 주도형</a> · <a href="W08.html#c06">사례 2 — 독일 풍력터빈과 덴마크 Vestas</a> · <a href="W08.html#c09">수요가 있는 곳에 가야 한다 — 지역 혁신 생태계의 조건</a> · <a href="W09.html#c04">논문의 네 사례 — 태양광 · CCS · 초기 풍력 · 전기차</a> · <a href="W09.html#c05">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</a> · <a href="W06.html#c06">정부가 사용자가 되다 — 한국 vs 라틴아메리카</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c04">
+  <h2 class="concept-title">동아시아 자본주의의 격변 — 개발국가와 개발 시민권</h2>
+  <p class="concept-en">East Asian capitalism after democratisation and the 1997 crisis: developmental state, developmental citizenship (Chang Kyung-Sup), compressed modernity</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 04</span>
+    <span>슬라이드 W10a p11</span>
+    <span class="stars" title="시험 중요도 4/5 — ★★ 개발국가와 개발 시민권. §1-8 약 10분으로 BS 강의에서 가장 길었다. 교수가 '국민들도 동의했다'고 능동적으로 읽은 대목이 있고 장경섭·압축 근대를 판서했다. Q2 재벌 문제가 이어졌고, 학기 말 개발국가·시민 주제의 예고편이다" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c04" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c04-definition"><h4>한 줄 정의</h4><p>1980–90년대 <strong>민주화</strong>와 1997–98년 <strong>아시아 금융위기(IMF)</strong>로 동아시아 개발국가 모델의 하향식 통제력은 약해졌지만, 각국은 <strong>영미식 주주 자본주의로 수렴하지 않고</strong> 기존 지배 연합과 역사적 경로에 따라 <strong>재편(reconfigured)</strong>되었다. 교수님은 여기에 장경섭의 <strong>개발 시민권(developmental citizenship)</strong>을 붙인다 — 성장 제일주의는 국가가 억지로 시킨 것만이 아니라 <strong>국민도 어느 정도 동의한 계약</strong>이었다.</p>
+</div>
+<div class="sec sec-analogy" id="c04-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>&quot;조금 불편해도 참아 줄 테니, 대신 <strong>꼭 잘살게 해 줘</strong>&quot; — 국민과 국가가 맺은 암묵적 계약. 국민은 피해자이기만 한 게 아니라 <strong>청구서를 쥔 계약 당사자</strong>이기도 했다.</p>
+</div>
+<div class="sec sec-core" id="c04-core"><h4>핵심 내용</h4><h3 id="c04-h-2010년대의-전개-격변과-복원력-w10a-p11">2010년대의 전개: 격변과 복원력 (W10a p11) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p11.jpg" alt="W10a p11 동아시아 자본주의의 격변과 복원력" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p11 동아시아 자본주의의 격변과 복원력</figcaption></figure>
+<ul>
+<li><strong>정치적 변화 — 민주화</strong>: 1980–90년대 한국·대만의 민주화로 권위주의적 발전국가 모델의 하향식 통제력 약화.</li>
+<li><strong>경제적 충격 — 아시아 금융위기</strong>: 1997–98년 IMF의 강도 높은 신자유주의 개혁 요구, 자본 시장 전면 개방 압력.</li>
+<li>결론: &quot;제도적 지진에도 불구하고 영미식 주주 자본주의로 <strong>수렴하지 않았다.</strong> 오히려 각국의 <strong>기존 지배 연합(Dominant Coalitions)</strong>과 역사적 경로에 따라 차별화된 형태로 <strong>재편</strong>되었다.&quot;</li>
+</ul>
+<h3 id="c04-h-용어-발전국가-vs-개발국가">용어: 발전국가 vs 개발국가</h3>
+<ul>
+<li>영어로는 둘 다 <em>developmental state</em>. 처음 쓴 사람은 일본 경제성장을 설명한 <strong>Chalmers Johnson</strong>. 주류는 &quot;발전국가&quot;, 비판적인 쪽은 국가가 끌고 갔다는 의미에서 &quot;개발국가&quot;를 쓴다.</li>
+<li>개발국가는 &quot;<strong>제일 마지막쯤에</strong>&quot; 따로 다룬다고 했다(계획표 12/5).</li>
+</ul>
+<h3 id="c04-h-개발-시민권-국민도-동의했다">개발 시민권 — 국민도 동의했다 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>권위주의 체제는 &quot;경제 성장을 해 줄 테니 기본권 제약을 양해하라&quot;는 <strong>계약</strong>을 했다.</li>
+<li>수동적으로 읽으면 억지로 따른 것이지만, 능동적으로 읽으면 국민이 &quot;대신 잘 살게 해 달라&quot;는 <strong>의무를 국가에 지운 것</strong> → 성장 제일주의에 국민도 동의.</li>
+<li>민주화 이후에도 이 성향은 남아 있다. 현 정부의 3대 메가 프로젝트도 &quot;더 잘 살자&quot;는 이야기이고, 물·전력 문제로 환경 쪽은 시국선언까지 했다. 다문화 가정 우선권 논쟁처럼 <strong>권리와 의무의 시민권 문제</strong>가 계속 나온다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>&#39;<strong>여러분 부자 되세요</strong>&#39; 나와서 외쳤잖아. 사람들이 열광하죠. … 그러니까 <strong>성장 제일주의, 성장 우선주의</strong>가 됐던 거죠. 디벨롭먼털 시티즌십이 그걸 막 억지로 한 게 아니고 <strong>우리 국민들도 거기에 어느 정도 동의를 했다</strong>는 얘기입니다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>수업 끝에 짧게: 장경섭 교수님의 개발 시민권은 원래 <strong>&quot;우리를 압박하는 개념&quot;</strong>으로 처음 쓰였다(수업노트 W10 §4 Q7 끝). → 교수님의 &quot;국민도 동의했다&quot;는 능동적 읽기는 그 위에 얹은 해석이다.</li>
+</ul>
+<h3 id="c04-h-압축-근대-compressed-modernity">압축 근대(compressed modernity)</h3>
+<ul>
+<li>장경섭 교수님의 개념. 동아시아가 근대화를 <strong>시간적으로 압축</strong>하면서 생긴 문제들. 중국에서 베스트셀러가 됐다고 한다. 교수님이 화이트보드에 <strong>Citizenship, Compressed Modernity</strong>를 적었다.</li>
+</ul>
+<h3 id="c04-h-국가-대기업-연합과-약해진-통제력">국가–대기업 연합과 약해진 통제력</h3>
+<ul>
+<li>기업도 이제 자기 목소리를 낸다(최태원 회장 등). 자본의 힘이 커지고 금융위기를 거치며 개발국가의 통제력은 확실히 약해졌다.</li>
+<li>박근혜 정부의 <strong>창조경제혁신센터</strong>: 지역마다 대기업 하나씩(대구–삼성, 부산–롯데 등) 짝지은 <strong>국가–대기업 연합</strong>의 전형. 디지털 창업 붐과 맞물려 의미가 있었고 지금도 유지된다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c04-discussion" data-sec="c04-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>Q2 재벌의 혁신 주체 성격은 왜 시대에 따라 달라졌나</strong>(수업노트 W10 §4 Q2): <strong>기업이 컸다.</strong> 국가가 시키던 때와 달리 기업이 자기 그림을 그린다. 질문자가 &quot;결국 미국식으로 가는 성숙도 문제 아닌가&quot;라고 보충하자, &quot;<strong>시장이 성숙하는 거죠. … 막을 수도 없고 막아서도 안 되고 그건 바람직한 방향</strong>인데, 근데 <strong>시장에 문제가 있다</strong>&quot; — 다른 나라가 미국식으로만 가지 않는다는 것이 이 학자들의 주장.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>개발 시민권은 W01/08 <strong>시민성 = 사회계약</strong>의 한국판 역사 사례로 읽을 수 있다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-examples" data-sec="c04-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Evans(1995)의 <strong>배태된 자율성(embedded autonomy)</strong> — 관료가 기업과 연결되면서도 포획되지 않는 상태가 개발국가 성공의 조건이라는 논의. W08 Q1·W10-2/04의 &quot;일본 퇴직 관료 낙하산&quot;은 그 자율성이 무너진 모습이다. (외부 지식)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-position" data-sec="c04-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>학기 말 <strong>개발국가</strong>(계획표 12/5)·<strong>시민</strong>(12/12) 주제의 예고편. W09/08 &quot;IMF 이후 산업 정책 대신 R&amp;D 정책&quot;과 함께 한국 국가 역할 변화의 역사 축을 이룬다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>교수님의 문제의식 ③ <strong>공공가치와 Civic Actor / Citizenship</strong>(W01)이 비즈니스 시스템 강의에서도 개발 시민권으로 등장한다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-related" data-sec="c04-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Whitley (2016) <em>Changing Asian Business Systems</em> [확인 필요]; Chalmers Johnson; 장경섭(개발 시민권, 압축 근대) — 원문 미확인</li>
+<li>연결: <a href="W10-1.html#c05">W10-1/05 아시아 자본주의 매트릭스</a> · <a href="W10-2.html#c07">W10-2/07 2-Track</a> · <a href="W09.html#c08">W09/08 기업·국가·시민사회</a> · <a href="W01.html#c08">W01/08 시민성</a> · <a href="W07-1.html#c01">W07-1/01 한국 R&amp;D</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c04-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Johnson (1982) MITI and the Japanese Miracle</li><li>장경섭 — 개발 시민권, 압축 근대</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-8</li><li>수업노트/W10_강의기록_261107.md §1-9 압축 근대</li><li>수업노트/W10_강의기록_261107.md §4 Q7 끝 — 개발 시민권은 원래 압박하는 개념</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=developmental-state">developmental-state</a> · <a href="map.html?tag=developmental-citizenship">developmental-citizenship</a> · <a href="map.html?tag=compressed-modernity">compressed-modernity</a> · <a href="map.html?tag=democratisation">democratisation</a> · <a href="map.html?tag=IMF">IMF</a> · <a href="map.html?tag=dominant-coalition">dominant-coalition</a> · <a href="map.html?tag=Korea">Korea</a> · <a href="map.html?tag=citizenship">citizenship</a> · <a href="map.html?tag=growth-first">growth-first</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c04-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>민주화와 아시아 금융위기 이후 동아시아 자본주의가 영미식으로 수렴하지 않은 이유를 &#39;지배 연합&#39;과 &#39;경로&#39;로 설명하라. <span class="tag">서술형</span></li>
+<li>개발 시민권(developmental citizenship)이란 무엇이며, 교수님은 이를 어떻게 &#39;능동적으로&#39; 읽었는가? <span class="tag">서술형</span></li>
+<li>발전국가와 개발국가라는 두 번역어의 차이를 설명하라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c04">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c05">아시아 자본주의 매트릭스 — 일본·한국·대만·중국</a> · <a href="W10-2.html#c04">SSIP 네 가지 진형 — 시장 주도형·사회민주주의형·중위 코포라티즘형·공공 주도형</a> · <a href="W10-2.html#c07">한국의 포지션과 2-Track 전략</a> · <a href="W09.html#c08">기업·국가·시민사회가 기능을 함께 만든다 — 그리고 한국은 왜 국가가 나서나</a> · <a href="W01.html#c08">시민성 — 사회계약과 네 가지 유형</a> · <a href="W06.html#c06">정부가 사용자가 되다 — 한국 vs 라틴아메리카</a> · <a href="W07-1.html#c01">한국의 R&amp;D 투자와 산업정책에서 과학기술혁신정책으로</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c05">
+  <h2 class="concept-title">아시아 자본주의 매트릭스 — 일본·한국·대만·중국</h2>
+  <p class="concept-en">Asian capitalism matrix: Japan (network), Korea (state–chaebol), Taiwan (co-governance), China (party-state)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 05</span>
+    <span>슬라이드 W10a p12, p13, p14, p15</span>
+    <span class="stars" title="시험 중요도 4/5 — ★★ 아시아 자본주의 4국 매트릭스. §1-9–1-10 약 12분으로 BS 덱에서 가장 길다. 비교표 자체가 출제형이다. 한국은 'GIS 네 기능을 국가가 지도', TSMC는 '시장이 키웠다'는 발언이 있고, NTT–아이폰 쇼크를 역량 파괴 개념으로 응용할 수 있다" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c05" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c05-definition"><h4>한 줄 정의</h4><p>동아시아 네 나라는 같은 &quot;아시아 모델&quot;이 아니라 <strong>4국 4색</strong>이다. 일본은 <strong>네트워크형</strong>(계열), 한국은 <strong>국가–재벌 주도형</strong>, 대만은 <strong>공동 거버넌스형</strong>(중소기업·IT 그룹), 중국은 <strong>당–국가 자본주의</strong>. 지배구조·국가의 역할·핵심 혁신 전략이 다 다르다. 한국은 이제 남의 모델을 따라 하는 게 아니라 <strong>모델을 고안해 제안할 수 있는 수준</strong>에 와 있다.</p>
+</div>
+<div class="sec sec-analogy" id="c05-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>같은 동아시아 리그의 네 팀: 일본은 <strong>오래 손발 맞춘 클럽 연합</strong>, 한국은 <strong>감독(국가)이 대표 선수(재벌)를 몰아 키운 팀</strong>, 대만은 <strong>해외 빅클럽(미국 시장)과 긴밀히 거래하는 작은 클럽들</strong>, 중국은 <strong>구단주(당)가 직접 경기장에 내려와 지휘하는 팀</strong>.</p>
+</div>
+<div class="sec sec-core" id="c05-core"><h4>핵심 내용</h4><h3 id="c05-h-4국-4색의-진화-w10a-p12">4국 4색의 진화 (W10a p12) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p12.jpg" alt="W10a p12 아시아 자본주의 매트릭스" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p12 아시아 자본주의 매트릭스</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>일본</th>
+<th>한국</th>
+<th>대만</th>
+<th>중국</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>자본주의 유형</td>
+<td>네트워크형</td>
+<td>국가–재벌 주도형</td>
+<td>공동 거버넌스형</td>
+<td>당–국가 자본주의</td>
+</tr>
+<tr>
+<td>기업 지배구조</td>
+<td>계열(Keiretsu) 기반 경영자 지배</td>
+<td>가족 소유 거대 기업집단(재벌)</td>
+<td>중소기업 및 IT 비즈니스 그룹</td>
+<td>국영기업(SOE) 및 당 연계 민간기업</td>
+</tr>
+<tr>
+<td>국가의 역할</td>
+<td>관민 협의를 통한 점진적 조정</td>
+<td>하향식 압축 성장 및 선별적 지원</td>
+<td>과기단지 중심의 협력적 촉진자</td>
+<td>융합적/직접적 통제 및 막대한 보조금</td>
+</tr>
+<tr>
+<td>핵심 혁신 전략</td>
+<td>공정 고도화 및 점진적 혁신</td>
+<td>대규모 시스템 통합 및 추격형 혁신</td>
+<td>글로벌 밸류체인 밀착 및 흡수적 혁신</td>
+<td>국가 주도 급진적 스케일업</td>
+</tr>
+</tbody></table></div>
+<h3 id="c05-h-한국-gis-네-기능을-모두-국가가-지도했다">한국 — GIS 네 기능을 모두 국가가 지도했다 <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>자본이 없으니 저축·외자를 나라가 모아 대표 선수를 키웠다. 중국은 시장이 크니 &quot;니들이 알아서 싸워라&quot;가 가능했지만, 한국은 시장이 밖에 있어 그럴 돈이 없었다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>지난번에 글로벌 이노베이션 시스템 할 때 뭐였습니까? <strong>놀리지 크리에이션, 인베스트먼트 모빌라이제이션, 마켓 포메이션, 테크놀로지 레지티메이션</strong>, 이 4가지 펑션. 이걸 다 <strong>국가가 지도했다</strong>는 거죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+<blockquote class="quote-prof quote-bare"><p>정주영 회장님 멋진 말이 있죠? &#39;<strong>해봤어?</strong>&#39; … 이제 &#39;하면 된다&#39;는 안 통해. 하면 안 되는 거 얼마나 많은데. 근데 <strong>&#39;해봐야 안다&#39;, &#39;해보면 안다&#39;까지는 되겠죠.</strong> 그거는 아마 우리의 스피릿이 될 거라고.</p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>p14 한국: 순환출자·비은행 금융기관을 통한 <strong>가족 통제</strong> 유지, 막대한 자본 동원과 톱다운 의사결정으로 메모리 반도체·스마트폰에서 압도적 스케일업. 문제는 <strong>노동시장 이중화</strong> — 정규직 조직 몰입은 강화되고 비정규직·하청과의 격차는 고착.</li>
+</ul>
+<h3 id="c05-h-일본-ntt와-아이폰-쇼크-w10a-p13">일본 — NTT와 아이폰 쇼크 (W10a p13)</h3>
+<ul>
+<li>메인뱅크 중심 계열, 내부자 통제, 장기적 관계. <strong>NTT</strong>가 공들여 만든 생태계를 <strong>아이폰이 날려 버렸다.</strong> 점진적 혁신·장기 숙련에는 강하지만 <strong>디지털로 넘어가지 못했다</strong> = W10-1/02의 <strong>역량 파괴적 혁신을 못한 것</strong>.</li>
+<li>일본은 원래 영주들이 비등비등하던 비중앙집권적 사회 → 천황제를 배경으로 중앙 집중(녹취 일부 불명확).</li>
+</ul>
+<h3 id="c05-h-대만-tsmc는-시장이-키웠다-w10a-p15">대만 — TSMC는 시장이 키웠다 (W10a p15)</h3>
+<ul>
+<li>가족·친족 중심이라 어디든 떠날 수 있는 구조 → 큰 걸 만들기보다 <strong>시장과의 연결을 단단히 하는</strong> 중소기업 중심, 미국과의 네트워크.</li>
+<li>국민당의 수직적 통제에서 벗어나 정권 교체 이후 국가가 인프라·기초 R&amp;D를 제공하는 <strong>촉진자</strong>로.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p><strong>TSMC라는 회사가 국가에서 막 키워가지고 됐다기보다는 시장이 키우는 겁니다.</strong> 시장에서 와가지고 &#39;얘 좀 해줘, 이것 좀 해줘&#39; 이러면서 여기저기 하다 보니까 얘가 커진 거예요. … 기술이 더 <strong>해자</strong>를 만들 수 있는 거죠. 다른 애들이 접근 못하게 하는, <strong>어프로프리어빌리티를 높이는</strong>.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c05-h-중국-당-국가-자본주의">중국 — 당–국가 자본주의</h3>
+<ul>
+<li>디지털 시대에 더 강해졌다. 양극화·지역 격차가 커도 &quot;옛날보다 나아졌으니&quot; 문제 제기가 적고 내셔널리즘이 있다. 다만 시진핑이 10년 교체 관행을 깨 <strong>한 사람에게 너무 집중</strong>되어 후계 리스크가 있다. 그래도 AI 등에서 미국이 누를 수 없는 경쟁자가 됐다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c05-discussion" data-sec="c05-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>W08/08 <strong>황혜란의 대덕 vs 신주</strong>(대만 ITRI → UMC·TSMC 분사, 한국 OBM vs 대만 OEM)와 같은 대비가 비즈니스 시스템 틀에서 다시 나왔다. 교수님은 이번엔 &quot;국가가 키운 게 아니라 <strong>시장이 키웠다</strong>&quot;에 방점을 찍었다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>한국의 <strong>노동시장 이중화</strong>는 W10-2/04(중위 코포라티즘형 &#39;노동 이중구조 80%&#39;), W10-2/07(Q7 &quot;비정규직 확대 = market-based 절충&quot;)와 이어진다. 김예나의 두 번째 시트 질문(노동시장 이중화는 병리인가 전략인가)은 시간상 읽히지 않았다(수업노트 W10 정제 노트).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-examples" data-sec="c05-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>한국 재벌의 &quot;추격형 혁신&quot;은 W07-2/10 DRAM 누적성 사례와, 일본의 디지털 전환 실패는 W06/05 일본 NIS 논의와 함께 보면 좋다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-position" data-sec="c05-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>W09/02 GIS 네 기능을 <strong>&quot;누가 수행했나&quot;</strong>로 다시 읽는 연습. 한국은 국가가 네 기능을 모두 지도한 경우, 대만은 시장(해외 고객)이 시장 형성 기능을 맡은 경우.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W10-1/04의 &quot;수렴하지 않고 재편되었다&quot;의 구체적 결과물이 이 매트릭스다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-related" data-sec="c05-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Whitley (2016) <em>Changing Asian Business Systems</em> [확인 필요]</li>
+<li>연결: <a href="W10-1.html#c04">W10-1/04 개발국가와 개발 시민권</a> · <a href="W10-1.html#c02">W10-1/02 전유성</a> · <a href="W10-2.html#c04">W10-2/04 네 진형</a> · <a href="W09.html#c02">W09/02 GIS 네 기능</a> · <a href="W08.html#c08">W08/08 대덕 vs 신주</a> · <a href="W06.html#c05">W06/05 일본 NIS</a> · <a href="W07-2.html#c10">W07-2/10 DRAM</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c05-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Whitley (2016) Changing Asian Business Systems</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-9</li><li>수업노트/W10_강의기록_261107.md §1-10</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=Asian-capitalism">Asian-capitalism</a> · <a href="map.html?tag=Japan">Japan</a> · <a href="map.html?tag=Korea">Korea</a> · <a href="map.html?tag=Taiwan">Taiwan</a> · <a href="map.html?tag=China">China</a> · <a href="map.html?tag=keiretsu">keiretsu</a> · <a href="map.html?tag=chaebol">chaebol</a> · <a href="map.html?tag=TSMC">TSMC</a> · <a href="map.html?tag=NTT">NTT</a> · <a href="map.html?tag=labour-dualism">labour-dualism</a> · <a href="map.html?tag=GIS-functions">GIS-functions</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c05-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>일본·한국·대만·중국의 자본주의 유형과 핵심 혁신 전략을 비교하라. <span class="tag">비교형</span></li>
+<li>교수님은 한국의 개발 모델을 GIS 네 기능으로 어떻게 설명했는가? <span class="tag">서술형</span></li>
+<li>일본의 NTT–아이폰 쇼크를 역량 파괴 위험 개념으로 설명하라. <span class="tag">서술형</span></li>
+<li>&quot;TSMC는 국가가 아니라 시장이 키웠다&quot;는 주장을 전유성(appropriability)과 연결해 설명하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c05">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c04">동아시아 자본주의의 격변 — 개발국가와 개발 시민권</a> · <a href="W10-1.html#c02">역량 파괴 위험 × 전유성 위험 — 하위 부문별 위험 지형도</a> · <a href="W10-2.html#c04">SSIP 네 가지 진형 — 시장 주도형·사회민주주의형·중위 코포라티즘형·공공 주도형</a> · <a href="W09.html#c02">GIS의 네 기능, 시스템 경계, 구조적 연결</a> · <a href="W08.html#c08">황혜란의 대덕 vs 신주 — 같은 개발국가 출발, 다른 진화</a> · <a href="W06.html#c05">Freeman의 기술 인프라 — 액터가 아니라 네트워크</a> · <a href="W07-2.html#c10">대량생산 산업 사례와 기술 안보 — DRAM·자동차·철강·제약</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c06">
+  <h2 class="concept-title">공급자 편향 — 그리고 소비자도 DUI를 한다</h2>
+  <p class="concept-en">Producer (supply-side) bias of business systems and NIS; consumers' DUI learning in B2C industries (professor's argument)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 06</span>
+    <span>슬라이드 W10a p16, p17</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★ 공급자 편향과 소비자의 DUI. 약 3.5분으로 짧았지만 교수가 덱에 직접 넣은 자기 주장이고 화이트보드 판서까지 했다. 공급자 편향 비판의 네 번째 판(X52), STI/DUI 다섯 번째 쓰임(X53), 게임·K-pop 세 이론(X54)" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c06" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c06-definition"><h4>한 줄 정의</h4><p>Whitley의 기업 시스템과 전통적 NIS는 모두 <strong>&quot;어떻게 기술을 잘 만들 것인가&quot;(생산 역량, supply-side)</strong>만 설명하는 틀이다. <strong>사용자·소비자 수요·사회적 수용성을 설계할 제도</strong>가 빠져 있다(누락된 퍼즐). 교수님은 여기서 한 걸음 더 나가, 국가가 키우지 않고 시장에서 큰 산업(게임·K-pop·화장품·식품)은 <strong>B2C</strong>이고, 그 힘은 <strong>소비자들의 DUI</strong>라고 읽는다. — 덱 후반은 <strong>교수님 본인이 넣은 문제 제기</strong>다.</p>
+</div>
+<div class="sec sec-analogy" id="c06-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>명품 주방(R&amp;D·클러스터·금융)만 공들여 짓고 <strong>손님이 뭘 먹고 싶어 하는지는 묻지 않는 식당</strong>. 반대로 떡볶이 가게는 단골들이 &quot;덜 맵게&quot;, &quot;치즈 추가&quot;를 계속 요구하며 메뉴를 같이 만들었다 — 손님도 학습하고, 가게도 손님에게서 배운다.</p>
+</div>
+<div class="sec sec-core" id="c06-core"><h4>핵심 내용</h4><h3 id="c06-h-2020년대의-맹점-누락된-퍼즐-w10a-p16">2020년대의 맹점 — 누락된 퍼즐 (W10a p16) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p16.jpg" alt="W10a p16 공급자 편향적 혁신 체제의 한계" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p16 공급자 편향적 혁신 체제의 한계</figcaption></figure>
+<ul>
+<li>&quot;휘틀리의 &#39;기업 시스템&#39;과 전통적 &#39;국가 혁신 체제&#39;는 <strong>&#39;생산 역량(Supply-side)&#39;</strong> 설명 틀을 구축했다.&quot;</li>
+<li>&quot;국가 개입, 금융 펀딩, 직업 훈련, 공공 R&amp;D… 이 모든 것은 <strong>&#39;어떻게 기술을 잘 만들 것인가?&#39;</strong>에만 집중되어 있다.&quot;</li>
+<li>&quot;현대의 혁신은 단순한 &#39;기술 개발&#39;이 아니라 <strong>&#39;사회기술적 전환(Socio-Technical Transition)&#39;</strong>이다. 이 체제에는 <strong>사용자(User), 소비자 수요, 그리고 사회적 수용성을 설계할 제도가 누락</strong>되어 있다.&quot;</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>이걸 다 <strong>공급자 편향</strong>을 가지고 있는 것이죠. 다 <strong>어떻게 만들지만 생각하는 거예요. 근데 어떻게 쓰여야 될지에 대해서는 많이 고민을 안 하는.</strong> 그래서 기술 개발이 아니라 사회기술적 전환이다.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c06-h-무너진-균형-생산자-편향성의-저울-w10a-p17">무너진 균형 — 생산자 편향성의 저울 (W10a p17)</h3>
+<figure class="slide"><img src="images/W10a/p17.jpg" alt="W10a p17 생산자 편향성의 오류" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p17 생산자 편향성의 오류</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>공급 및 생산자 중심 제도 (무겁다)</th>
+<th>수요 및 사용자 중심 제도 (비어 있다)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R&amp;D 보조금 · 산학연 클러스터 · 기업 지배구조 개편 · 공급망 금융 지원</td>
+<td>초기 시장 창출 및 공공 조달 · 규제 샌드박스 및 사회적 실험 · 사용자 수용성 및 전환 비용 지원</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>&quot;기술을 밀어내기(Push)만 하고 당겨줄(Pull) 제도가 없으면, 완벽한 기업 시스템도 디지털 시대의 혁신 문턱을 넘지 못한다.&quot;</li>
+</ul>
+<h3 id="c06-h-시장이-키운-산업-게임-화장품-k-pop-식품">시장이 키운 산업 — 게임·화장품·K-pop·식품</h3>
+<ul>
+<li>기술혁신학회 프로젝트로 다시 연결: 이 네 산업은 국가가 키운 게 아니라 <strong>&quot;지들이 알아서&quot; 시장을 통해</strong> 컸다. 처음부터 세계 시장에 나가 필요한 R&amp;D를 끌어왔다. R&amp;D의 깊이가 얼마나 될지, AI로 얼마나 바뀔지가 궁금한 지점.</li>
+</ul>
+<h3 id="c06-h-화이트보드-gis-사분면-위의-한국-산업-소비자도-dui를-한다">화이트보드 — GIS 사분면 위의 한국 산업: 소비자도 DUI를 한다 <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10/261107_화이트보드_GIS매트릭스.jpg" alt="화이트보드 GIS 매트릭스" loading="lazy" decoding="async" width="4000" height="3000"><figcaption>화이트보드 GIS 매트릭스</figcaption></figure>
+<ul>
+<li>W09의 GIS 사분면(세로 STI↔DUI, 가로 customization↔standardization)을 다시 그리고 한국 산업을 배치:<ul>
+<li><strong>위(STI) — 로봇·바이오·소재</strong>: 대부분 <strong>B2B</strong>.</li>
+<li><strong>아래(DUI) — 게임·K-pop·화장품·식품</strong>: <strong>B2C</strong>. (게임은 standardization 쪽이 아닌가 하고 짚었다)</li>
+</ul>
+</li>
+<li>아래쪽은 <strong>소비자들의 DUI</strong>: 소비자도 쓰면서 배우고, 더 좋은 것을 요구하고, 생산자와 상호작용한다.</li>
+<li>위쪽(B2B) 산업의 문제는 국내에서 <strong>소비자와의 상호작용이 잘 안 된다</strong>는 것 → 해외에 팔든지, 디지털 기술로 그 상호작용을 어떻게 만들지가 다음 과제.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>게임, K팝, 그 다음에 화장품, 식품도 있어요. 밑에 있죠. … <strong>DUI의, 소비자들의 DUI. 소비자들도 학습한다.</strong> 생산자들만 DUI 하는 게 아니고 현장에서 소비자들도 DUI 한다 이거죠. … 근데 여기는 뭡니까? <strong>로봇, 바이오, 소재 이런 애들 대부분 다 B2B예요. 얘는 B2C입니다.</strong></p><footer class="quote-cite">교수님</footer></blockquote>
+<ul>
+<li>&quot;하단 = B2C&quot;는 <strong>Binz &amp; Truffer(2017)의 정의가 아니라 교수님의 한국 산업 배치 읽기</strong>다. 교수님은 GIS 사분면을 빌려 학회 프로젝트의 산업을 얹고 B2B/B2C 구분을 덧붙였다(수업노트 W10 §1-12의 확인 사항). 원 논문의 DUI 쪽 사례(풍력 등)와는 별개로 읽어야 한다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c06-discussion" data-sec="c06-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>📝 <strong>김예나의 실시간 메모</strong>(수업노트 W10 §1-12): &quot;상단(STI)은 B2B, 하단(DUI)은 B2C. 특히 하단은 소비자들의 DUI다.&quot; → 녹취 대조 결과 교수님의 해석으로 확인.</li>
+<li>토론 질문 후보(수업노트 W10 정제 노트): <strong>소비자의 DUI는 SIS의 사용자 공동혁신형(W07-2/09)과 같은 개념인가, GIS 사분면의 축 자체를 바꾸는 것인가.</strong></li>
+<li class="supp"><span class="tag tag-supp">보충</span>Term paper 연결: 학회 프로젝트에서 <strong>게임</strong>이 &quot;국가가 아니라 시장·소비자 DUI로 큰 B2C 산업&quot;으로 분류된 것은 주제1(게임) 케이스의 배경 근거가 될 수 있다.</li>
+<li>🔗 수업노트 W13 §12 김예나 Q1: 이 파일의 &quot;B2C 소비자의 DUI&quot;를 W13 사회적 실천 접근과 연결한 질문. &quot;그게 대부분 보면 다 공급하는 사람들 입장이야 … 쓰는 사람 입장은 별로 얘기가 안 됐던 거예요.&quot; 기업 루틴과 소비 실천을 &quot;동일시하지 않는다&quot;는 건 &quot;아직 거기까지는 진도가 안 나갔다는 얘기&quot; → <a href="W13.html#c07">W13/07</a>.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-examples" data-sec="c06-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>von Hippel의 <strong>사용자 혁신(user innovation)</strong>·리드 유저 개념이 &quot;소비자도 학습하고 혁신한다&quot;의 고전적 근거. 게임 모드(mod) 커뮤니티, 화장품 리뷰 커뮤니티가 전형적 예. (외부 지식)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-position" data-sec="c06-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span><strong>공급자 편향 비판은 이 수업의 반복 주제다</strong>: W05-1/13(Mode 2·TH의 공급자 중심성) → W06/10(NIS는 &quot;매니저 입장&quot;) → W08/07(TIS의 정치 주변화) → <strong>W10-1/06(BS·NIS의 생산자 편향)</strong>. 교수님은 매주 기존 담론 → 비판 → 자기 주장으로 가는데, BS 강의에서는 비판이 덱 자체에 들어가 있다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>STI/DUI의 <strong>다섯 번째 쓰임</strong>: 기업(W02-1/03) → 국가(W06/07) → 산업(W07-2/04) → 국제 이동성(W09/03) → <strong>소비자의 DUI(W10-1/06)</strong>. 학습 주체를 생산자에서 소비자로 옮겼다는 점이 새롭다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W02-1/07 사용자–생산자 상호작용(Lundvall)의 수요 측 버전.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-related" data-sec="c06-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>연결: <a href="W10-1.html#c07">W10-1/07 수요 기반 혁신</a> · <a href="W10-1.html#c03">W10-1/03 로봇 — 대기업이 사 줘야</a> · <a href="W09.html#c03">W09/03 두 축과 네 유형</a> · <a href="W09.html#c05">W09/05 한국 산업을 사분면에</a> · <a href="W07-2.html#c09">W07-2/09 사용자 공동혁신형</a> · <a href="W06.html#c06">W06/06 K-pop·게임</a> · <a href="W05-1.html#c13">W05-1/13 공급자 중심성</a> · <a href="W06.html#c10">W06/10 권력정치와 시민</a> · <a href="W02-1.html#c07">W02-1/07 사용자–생산자</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c06-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-11</li><li>수업노트/W10_강의기록_261107.md §1-12 화이트보드</li><li>수업노트/W13_강의기록_261128.md §12 김예나 Q1 — 소비자의 DUI를 이론화한 것이 사회적 실천 접근인가</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=producer-bias">producer-bias</a> · <a href="map.html?tag=supply-side">supply-side</a> · <a href="map.html?tag=demand-side">demand-side</a> · <a href="map.html?tag=DUI">DUI</a> · <a href="map.html?tag=B2B">B2B</a> · <a href="map.html?tag=B2C">B2C</a> · <a href="map.html?tag=game">game</a> · <a href="map.html?tag=K-pop">K-pop</a> · <a href="map.html?tag=cosmetics">cosmetics</a> · <a href="map.html?tag=GIS-quadrant">GIS-quadrant</a> · <a href="map.html?tag=professor-argument">professor-argument</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c06-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>Whitley의 기업 시스템과 NIS가 공통으로 가진 &#39;공급자(생산자) 편향&#39;이란 무엇이며, 빠져 있는 제도는 무엇인가? <span class="tag">서술형</span></li>
+<li>교수님이 말한 &#39;소비자들의 DUI&#39;란 무엇인가? 게임·K-pop과 로봇·바이오를 대비해 설명하라. <span class="tag">비교형</span></li>
+<li>비교형: 공급자 중심성 비판이 Mode 2·TH(W05), NIS(W06), TIS(W08), BS(W10)에서 각각 어떻게 나타났는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c06">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c07">수요 기반 혁신 — 제도는 구조가 아니라 흐름이다</a> · <a href="W10-1.html#c03">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</a> · <a href="W09.html#c03">두 축과 네 유형 — 혁신 방식 × 가치평가 방식</a> · <a href="W09.html#c05">한국 성장동력 산업을 사분면에 놓으면 — 바이오·로봇·K-Pop·게임</a> · <a href="W07-2.html#c09">한국 산업 사례와 '사용자 공동혁신형' — 휴대폰·게임·음악재생기</a> · <a href="W06.html#c06">정부가 사용자가 되다 — 한국 vs 라틴아메리카</a> · <a href="W05-1.html#c13">공급자 중심성 비판 (교수님의 핵심 주장)</a> · <a href="W06.html#c10">NIS의 한계 ① — 권력정치와 시민의 자리</a> · <a href="W02-1.html#c07">사용자–생산자 상호작용과 조직화된 시장</a> · <a href="W13.html#c07">생산과 소비의 상호작용 — 기업 행위와 소비 실천을 나란히 보기</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c07">
+  <h2 class="concept-title">수요 기반 혁신 — 제도는 구조가 아니라 흐름이다</h2>
+  <p class="concept-en">Flipping the framework: demand-based innovation, comparative institutional advantage as synchronisation; institutions as flow, not structure (professor's argument)</p>
+  <div class="concept-meta">
+    <span>W10-1 · 개념 07</span>
+    <span>슬라이드 W10a p18, p19, p20</span>
+    <span class="stars" title="시험 중요도 4/5 — ★★ 수요 기반 혁신, '제도는 구조가 아니라 흐름'. §1-13 약 5분. BS 강의의 결론이자 교수의 대안(수요의 축, 동기화)이다. 구조→변용→전환 요약 슬라이드가 답안 뼈대가 되고, 시민 인식론·전환 프레임과 연결된다(X59)" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c07" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c07-definition"><h4>한 줄 정의</h4><p>Whitley의 네 기둥(국가·금융·노동·신뢰)은 <strong>공급의 축</strong>으로 &#39;기술적 실행 가능성&#39;을 확보하고, 공공 조달·규제 혁신·시민 참여·임팩트 투자는 <strong>수요의 축</strong>으로 &#39;사회적 시장성&#39;을 확보한다. 둘이 맞물릴 때 <strong>참된 사회기술적 전환</strong>이 일어난다. 그래서 미래의 비교 제도적 우위는 <strong>&quot;누가 가장 좋은 기술을 만드느냐&quot;가 아니라 &quot;누가 가장 빠르게 기술을 사회 시스템과 동기화(synchronization)시키느냐&quot;</strong>에 달려 있다. <strong>제도는 구조가 아니라 흐름이다.</strong> — Whitley를 넘어선 <strong>교수님의 결론</strong>이다.</p>
+</div>
+<div class="sec sec-analogy" id="c07-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>댐(견고한 성벽)은 물을 막아 두지만, 잘 설계된 <strong>수로</strong>는 물을 원하는 곳으로 흘려 보낸다. 좋은 제도는 변화를 막는 댐이 아니라, 새 기술과 사람들의 수요가 <strong>잘 흐르게 하는 수로</strong>다.</p>
+</div>
+<div class="sec sec-core" id="c07-core"><h4>핵심 내용</h4><h3 id="c07-h-프레임워크-뒤집기-공급의-축-수요의-축-w10a-p18">프레임워크 뒤집기 — 공급의 축 + 수요의 축 (W10a p18) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p18.jpg" alt="W10a p18 수요 기반 혁신의 통합" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p18 수요 기반 혁신의 통합</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>공급의 축 (Axis of Supply)</th>
+<th>수요의 축 (Axis of Demand)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>휘틀리의 4대 기둥(국가, 금융, 노동, 신뢰)</td>
+<td>공공 조달, 규제 혁신, 시민 참여, 임팩트 투자</td>
+</tr>
+<tr>
+<td>→ 기술적 실행 가능성 확보</td>
+<td>→ 사회적 시장성 확보</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>두 축이 만나는 곳 = <strong>참된 사회기술적 전환(True Socio-Technical Transition)</strong>.</li>
+<li>&quot;미래의 비교 제도적 우위(Comparative Institutional Advantage)는 &#39;누가 가장 좋은 기술을 만드느냐&#39;가 아니라, <strong>&#39;누가 가장 빠르게 기술을 사회 시스템과 동기화(Synchronization) 시키느냐&#39;</strong>에 달려 있다.&quot;</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W10-1/03의 &#39;비교 제도적 우위&#39;(LME는 신약, CME는 플랫폼 바이오)를 <strong>수요 쪽으로 재정의</strong>한 것이다.</li>
+</ul>
+<h3 id="c07-h-소비자들이-생각하는-세계">소비자들이 생각하는 세계</h3>
+<ul>
+<li>장표는 Gemini로 만들었지만 &quot;그 월드가 분명히 있다&quot;. <strong>소비자들이 생각하는 세계</strong>, 전문가 판단과 상관없는 세계가 있는데 국가도 기업도 <strong>대량생산·대량소비</strong>에 맞춰 와서 많이 생각을 못 했다.</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p>소비자들이 생각하는 세계. 그 세계는 &#39;그냥 만들어서 팔면 되지 뭐 말이 많아&#39; 했는데, 자꾸 &#39;이거는 내가 원하는 게 아닌데&#39; 사람들이 얘기하는 거지. … 마케팅 하시는 분들 계시니까 그 <strong>월드가 점점 중요해지고 있다</strong>는 거. 한 탕은 못하지. <strong>단단하게 오래 가고</strong>, 그런 걸 바라보면 생각들을 하셔야 될 거.</p><footer class="quote-cite">교수님</footer></blockquote>
+<blockquote class="quote-prof quote-bare"><p>제가 이제 제미나이를 써서 만든 건데… 이런 거 해놓고 <strong>설명 못하면 깨져야지</strong>, 회사에서. … 내용을 담아야지.</p><footer class="quote-cite">교수님</footer></blockquote>
+<h3 id="c07-h-요약-진화하는-제도의-설계도-w10a-p19">요약 — 진화하는 제도의 설계도 (W10a p19)</h3>
+<figure class="slide"><img src="images/W10a/p19.jpg" alt="W10a p19 진화하는 제도의 설계도" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p19 진화하는 제도의 설계도</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>시대</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1990s–2000s 구조의 시대</strong></td>
+<td>수렴론을 극복하고, 자본주의의 다양성과 산업별 위험 구조(전유성/역량파괴)에 따른 비교 우위를 증명 (→ W10-1/01–03)</td>
+</tr>
+<tr>
+<td><strong>2010s 변용의 시대</strong></td>
+<td>금융 위기와 세계화 속에서도 동아시아 국가들은 역사적 경로 의존성을 유지하며 독자적으로 진화 (→ W10-1/04–05)</td>
+</tr>
+<tr>
+<td><strong>2020s+ 전환의 시대</strong></td>
+<td>생산자 편향성을 극복하고, &#39;수요 기반 혁신&#39;을 통합한 새로운 사회기술적 거버넌스 구축이 필수적 (→ W10-1/06–07)</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span>이 표가 <strong>W10-1 전체의 목차</strong>다. 서술형 답안의 뼈대로 그대로 쓸 수 있다.</p>
+<h3 id="c07-h-제도는-구조가-아니라-흐름이다-w10a-p20">제도는 구조가 아니라 흐름이다 (W10a p20) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W10a/p20.jpg" alt="W10a p20 제도는 구조가 아니라 흐름이다" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W10a p20 제도는 구조가 아니라 흐름이다</figcaption></figure>
+<ul>
+<li>&quot;가장 강력한 기업 시스템은 외부의 압력을 거부하는 <strong>&#39;견고한 성벽&#39;</strong>이 아니라, 새로운 혁신과 수요의 에너지를 가장 효율적으로 흐르게 만드는 <strong>&#39;정교한 수로&#39;</strong>를 가진 시스템이다.&quot;</li>
+</ul>
+<blockquote class="quote-prof quote-bare"><p><strong>가까이서 보면 구조는 구조인데, 멀리서 보면 흐르니까</strong> 구도가 변하게 돼 있죠. 경쟁과 투쟁과 밀당의 모습에서 이렇게 돼 있는 거죠.</p><footer class="quote-cite">교수님</footer></blockquote>
+</div>
+<details class="sec sec-fold" id="c07-discussion" data-sec="c07-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>마무리: 비즈니스 시스템은 기술경영 대학원생의 <strong>주류 비즈니스 관점</strong>과 더 맞을 수 있다. 일반 비즈니스 입장에서 기술은 새로 부과되는 요소이고, 그것이 전체를 어떻게 흔드는지 보는 틀(수업노트 W10 §1-13).</li>
+<li>수요의 축 중 <strong>공공 조달·초기 시장 창출</strong>이 실제로 어떻게 작동했는지는 Q3 태양광 FIT 사례(W10-1/03 논점)에서 이어졌다 — 시장을 만들어 줬더니 중국 업체만 득을 본 부작용까지.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-examples" data-sec="c07-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>Edler &amp; Georghiou(2007) 등의 <strong>수요 측 혁신정책(demand-side innovation policy)</strong> 논의 — 공공 조달, 리드 마켓, 규제 — 가 &#39;수요의 축&#39;의 정책학적 배경이다. (외부 지식, 원문 미확인)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-position" data-sec="c07-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span><span class="tag tag-exam">시험 포인트</span>&quot;<strong>누가 기술을 사회 시스템과 동기화시키느냐</strong>&quot;는 W01/02 인간–제도–과학기술의 상호구성, W07-1/04 프레임 3.0(전환적 혁신정책)과 같은 방향이다. BS(구조의 차이)를 <strong>구조의 변화(전환)</strong> 쪽으로 끌고 가는 교수님의 연결 고리.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>&quot;소비자들이 생각하는 세계, 전문가 판단과 상관없는 세계&quot;는 W05-2/01 <strong>시민 인식론</strong>의 비즈니스 버전.</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W02-1/10 수요–공급 연계 정책 프레임, W02-1/12 수요 중심 정책과 미시–거시 짝을 이룬다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-related" data-sec="c07-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>연결: <a href="W10-1.html#c06">W10-1/06 공급자 편향</a> · <a href="W10-1.html#c03">W10-1/03 비교 제도적 우위</a> · <a href="W10-2.html#c05">W10-2/05 능동적 소비자</a> · <a href="W05-2.html#c01">W05-2/01 시민 인식론</a> · <a href="W07-1.html#c04">W07-1/04 세 프레임</a> · <a href="W02-1.html#c10">W02-1/10 수요–공급 연계</a> · <a href="W01.html#c10">W01/10 강의 지도</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c07-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W10_강의기록_261107.md §1-13</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=business-system">business-system</a> · <a href="map.html?tag=demand-side">demand-side</a> · <a href="map.html?tag=axis-of-demand">axis-of-demand</a> · <a href="map.html?tag=synchronization">synchronization</a> · <a href="map.html?tag=socio-technical-transition">socio-technical-transition</a> · <a href="map.html?tag=public-procurement">public-procurement</a> · <a href="map.html?tag=citizen-participation">citizen-participation</a> · <a href="map.html?tag=institutions-as-flow">institutions-as-flow</a> · <a href="map.html?tag=civic-epistemology">civic-epistemology</a> · <a href="map.html?tag=professor-argument">professor-argument</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c07-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>&#39;공급의 축&#39;과 &#39;수요의 축&#39;을 설명하고, 미래의 비교 제도적 우위가 무엇에 달려 있다고 했는지 쓰라. <span class="tag">비교형</span></li>
+<li>&quot;제도는 구조가 아니라 흐름이다&quot;의 의미를 비즈니스 시스템론의 1990s→2010s→2020s 전개와 연결해 설명하라. <span class="tag">서술형</span></li>
+<li>수요의 축에 해당하는 제도 네 가지를 들고, 그중 하나의 한국 사례를 들라(예: 태양광 FIT). <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W10-1&amp;c=c07">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W10-1.html#c06">공급자 편향 — 그리고 소비자도 DUI를 한다</a> · <a href="W10-1.html#c01">비즈니스 시스템 — 나라마다 기업이 조직되는 모양이 다르다</a> · <a href="W10-1.html#c03">LME vs CME, 그리고 에릭슨이 만든 Micro-LME</a> · <a href="W10-2.html#c05">교란 — 능동적 소비자, 플랫폼 자본주의, 데이터</a> · <a href="W05-2.html#c01">시민 인식론의 정의</a> · <a href="W07-1.html#c04">혁신정책의 세 프레임 (Frame 1.0 · 2.0 · 3.0)</a> · <a href="W02-1.html#c10">수요–공급–연계 기술정책 프레임</a> · <a href="W01.html#c10">혁신시스템 유형 3분류 — 강의 지도</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
