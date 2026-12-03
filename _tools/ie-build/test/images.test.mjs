@@ -255,3 +255,17 @@ test('outDir/images/ 아래 참조되지 않는 output 파일은 이번 실행�
   assert.ok(!fs.existsSync(path.join(staleDir, 'stale.jpg')), '참조되지 않는 파일은 삭제되어야 한다');
   assert.ok(fs.existsSync(path.join(cfg.outDir, 'images', 'W01', 'p10.jpg')), '참조되는 파일은 살아남아야 한다');
 });
+
+test('sips가 한글 파일명을 NFD로 써도 참조되는 이미지는 고아로 지우지 않는다', () => {
+  const cfg = fixture();
+  const name = '화이트보드'.normalize('NFC');
+  makePng(path.join(cfg.assetDir, 'W01', `${name}.png`));
+
+  const concepts = [
+    { week: 'W01', file: 'a.md', images: [{ href: `images/W01/${name}.jpg`, week: 'W01', name }] },
+  ];
+  const stats = processImages(concepts, cfg, new Warnings());
+
+  assert.equal(stats.orphansRemoved, 0);
+  assert.equal(fs.readdirSync(path.join(cfg.outDir, 'images', 'W01')).length, 1);
+});

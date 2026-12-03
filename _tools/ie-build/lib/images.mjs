@@ -116,12 +116,14 @@ function removeEmptyDirs(dir) {
 }
 
 /** imagesDir(반드시 outDir/images) 아래에서 이번 실행이 쓰지 않은 파일을 지운다.
- *  imagesDir 바깥은 절대 건드리지 않는다. */
+ *  imagesDir 바깥은 절대 건드리지 않는다.
+ *  sips는 한글 파일명을 NFD로 쓰므로 경로는 NFC로 맞춰 비교한다. */
 function removeOrphans(imagesDir, writtenPaths) {
   if (!fs.existsSync(imagesDir)) return 0;
+  const written = new Set([...writtenPaths].map((p) => p.normalize('NFC')));
   let removed = 0;
   for (const p of collectFiles(imagesDir)) {
-    if (!writtenPaths.has(p)) {
+    if (!written.has(p.normalize('NFC'))) {
       fs.unlinkSync(p);
       removed += 1;
     }
