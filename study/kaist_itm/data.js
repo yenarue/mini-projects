@@ -167,7 +167,7 @@ window.ITM = {
     { date: '2026-11-14', course: 'ITM60034', type: 'exam', title: 'Quiz 4 · 시스템 전환론 II: BMI', note: '실제 진도: 사회기술시스템 (StS, Geels MLP) + 중간정리 · 퀴즈 실시(두 번째)' },
     { date: '2026-11-21', course: 'ITM60034', type: 'class', title: '시스템 전환론 III: 일상생활방식 접근', note: '실제 진도: 비즈니스 모델 혁신 (BMI)' },
     { date: '2026-11-28', course: 'ITM60034', type: 'class', title: '시스템 전환론 IV: 임무지향형 혁신정책', note: '실제 진도: 사회적 실천 (SPT)으로서의 소비 · Quiz 5 미실시 · BM과 사회적 실천 덱 미진행(→12/5)' },
-    { date: '2026-12-05', course: 'ITM60034', type: 'class', title: '시스템 전환과 국가의 역할: 개발국가', note: '예정: W13에서 미룬 BM과 사회적 실천 덱' },
+    { date: '2026-12-05', course: 'ITM60034', type: 'class', title: '시스템 전환과 국가의 역할: 개발국가', note: '실제 진도: BM과 사회적 실천(W13 이월) + 지식집약적 서비스 KIBS→KISS→KICS · 퀴즈 없음' },
     { date: '2026-12-12', course: 'ITM60034', type: 'exam', title: 'Quiz 6 · 시스템 전환과 시민의 역할' },
     { date: '2026-12-19', course: 'ITM60034', type: 'assignment', title: 'Final: Term Paper 제출', note: '강의·발표 없음 · 제출만 (W13 재확인)' },
 

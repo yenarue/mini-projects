@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="지식집약적 서비스 혁신의 진화 개념 정리 8개">
+  <title>W14-2 · 지식집약적 서비스 혁신의 진화 — 혁신생태계론</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ie-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ie-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>혁신생태계론</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active">주차별 개념</a>
+    <a href="core.html">핵심 개념</a>
+    <a href="quiz.html">퀴즈</a>
+    <a href="map.html">개념 지도</a>
+    <a href="termpaper.html">텀페이퍼</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 태그 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01</a><a href="W02-1.html">W02-1</a><a href="W02-2.html">W02-2</a><a href="W03.html">W03</a><a href="W05-1.html">W05-1</a><a href="W05-2.html">W05-2</a><a href="W06.html">W06</a><a href="W07-1.html">W07-1</a><a href="W07-2.html">W07-2</a><a href="W08.html">W08</a><a href="W09.html">W09</a><a href="W10-1.html">W10-1</a><a href="W10-2.html">W10-2</a><a href="W11-1.html">W11-1</a><a href="W11-2.html">W11-2</a><a href="W12-1.html">W12-1</a><a href="W12-2.html">W12-2</a><a href="W13.html">W13</a><a href="W14-1.html">W14-1</a><a href="W14-2.html" class="active" aria-current="page">W14-2</a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W14-2 · 12/05 · 개념 8개</div>
+  <h1>지식집약적 서비스 혁신의 진화</h1>
+  <p class="side-subtitle">KIBS → KISS → KICS</p>
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c01" class="is-open">
+      <a href="#c01" data-concept="c01" class="active">
+        <span class="side-no">01</span>
+        <span class="side-title">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c01-h-강의의-네-질문-분석-초점이-넓어진다-w14b-p3" class="side-sub-h" data-anchor="c01-h-강의의-네-질문-분석-초점이-넓어진다-w14b-p3">강의의 네 질문 — 분석 초점이 넓어진다 (W14b p3)</a></li>
+        <li><a href="#c01-h-서비스를-보는-시각의-전환-w14b-p4-w14c-p4-5" class="side-sub-h" data-anchor="c01-h-서비스를-보는-시각의-전환-w14b-p4-w14c-p4-5">서비스를 보는 시각의 전환 (W14b p4, W14c p4–5)</a></li>
+        <li><a href="#c01-h-pavitt의-전문공급자형과-kibs-w14b-p5" class="side-sub-h" data-anchor="c01-h-pavitt의-전문공급자형과-kibs-w14b-p5">Pavitt의 전문공급자형과 KIBS (W14b p5)</a></li>
+        <li><a href="#c01-h-kibs의-세-가지-지식-w14b-p6" class="side-sub-h" data-anchor="c01-h-kibs의-세-가지-지식-w14b-p6">KIBS의 세 가지 지식 (W14b p6)</a></li>
+        <li><a href="#c01-h-kibs의-네-역할-사용자-개발자-전달자-매개자-w14b-p7" class="side-sub-h" data-anchor="c01-h-kibs의-네-역할-사용자-개발자-전달자-매개자-w14b-p7">KIBS의 네 역할 — 사용자·개발자·전달자·매개자 (W14b p7)</a></li>
+        <li><a href="#c01-h-miles의-사례군-w14b-p8" class="side-sub-h" data-anchor="c01-h-miles의-사례군-w14b-p8">Miles의 사례군 (W14b p8)</a></li>
+        <li><a href="#c01-quiz" class="side-sub-quiz" data-anchor="c01-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c02">
+      <a href="#c02" data-concept="c02">
+        <span class="side-no">02</span>
+        <span class="side-title">Miles의 KIBS 사례 — 차량관리·건축 PDI·컴퓨터 연속성·텔레워킹·환경 KIBS</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c02-h-다섯-사례-p9-p12" class="side-sub-h" data-anchor="c02-h-다섯-사례-p9-p12">다섯 사례 (p9–p12)</a></li>
+        <li><a href="#c02-h-kibs-혁신의-과정-p13" class="side-sub-h" data-anchor="c02-h-kibs-혁신의-과정-p13">KIBS 혁신의 과정 (p13)</a></li>
+        <li><a href="#c02-quiz" class="side-sub-quiz" data-anchor="c02-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c03">
+      <a href="#c03" data-concept="c03">
+        <span class="side-no">03</span>
+        <span class="side-title">KIBS의 여섯 역할과 고객과의 공동학습 — 고객기업도 혁신 주체다</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c03-h-kibs-혁신이-일어나는-곳-p14" class="side-sub-h" data-anchor="c03-h-kibs-혁신이-일어나는-곳-p14">KIBS 혁신이 일어나는 곳 (p14)</a></li>
+        <li><a href="#c03-h-여섯-역할-p15-p18" class="side-sub-h" data-anchor="c03-h-여섯-역할-p15-p18">여섯 역할 (p15–p18)</a></li>
+        <li><a href="#c03-h-턴키-관리의-역설-p18" class="side-sub-h" data-anchor="c03-h-턴키-관리의-역설-p18">턴키·관리의 역설 (p18)</a></li>
+        <li><a href="#c03-h-누가-무엇을-아는가-고객기업도-혁신-주체-p19" class="side-sub-h" data-anchor="c03-h-누가-무엇을-아는가-고객기업도-혁신-주체-p19">누가 무엇을 아는가 — 고객기업도 혁신 주체 (p19)</a></li>
+        <li><a href="#c03-h-공동학습의-네-단계-p20" class="side-sub-h" data-anchor="c03-h-공동학습의-네-단계-p20">공동학습의 네 단계 (p20)</a></li>
+        <li><a href="#c03-quiz" class="side-sub-quiz" data-anchor="c03-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c04">
+      <a href="#c04" data-concept="c04">
+        <span class="side-no">04</span>
+        <span class="side-title">고객지식은 구성된다(Heikka)와 서비스 BM 혁신의 여섯 차원(Janssen &amp; den Hertog)</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c04-h-heikka-2020-고객지식의-구성-w14b-p21" class="side-sub-h" data-anchor="c04-h-heikka-2020-고객지식의-구성-w14b-p21">Heikka (2020) — 고객지식의 구성 (W14b p21)</a></li>
+        <li><a href="#c04-h-고객관의-전환-w14c-p10-11" class="side-sub-h" data-anchor="c04-h-고객관의-전환-w14c-p10-11">고객관의 전환 (W14c p10–11)</a></li>
+        <li><a href="#c04-h-서비스-bm의-여섯-차원-차량관리에-적용-w14b-p22" class="side-sub-h" data-anchor="c04-h-서비스-bm의-여섯-차원-차량관리에-적용-w14b-p22">서비스 BM의 여섯 차원 — 차량관리에 적용 (W14b p22)</a></li>
+        <li><a href="#c04-h-혁신-역량의-네-단계-w14b-p23-강의용-해석" class="side-sub-h" data-anchor="c04-h-혁신-역량의-네-단계-w14b-p23-강의용-해석">혁신 역량의 네 단계 (W14b p23, 강의용 해석)</a></li>
+        <li><a href="#c04-h-kics-의료-사례에-매핑-w14c-p26-28" class="side-sub-h" data-anchor="c04-h-kics-의료-사례에-매핑-w14c-p26-28">KICS 의료 사례에 매핑 (W14c p26–28)</a></li>
+        <li><a href="#c04-quiz" class="side-sub-quiz" data-anchor="c04-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c05">
+      <a href="#c05" data-concept="c05">
+        <span class="side-no">05</span>
+        <span class="side-title">KISS — 공급자에서 서비스 시스템으로, 디지털화와 환자 역할의 유동성</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c05-h-디지털화가-바꾸는-것-w14b-p24" class="side-sub-h" data-anchor="c05-h-디지털화가-바꾸는-것-w14b-p24">디지털화가 바꾸는 것 (W14b p24)</a></li>
+        <li><a href="#c05-h-kiss-서비스-결과는-자원의-결합-w14b-p25" class="side-sub-h" data-anchor="c05-h-kiss-서비스-결과는-자원의-결합-w14b-p25">KISS — 서비스 결과는 자원의 결합 (W14b p25)</a></li>
+        <li><a href="#c05-h-시스템-자원-4분면-w14c-p15" class="side-sub-h" data-anchor="c05-h-시스템-자원-4분면-w14c-p15">시스템 자원 4분면 (W14c p15)</a></li>
+        <li><a href="#c05-h-디지털-기술의-이중성-w14c-p16" class="side-sub-h" data-anchor="c05-h-디지털-기술의-이중성-w14c-p16">디지털 기술의 이중성 (W14c p16)</a></li>
+        <li><a href="#c05-h-환자-역할은-단계마다-다르다-w14b-p26-w14c-p17" class="side-sub-h" data-anchor="c05-h-환자-역할은-단계마다-다르다-w14b-p26-w14c-p17">환자 역할은 단계마다 다르다 (W14b p26, W14c p17)</a></li>
+        <li><a href="#c05-h-디지털-의료의-데이터-흐름-w14b-p27" class="side-sub-h" data-anchor="c05-h-디지털-의료의-데이터-흐름-w14b-p27">디지털 의료의 데이터 흐름 (W14b p27)</a></li>
+        <li><a href="#c05-quiz" class="side-sub-quiz" data-anchor="c05-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c06">
+      <a href="#c06" data-concept="c06">
+        <span class="side-no">06</span>
+        <span class="side-title">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c06-h-kics의-등장-w14b-p28" class="side-sub-h" data-anchor="c06-h-kics의-등장-w14b-p28">KICS의 등장 (W14b p28)</a></li>
+        <li><a href="#c06-h-malo-clinic의-all-on-4-w14b-p29" class="side-sub-h" data-anchor="c06-h-malo-clinic의-all-on-4-w14b-p29">Malo Clinic의 All-on-4 (W14b p29)</a></li>
+        <li><a href="#c06-h-hard-soft-혁신-w14c-p20-21" class="side-sub-h" data-anchor="c06-h-hard-soft-혁신-w14c-p20-21">Hard + Soft 혁신 (W14c p20–21)</a></li>
+        <li><a href="#c06-h-김예나-q1-kics의-39-k-39-는-누구의-지식인가-w14b-p29" class="side-sub-h" data-anchor="c06-h-김예나-q1-kics의-39-k-39-는-누구의-지식인가-w14b-p29">✍️ 김예나 Q1 — KICS의 'K'는 누구의 지식인가 (W14b p29)</a></li>
+        <li><a href="#c06-quiz" class="side-sub-quiz" data-anchor="c06-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c07">
+      <a href="#c07" data-concept="c07">
+        <span class="side-no">07</span>
+        <span class="side-title">환자 참여의 수준과 환자 주도성 — 누가 문제를 정의하고 우선순위를 정하는가</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c07-h-의료에서-39-고객-39-은-하나가-아니다-w14b-p30" class="side-sub-h" data-anchor="c07-h-의료에서-39-고객-39-은-하나가-아니다-w14b-p30">의료에서 '고객'은 하나가 아니다 (W14b p30)</a></li>
+        <li><a href="#c07-h-kics의-연구-공백은-39-연결-39-에-있다-w14b-p31" class="side-sub-h" data-anchor="c07-h-kics의-연구-공백은-39-연결-39-에-있다-w14b-p31">KICS의 연구 공백은 '연결'에 있다 (W14b p31)</a></li>
+        <li><a href="#c07-h-두-사다리-w14b-p32와-w14c-p22" class="side-sub-h" data-anchor="c07-h-두-사다리-w14b-p32와-w14c-p22">두 사다리 — W14b p32와 W14c p22</a></li>
+        <li><a href="#c07-h-환자-주도성의-조건-w14b-p33" class="side-sub-h" data-anchor="c07-h-환자-주도성의-조건-w14b-p33">환자 주도성의 조건 (W14b p33)</a></li>
+        <li><a href="#c07-h-김예나-q2-kics의-환자-주도성-vs-사회적-실천-관점-w14b-p32" class="side-sub-h" data-anchor="c07-h-김예나-q2-kics의-환자-주도성-vs-사회적-실천-관점-w14b-p32">✍️ 김예나 Q2 — KICS의 환자 주도성 vs 사회적 실천 관점 (W14b p32)</a></li>
+        <li><a href="#c07-quiz" class="side-sub-quiz" data-anchor="c07-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li>
+    <li data-item="c08">
+      <a href="#c08" data-concept="c08">
+        <span class="side-no">08</span>
+        <span class="side-title">KIBS·KISS·KICS 비교와 &quot;누가 이용자인가&quot; (Miles 2019)</span>
+        
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c08-h-세-패러다임-비교표-w14c-p24" class="side-sub-h" data-anchor="c08-h-세-패러다임-비교표-w14c-p24">세 패러다임 비교표 (W14c p24)</a></li>
+        <li><a href="#c08-h-miles-2019-누가-이용자인가-w14b-p34-w14c-p30" class="side-sub-h" data-anchor="c08-h-miles-2019-누가-이용자인가-w14b-p34-w14c-p30">Miles (2019) — 누가 이용자인가 (W14b p34, W14c p30)</a></li>
+        <li><a href="#c08-quiz" class="side-sub-quiz" data-anchor="c08-quiz">예상 퀴즈 포인트 3</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">지식집약적 서비스 혁신의 진화</h1>
+      <p class="week-meta">W14-2 · 2026-12-05 · KIBS → KISS → KICS</p>
+      <p class="legend">본문은 강의 내용 기준입니다. <span class="tag tag-supp">보충</span> 표지는 외부 지식입니다.</p>
+    </div>
+    
+<section class="concept" id="c01">
+  <h2 class="concept-title">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</h2>
+  <p class="concept-en">Knowledge-Intensive Business Services (Miles et al. 1995): innovation in services vs innovation through services; KIBS vs Pavitt's specialised suppliers; KIBS as user, developer, carrier and broker of technology</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 01</span>
+    <span>슬라이드 W14b p3, W14b p4, W14b p5, W14b p6, W14b p7, W14b p8, W14c p3, W14c p4, W14c p5, W14c p7</span>
+    <span class="stars" title="시험 중요도 4/5 — KIBS 정의·세 지식·네 역할 — W14b 6장(p3–8) + W14c 도입. 정의형이고 Pavitt·Castellacci 비교(X99) — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c01" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c01-definition"><h4>한 줄 정의</h4><p><strong>KIBS(Knowledge-Intensive Business Services)는 전문지식을 고객의 구체적 문제와 결합하는 기업서비스</strong>다(p6). 서비스는 스스로 혁신할 뿐 아니라(<strong>서비스 안의 혁신</strong>), 다른 조직의 기술선택·문제해결·학습을 돕는다(<strong>서비스를 통한 혁신</strong>)(p4).</p>
+</div>
+<div class="sec sec-analogy" id="c01-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>공장에 새 기계를 파는 회사(Pavitt의 전문공급자)와, 그 공장에 와서 &quot;당신네 불량 문제는 기계가 아니라 공정 순서 때문&quot;이라고 진단해 주는 컨설팅 회사(KIBS)는 둘 다 혁신을 돕지만 파는 것이 다르다. 앞쪽은 물건을, 뒤쪽은 <strong>지식과 문제해결</strong>을 판다.</p>
+</div>
+<div class="sec sec-core" id="c01-core"><h4>핵심 내용</h4><h3 id="c01-h-강의의-네-질문-분석-초점이-넓어진다-w14b-p3">강의의 네 질문 — 분석 초점이 넓어진다 (W14b p3)</h3>
+<figure class="slide"><img src="images/W14b/p03.jpg" alt="W14b p03" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p03</figcaption></figure>
+<p>① KIBS: 공급자는 고객기업의 혁신에 어떻게 기여하나 → ② 상호작용: 지식교환은 어떻게 공동혁신을 만드나 → ③ KISS: 어떤 행위자와 자원이 결합하나 → ④ KICS: <strong>환자는 혁신주체가 될 수 있나?</strong> (출처 Miles et al. 1995; Miles 2011; Costa &amp; Mendonça 2019)
+W14c p3은 같은 흐름을 <strong>KIBS(기업의 렌즈) → KISS(시스템의 렌즈) → KICS(인간의 렌즈)</strong>로 그렸다.</p>
+<h3 id="c01-h-서비스를-보는-시각의-전환-w14b-p4-w14c-p4-5">서비스를 보는 시각의 전환 (W14b p4, W14c p4–5)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>서비스 안의 혁신</td>
+<td>새 서비스 개념과 전달방식을 개발. 기술·조직·상호작용이 함께 변한다</td>
+</tr>
+<tr>
+<td>서비스를 통한 혁신</td>
+<td>전문서비스가 <strong>다른 조직의</strong> 기술선택·문제해결·학습과 실행을 돕는다</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>W14c p4: 과거 <strong>&#39;Residual View&#39;</strong>(서비스 = 제조업의 잔여 부문) → 현대 <strong>&#39;Engine of Innovation&#39;</strong>(Miles et al. 1995).</li>
+</ul>
+<h3 id="c01-h-pavitt의-전문공급자형과-kibs-w14b-p5">Pavitt의 전문공급자형과 KIBS (W14b p5) <span class="tag tag-exam">시험 포인트</span></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>전문공급자형 (Pavitt 1984)</th>
+<th>KIBS (Miles et al. 1995)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>공급하는 것</td>
+<td>전문화된 기계·장비 등 <strong>투입재</strong></td>
+<td>전문지식·정보·<strong>문제해결 서비스</strong> (진단·자문·교육·시스템 통합 포함)</td>
+</tr>
+<tr>
+<td>기여 방식</td>
+<td>사용자 산업과의 관계에서 기술혁신에 기여</td>
+<td>고객기업의 혁신에 지식으로 기여</td>
+</tr>
+</tbody></table></div>
+<p>&quot;연결되지만 <strong>같은 분류는 아니다</strong>.&quot; — 기술 변화의 부문 유형과 지식집약적 기업서비스의 혁신 기여를 구분한다.</p>
+<h3 id="c01-h-kibs의-세-가지-지식-w14b-p6">KIBS의 세 가지 지식 (W14b p6) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p06.jpg" alt="W14b p06" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p06</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>지식</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>전문영역지식</td>
+<td>기술·과학·법률·환경 등 특정 분야</td>
+</tr>
+<tr>
+<td>응용지식</td>
+<td>전문지식을 산업별 문제에 적용하며 쌓은 경험</td>
+</tr>
+<tr>
+<td>고객지식</td>
+<td>업무·관행·제약을 <strong>관계 속에서</strong> 이해</td>
+</tr>
+</tbody></table></div>
+<h3 id="c01-h-kibs의-네-역할-사용자-개발자-전달자-매개자-w14b-p7">KIBS의 네 역할 — 사용자·개발자·전달자·매개자 (W14b p7)</h3>
+<figure class="slide"><img src="images/W14b/p07.jpg" alt="W14b p07" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p07</figcaption></figure>
+<p>사용자(새 IT·범용기술을 서비스 생산에 활용) / 개발자(고객 문제와 기술을 결합해 새 적용법) / 전달자(기술·전문지식의 이전과 적용) / <strong>매개자</strong>(전문가·기술·규제·시장정보를 연결).
+W14c p7: KIBS = 전문지식 기반 · B2B 고객 지향 · 기술의 사용자 및 전달자의 교집합, <strong>&quot;지식 전달자이자 매개자&quot;</strong>.</p>
+<h3 id="c01-h-miles의-사례군-w14b-p8">Miles의 사례군 (W14b p8)</h3>
+<p>텔레매틱스(차량관리·데이터 교환·재해복구·원격근무) / 멀티미디어(기업교육·제약마케팅·법률정보) / 환경서비스(환경정보·GIS·폐기물 교환·에코디자인). <strong>업종 목록이 아니라 문제해결 메커니즘으로 읽는다</strong> → 사례는 W14-2/02.</p>
+</div>
+<details class="sec sec-fold" id="c01-discussion" data-sec="c01-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+<li>🎯 토론 파일 미제출 카드(수업노트 W14 §22): <strong>KIBS는 부문인가 기능인가</strong> — SIS(W07-2)의 부문 분류와 비교할 거리(p5·p7).</li>
+<li>수업노트 W07 §5-9: 교수님은 Castellacci 분류에서 KIBS를 &quot;AX를 하려면 이게 필요해요&quot;라며 설명했고, KIBS라는 말을 만든 사람을 자신의 지도교수로 소개했다(녹취 불명확, W07-2/08 참조).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-examples" data-sec="c01-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>중소 제조기업의 스마트공장 도입을 돕는 시스템 통합(SI)·컨설팅 기업은 국내의 전형적 KIBS다. W07에서 교수님이 &#39;AX를 하려면 이게 필요해요&#39;라고 한 것과 같은 자리다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-position" data-sec="c01-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W07-2/08 <strong>Castellacci의 &#39;고급 지식 제공자&#39;</strong> 칸을 W14에서 본격적으로 연 것. W07-2/02 Pavitt 분류와의 차이(p5)가 비교 포인트(→ X99).</li>
+<li>W02-1/12 &quot;전통 제조는 DUI에 STI(KIBS)를 결합&quot; — KIBS는 현장 기업에 지식을 실어 나르는 다리. W02-1/07 Lundvall <strong>사용자–생산자 상호작용</strong>의 서비스 버전이다.</li>
+<li>덱 전체 흐름의 출발점: 공급자(KIBS) → 서비스 시스템(KISS, W14-2/05) → 최종 소비자(KICS, W14-2/06).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c01-related" data-sec="c01-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Miles et al. (1995); Miles (2003); Pavitt (1984) (W14b p35 주요문헌)</li>
+<li>연결: <a href="W07-2.html#c08">W07-2/08 Castellacci와 KIBS</a> · <a href="W07-2.html#c02">W07-2/02 Pavitt 분류</a> · <a href="W02-1.html#c07">W02-1/07 사용자–생산자 상호작용</a> · <a href="W02-1.html#c12">W02-1/12 지식모드 결합</a> · <a href="W14-2.html#c02">W14-2/02 Miles의 KIBS 사례</a> · <a href="W14-2.html#c08">W14-2/08 세 패러다임 비교</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c01-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Miles et al. (1995) Knowledge-Intensive Business Services</li><li>Miles (2003)</li><li>Pavitt (1984)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §11 p1–p5, §12 p6–p8 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p1–p7 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KIBS">KIBS</a> · <a href="map.html?tag=services">services</a> · <a href="map.html?tag=service-innovation">service-innovation</a> · <a href="map.html?tag=innovation-through-services">innovation-through-services</a> · <a href="map.html?tag=Pavitt">Pavitt</a> · <a href="map.html?tag=specialised-suppliers">specialised-suppliers</a> · <a href="map.html?tag=domain-knowledge">domain-knowledge</a> · <a href="map.html?tag=applied-knowledge">applied-knowledge</a> · <a href="map.html?tag=client-knowledge">client-knowledge</a> · <a href="map.html?tag=intermediary">intermediary</a> · <a href="map.html?tag=Miles">Miles</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c01-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>KIBS를 정의하고, KIBS가 결합하는 세 가지 지식(전문영역·응용·고객지식)을 설명하라. <span class="tag">서술형</span></li>
+<li>&#39;서비스 안의 혁신&#39;과 &#39;서비스를 통한 혁신&#39;을 구분하고, 서비스를 &#39;잔여 부문&#39;에서 &#39;혁신의 엔진&#39;으로 보게 된 의미를 쓰라. <span class="tag">서술형</span></li>
+<li>비교형: Pavitt의 전문공급자형과 KIBS는 어떻게 연결되고 어떻게 다른가? Castellacci 분류(W07)에서 KIBS가 놓인 자리와 함께 설명하라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c01">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W07-2.html#c08">Castellacci 분류와 KIBS — 서비스업까지 넓히다</a> · <a href="W07-2.html#c02">Pavitt 분류 — 혁신의 원천은 산업마다 다르다</a> · <a href="W02-1.html#c12">종합 — 지식 모드의 결합과 수요 중심 정책</a> · <a href="W02-1.html#c07">사용자–생산자 상호작용과 조직화된 시장</a> · <a href="W14-2.html#c02">Miles의 KIBS 사례 — 차량관리·건축 PDI·컴퓨터 연속성·텔레워킹·환경 KIBS</a> · <a href="W14-2.html#c03">KIBS의 여섯 역할과 고객과의 공동학습 — 고객기업도 혁신 주체다</a> · <a href="W14-2.html#c08">KIBS·KISS·KICS 비교와 &quot;누가 이용자인가&quot; (Miles 2019)</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c02">
+  <h2 class="concept-title">Miles의 KIBS 사례 — 차량관리·건축 PDI·컴퓨터 연속성·텔레워킹·환경 KIBS</h2>
+  <p class="concept-en">KIBS cases in Miles et al. (1995): fleet management, product data interchange (PDI), computer continuity, teleworking support, environmental services and waste exchange; the KIBS innovation process</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 02</span>
+    <span>슬라이드 W14b p8, W14b p9, W14b p10, W14b p11, W14b p12, W14b p13, W14c p9</span>
+    <span class="stars" title="시험 중요도 3/5 — Miles의 KIBS 사례(차량관리·PDI·텔레워킹·환경) — 슬라이드 6장(p8–13). 사례 적용형 답안의 재료 — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 3/5" role="img" data-stars="3"><span class="stars-on" aria-hidden="true">★★★</span><span class="stars-off" aria-hidden="true">★★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c02" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c02-definition"><h4>한 줄 정의</h4><p>Miles et al.(1995)의 사례들은 KIBS가 <strong>지식과 기술을 현장에 연결하는 방식</strong>을 보여 준다. 공통 과정은 <strong>문제 재정의 → 자원 결합 → 적용과 학습 → 역량 변화</strong>(p13)이고, 어느 사례에서도 <strong>기술(인프라)만으로는 정착하지 않았다</strong>.</p>
+</div>
+<div class="sec sec-analogy" id="c02-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>GPS 단말기를 트럭에 다는 것은 누구나 할 수 있다. KIBS가 파는 것은 그 점 찍힌 지도를 <strong>&quot;내일 어느 트럭을 어느 길로 보낼지&quot;라는 결정</strong>으로 바꿔 주는 일이다.</p>
+</div>
+<div class="sec sec-core" id="c02-core"><h4>핵심 내용</h4><h3 id="c02-h-다섯-사례-p9-p12">다섯 사례 (p9–p12) <span class="tag tag-exam">시험 포인트</span></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>KIBS가 한 일</th>
+<th>교훈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>차량관리 (Fleet Management)</strong> (p9)</td>
+<td>이동위성통신·GPS + 경로·계획 소프트웨어 + 교통·물류 전문성 → 화물·운송수단의 위치·상태 정보를 <strong>장거리 운송 계획에 쓸 수 있게</strong></td>
+<td>운송기업이 차량 규모·경로를 효율적으로 계획, 낯선 장거리 구간의 운전자 안전 개선, 특정 장거리 시장에서 <strong>선점에 따른 일시적 경쟁우위</strong></td>
+</tr>
+<tr>
+<td><strong>건축 PDI</strong> (Product Data Interchange) (p10)</td>
+<td>설계·시공 참여자들의 기술사양·작업도면 교환·호환을 높임. 관련 산업·연구기관이 개발에 참여, <strong>표준과 새 업무절차</strong>도 마련</td>
+<td>자재·장비를 더 일찍 조정, 설계 시간·비용 절감, 협업 방식 변화. <strong>도입은 오래 걸렸고 PDI를 거부하는 건축가에게는 위협</strong></td>
+</tr>
+<tr>
+<td><strong>컴퓨터 연속성 (Istel)</strong> (p11)</td>
+<td>British Leyland 사내 컴퓨터 조직에서 출발해 외부 고객에게 백업·복구 서비스. 원격 백업 / IT 운영 위탁 / 맞춤 장비 직접 운용 — 방식마다 접촉·맞춤화 수준이 다름</td>
+<td>컴퓨터 의존도가 높은 조직(고용량 금융거래)의 운영 연속성 확보</td>
+</tr>
+<tr>
+<td><strong>텔레워킹</strong> (p11)</td>
+<td>BT·Mercury·공공기관이 추진했으나 통신 인프라만으로는 정착 어려움. 영국 텔레코티지·네덜란드 텔레워크 기관이 <strong>인프라와 교육을 함께</strong> 제공</td>
+<td><strong>기술 확산은 업무방식과 조직학습에 달려 있다</strong></td>
+</tr>
+<tr>
+<td><strong>환경 KIBS</strong> (p12)</td>
+<td>GIS·원격탐사로 오염부지 정보를 정화계획·타당성 검토로. <strong>Waste Exchange</strong>는 폐기물 배출자와 잠재 이용자를 잇는 <strong>&#39;결혼중개소&#39;</strong> — 미국 아이디어를 영국 제도환경에 맞춰 사업화</td>
+<td>규제 맥락과 현장 조건을 함께 해석. 폐기물을 다른 기업의 투입물로 바꾸며 새 거래관계를 만든다</td>
+</tr>
+</tbody></table></div>
+<figure class="slide"><img src="images/W14b/p09.jpg" alt="W14b p09" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p09</figcaption></figure>
+<h3 id="c02-h-kibs-혁신의-과정-p13">KIBS 혁신의 과정 (p13)</h3>
+<figure class="slide"><img src="images/W14b/p13.jpg" alt="W14b p13" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p13</figcaption></figure>
+<p>① <strong>문제 재정의</strong>(현장 문제를 전문지식으로 진단) → ② <strong>자원 결합</strong>(기술·정보·규제지식·파트너 연결) → ③ <strong>적용과 학습</strong>(해법을 고객 맥락에 맞추며 상호학습) → ④ <strong>역량 변화</strong>(운영과 문제해결 방식의 변화).</p>
+<p class="supp"><span class="tag tag-supp">보충</span>다섯 사례를 이 네 단계에 대면: 차량관리는 ①(&#39;위치&#39;가 아니라 &#39;경로 계획&#39;의 문제)과 ②(GPS + 소프트웨어 + 물류 지식)가, 텔레워킹은 ③(교육 없이는 안 됨)이, PDI는 ④와 그 저항(거부하는 건축가)이 두드러진다.</p>
+</div>
+<details class="sec sec-fold" id="c02-discussion" data-sec="c02-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+<li>차량관리 사례는 W14-2/04에서 Janssen &amp; den Hertog의 여섯 차원 분석에 다시 쓰인다(p22–23).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-examples" data-sec="c02-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>🎯 Term Paper 주제2(디지털키, 공공 fleet 디지털 접근)와 구조가 가깝다: 차량 데이터를 &#39;운영 결정&#39;으로 바꾸는 서비스 사업자가 KIBS 역할을 한다. 다만 이 연결은 에이전트 해석이고 수업에서 나온 것이 아니다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-position" data-sec="c02-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>&#39;기술만으로 정착하지 않는다&#39;는 W08/05 <strong>IT 재택돌봄</strong>(TIS: R&amp;D는 밀어 주는데 수요·표준이 막는다)과 같은 교훈. PDI의 표준 문제도 같은 줄기.</li>
+<li>Waste Exchange &#39;결혼중개소&#39;는 W12-1/07 Stabell &amp; Fjeldstad의 <strong>네트워크(연결) 미션</strong>, KIBS의 <strong>매개자</strong> 역할(W14-2/01)의 사례.</li>
+<li>같은 기술(GPS)도 서비스 설계에 따라 가치가 달라진다는 점은 W12-1/06 &quot;같은 기술, 다른 사업모델&quot;과 통한다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c02-related" data-sec="c02-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Miles et al. (1995)</li>
+<li>연결: <a href="W14-2.html#c01">W14-2/01 KIBS</a> · <a href="W14-2.html#c04">W14-2/04 서비스 BM 여섯 차원</a> · <a href="W08.html#c05">W08/05 IT 재택돌봄</a> · <a href="W12-1.html#c06">W12-1/06 같은 기술, 다른 사업모델</a> · <a href="W12-1.html#c07">W12-1/07 세 가지 기본 미션</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c02-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Miles et al. (1995) Knowledge-Intensive Business Services</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §13 p9–p13 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KIBS">KIBS</a> · <a href="map.html?tag=case">case</a> · <a href="map.html?tag=fleet-management">fleet-management</a> · <a href="map.html?tag=GPS">GPS</a> · <a href="map.html?tag=PDI">PDI</a> · <a href="map.html?tag=standards">standards</a> · <a href="map.html?tag=computer-continuity">computer-continuity</a> · <a href="map.html?tag=teleworking">teleworking</a> · <a href="map.html?tag=GIS">GIS</a> · <a href="map.html?tag=waste-exchange">waste-exchange</a> · <a href="map.html?tag=intermediary">intermediary</a> · <a href="map.html?tag=problem-redefinition">problem-redefinition</a> · <a href="map.html?tag=Miles">Miles</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c02-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>KIBS 혁신의 네 단계(문제 재정의 → 자원 결합 → 적용과 학습 → 역량 변화)를 차량관리 사례로 설명하라. <span class="tag">서술형</span></li>
+<li>텔레워킹·건축 PDI 사례가 보여 주는 &quot;기술 인프라만으로는 정착하지 않는다&quot;는 교훈을 설명하고, W08 TIS의 IT 재택돌봄 사례와 비교하라. <span class="tag">비교형</span></li>
+<li>Waste Exchange가 &#39;결혼중개소&#39;로 불린 이유를 KIBS의 매개자 역할로 설명하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c02">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c01">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</a> · <a href="W14-2.html#c03">KIBS의 여섯 역할과 고객과의 공동학습 — 고객기업도 혁신 주체다</a> · <a href="W14-2.html#c04">고객지식은 구성된다(Heikka)와 서비스 BM 혁신의 여섯 차원(Janssen &amp; den Hertog)</a> · <a href="W08.html#c05">사례 1 — IT 재택돌봄: R&amp;D는 밀어 주는데 수요·표준이 막는다</a> · <a href="W12-1.html#c06">같은 기술, 다른 사업모델 — Rolls-Royce와 컨테이너</a> · <a href="W05-1.html#c07">Triple Helix — 세 주체와 재조합의 지대</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c03">
+  <h2 class="concept-title">KIBS의 여섯 역할과 고객과의 공동학습 — 고객기업도 혁신 주체다</h2>
+  <p class="concept-en">Six roles of KIBS (Miles 2003): information, diagnosis, advice, facilitation, turnkey, management; client firms as co-innovators; co-learning from problem statement to feedback</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 03</span>
+    <span>슬라이드 W14b p14, W14b p15, W14b p16, W14b p17, W14b p18, W14b p19, W14b p20, W14c p8</span>
+    <span class="stars" title="시험 중요도 4/5 — KIBS 여섯 역할과 공동학습 — 슬라이드 7장(p14–20)으로 W14b에서 가장 길다. 나열·설명형, 턴키·관리의 역설(X106) — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c03" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c03-definition"><h4>한 줄 정의</h4><p>KIBS 혁신은 R&amp;D보다 <strong>프로젝트와 고객 협업</strong>에서 일어나며(p14), KIBS는 <strong>정보제공 → 진단 → 자문 → 촉진 → 턴키 → 관리</strong>까지 여러 역할을 맡는다(p15, Miles 2003). KIBS가 전문지식을, 고객이 현장지식을 가지므로 <strong>고객기업도 혁신 주체</strong>이고(p19), 혁신은 <strong>문제제기 → 공동진단 → 해법적용 → 피드백</strong>의 공동학습으로 만들어진다(p20).</p>
+</div>
+<div class="sec sec-analogy" id="c03-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>의사와 환자의 관계처럼 생각하면 쉽다. 건강 정보를 알려 주는 것(정보제공), 병명을 밝히는 것(진단), 치료법을 권하는 것(자문), 재활 운동을 같이 해 주는 것(촉진), 입원시켜 다 맡아 처리하는 것(턴키), 평생 주치의로 건강관리를 맡는 것(관리)이 다 다르다. 다 맡길수록 편하지만 내 몸에 대한 감각은 무뎌질 수 있다.</p>
+</div>
+<div class="sec sec-core" id="c03-core"><h4>핵심 내용</h4><h3 id="c03-h-kibs-혁신이-일어나는-곳-p14">KIBS 혁신이 일어나는 곳 (p14)</h3>
+<p>프로젝트 기반(고객별 문제해결 과정) / 고객 협업(문제와 적용법을 조정) / 네트워크 학습(전문가 관계·고객 경험으로 축적) / 제도 조건(<strong>규제와 표준, 모방 가능성</strong>이 방향에 영향). 고객 요구·규제·<strong>지식 전유 가능성</strong>이 혁신을 좌우한다.</p>
+<h3 id="c03-h-여섯-역할-p15-p18">여섯 역할 (p15–p18) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p15.jpg" alt="W14b p15" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p15</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>역할</th>
+<th>내용</th>
+<th>고객 혁신에 주는 효과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정보제공</td>
+<td>기술·시장·규제 동향을 찾아 전달</td>
+<td>고객이 놓친 선택지를 연다 — <strong>탐색 방향을 바꾼다</strong></td>
+</tr>
+<tr>
+<td>진단</td>
+<td>문제의 성격과 원인을 명료화</td>
+<td>탐색을 적절한 해법으로 집중</td>
+</tr>
+<tr>
+<td>자문</td>
+<td>대안과 선행경험 제공</td>
+<td>도입 위험을 줄인다 — <strong>불확실성↓</strong></td>
+</tr>
+<tr>
+<td>촉진</td>
+<td>교육·시험·실행 지원</td>
+<td>외부 지식을 활용하게 한다 — <strong>학습비용↓</strong></td>
+</tr>
+<tr>
+<td>턴키 제공</td>
+<td>기술과 서비스를 묶어 시스템으로</td>
+<td>고객이 적용·운영으로 새 방식을 익힘</td>
+</tr>
+<tr>
+<td>관리</td>
+<td>특정 기능을 전문 운영</td>
+<td>고객이 핵심역량에 집중 — 그러나 <strong>외부화가 내부 지식 축적을 약화</strong>시킬 수 있다</td>
+</tr>
+</tbody></table></div>
+<p>한 공급자가 고객관계 안에서 여러 역할을 <strong>묶어</strong> 제공하기도 한다.</p>
+<h3 id="c03-h-턴키-관리의-역설-p18">턴키·관리의 역설 (p18) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p18.jpg" alt="W14b p18" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p18</figcaption></figure>
+<p>&quot;통합서비스는 역량을 보완하지만 <strong>내부 학습을 줄일 가능성</strong>도 있다.&quot;
+<span class="tag tag-supp">보충</span>역할 스펙트럼의 오른쪽(턴키·관리)으로 갈수록 고객은 편해지지만 지식이 공급자 쪽에 쌓인다. W01/05 <strong>조직·사용자 고착</strong>, 공급자 의존 lock-in으로 이어질 수 있는 지점이다.</p>
+<h3 id="c03-h-누가-무엇을-아는가-고객기업도-혁신-주체-p19">누가 무엇을 아는가 — 고객기업도 혁신 주체 (p19) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p19.jpg" alt="W14b p19" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p19</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>KIBS가 아는 것</th>
+<th>고객기업이 아는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>전문기술과 분석법</td>
+<td>현장 문제와 <strong>예외</strong></td>
+</tr>
+<tr>
+<td>다른 고객·산업의 경험</td>
+<td>조직 제약과 기존 관행</td>
+</tr>
+<tr>
+<td>전문가 네트워크와 대안 정보</td>
+<td>해법이 <strong>업무에 맞는지</strong>에 관한 지식</td>
+</tr>
+</tbody></table></div>
+<h3 id="c03-h-공동학습의-네-단계-p20">공동학습의 네 단계 (p20)</h3>
+<p>① 문제제기(고객이 현장 문제와 필요를 드러냄) → ② 공동진단(양측이 문제의 경계와 원인을 해석) → ③ 해법적용(전문지식과 조직 맥락을 조정해 실행) → ④ 피드백(결과를 평가하며 다음 행동을 바꿈). <strong>고객의 지식은 혁신 과정에 처음부터 포함된다.</strong></p>
+</div>
+<details class="sec sec-fold" id="c03-discussion" data-sec="c03-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+<li>🎯 토론 파일 미제출 카드(수업노트 W14 §22): <strong>관리·턴키의 역설(고착)</strong>, p18.</li>
+<li>수업노트 W14 §20 김예나 Q1: KIBS의 지식집약성이 &#39;공급자 전문지식 + 고객기업 현장지식의 결합&#39;(p19)이었다면 KICS에서는 누구의 지식인가를 물었다 → W14-2/06.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-examples" data-sec="c03-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>기업이 IT 운영을 통째로 외주(관리 역할)한 뒤 시스템을 바꾸려 할 때 내부에 그 시스템을 아는 사람이 없어 공급자를 바꾸지 못하는 상황은 p18 &#39;외부화가 내부 지식 축적을 약화&#39;의 흔한 예다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-position" data-sec="c03-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W02-1/07 Lundvall <strong>사용자–생산자 상호작용</strong>, W02-1/01 <strong>암묵지</strong>(고객이 아는 &#39;예외·업무 적합성&#39;은 말로 다 옮겨지지 않는다)의 서비스 버전.</li>
+<li>&#39;모방 가능성·지식 전유&#39;(p14)는 W12-1/05 Teece 가치 획득, W10-1/02 전유성 위험과 이어진다(→ X98).</li>
+<li>고객 역량 약화 문제는 W12-2/07 <strong>사용자 역량</strong>과 반대 방향의 경고다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c03-related" data-sec="c03-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Miles (2003); Miles et al. (1995); Miles (2011)</li>
+<li>연결: <a href="W14-2.html#c01">W14-2/01 KIBS</a> · <a href="W14-2.html#c04">W14-2/04 고객지식의 구성</a> · <a href="W02-1.html#c07">W02-1/07 사용자–생산자 상호작용</a> · <a href="W02-1.html#c01">W02-1/01 암묵지와 형식지</a> · <a href="W01.html#c05">W01/05 세 가지 고착</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c03-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Miles (2003) Knowledge Intensive Services' Suppliers and Clients</li><li>Miles et al. (1995)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §14 p14–p20 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p8 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KIBS">KIBS</a> · <a href="map.html?tag=roles">roles</a> · <a href="map.html?tag=information">information</a> · <a href="map.html?tag=diagnosis">diagnosis</a> · <a href="map.html?tag=consulting">consulting</a> · <a href="map.html?tag=facilitation">facilitation</a> · <a href="map.html?tag=turnkey">turnkey</a> · <a href="map.html?tag=management">management</a> · <a href="map.html?tag=outsourcing">outsourcing</a> · <a href="map.html?tag=internal-learning">internal-learning</a> · <a href="map.html?tag=co-learning">co-learning</a> · <a href="map.html?tag=client-knowledge">client-knowledge</a> · <a href="map.html?tag=project-based">project-based</a> · <a href="map.html?tag=appropriability">appropriability</a> · <a href="map.html?tag=Miles">Miles</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c03-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>Miles(2003)의 KIBS 여섯 역할을 나열하고, 각 역할이 고객의 혁신에 주는 효과(탐색 방향·불확실성·학습비용·역량)를 설명하라. <span class="tag">서술형</span></li>
+<li>턴키·관리 역할이 고객의 역량을 보완하면서도 약화시킬 수 있는 이유를 쓰고, 고착(lock-in) 개념과 연결하라. <span class="tag">서술형</span></li>
+<li>&quot;고객기업도 혁신 주체&quot;라는 주장을 KIBS가 아는 것 / 고객이 아는 것의 구분과 공동학습 네 단계로 설명하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c03">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c01">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</a> · <a href="W14-2.html#c04">고객지식은 구성된다(Heikka)와 서비스 BM 혁신의 여섯 차원(Janssen &amp; den Hertog)</a> · <a href="W02-1.html#c07">사용자–생산자 상호작용과 조직화된 시장</a> · <a href="W02-1.html#c01">지식의 속성 — 암묵지와 형식지</a> · <a href="W01.html#c05">세 가지 고착 — 조직·기술·사용자 lock-in</a> · <a href="W12-1.html#c05">Teece — 가치 창출·전달·획득과 동적 역량</a> · <a href="W12-2.html#c03">세 가지 모델 원형 — 생산형·문제해결형·네트워크형</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c04">
+  <h2 class="concept-title">고객지식은 구성된다(Heikka)와 서비스 BM 혁신의 여섯 차원(Janssen &amp; den Hertog)</h2>
+  <p class="concept-en">Constructing customer knowledge in KIBS relationships (Heikka 2020); six dimensions of service-based business model innovation and innovation capabilities (Janssen &amp; den Hertog 2016)</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 04</span>
+    <span>슬라이드 W14b p21, W14b p22, W14b p23, W14c p10, W14c p11, W14c p25, W14c p26, W14c p27, W14c p28</span>
+    <span class="stars" title="시험 중요도 3/5 — Heikka 고객지식의 구성·Janssen &amp; den Hertog 여섯 차원 — W14b 3장 + W14c 6장 — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 3/5" role="img" data-stars="3"><span class="stars-on" aria-hidden="true">★★★</span><span class="stars-off" aria-hidden="true">★★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c04" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c04-definition"><h4>한 줄 정의</h4><p>고객지식은 주어지는 것이 아니라 정기회의·방문·기록·현장관찰 같은 <strong>일상적 관계활동 속에서 축적·구성</strong>된다(Heikka 2020, W14b p21). W14c p10은 이를 <strong>&quot;데이터 원천으로서의 고객(과거) → 지식 구성 파트너로서의 고객(현대)&quot;</strong>으로 대비한다. 이렇게 만든 서비스 혁신은 Janssen &amp; den Hertog(2016)의 <strong>여섯 차원</strong>(서비스 개념·고객 상호작용·파트너·수익모델·조직적 전달·기술적 전달)으로 BM 변화로 읽을 수 있다(W14b p22).</p>
+</div>
+<div class="sec sec-analogy" id="c04-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>단골 미용실 원장은 설문지로 내 취향을 알아낸 게 아니다. 몇 년간 머리를 하며 나눈 대화, 지난번 사진, 내가 거울을 보며 지은 표정에서 &quot;이 손님은 말로는 짧게 해 달라지만 실제로는 너무 짧으면 싫어한다&quot;를 <strong>알아 간</strong> 것이다. 그 지식은 원장과 나의 관계 안에서 만들어졌다.</p>
+</div>
+<div class="sec sec-core" id="c04-core"><h4>핵심 내용</h4><h3 id="c04-h-heikka-2020-고객지식의-구성-w14b-p21">Heikka (2020) — 고객지식의 구성 (W14b p21) <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>두 KIBS 기업과 <strong>일곱 고객관계</strong>를 조사.</li>
+<li>관계를 통해 맥락을 축적(정기회의·고객방문·관계 모니터링·과거 프로젝트) / 질문·기록·현장관찰(<strong>말로 표현되지 않은 요구</strong>도 읽는다) / 함께 분석하고 맞춤화(도구·방법 제공, 서비스 모듈 조합, 요구 로드맵을 함께 작성).</li>
+<li><strong>관계마다 학습조건은 다르다</strong>: 장기 파트너십은 지속적 학습을, 제한된 프로젝트는 좁은 범위의 고객지식을 만든다.</li>
+<li>주의: 연구대상은 기업고객이므로 <strong>환자 참여로 바로 일반화하지 않는다.</strong></li>
+</ul>
+<h3 id="c04-h-고객관의-전환-w14c-p10-11">고객관의 전환 (W14c p10–11)</h3>
+<figure class="slide"><img src="images/W14c/p10.jpg" alt="W14c p10" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p10</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>데이터 원천으로서의 고객 (과거)</th>
+<th>지식 구성 파트너로서의 고객 (현대)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>고객은 이미 완성된 요구사항(Needs)을 갖고 있고, 공급자는 수집하기만 하면 된다는 <strong>착각</strong></td>
+<td>고도화된 B2B 서비스에서 고객지식은 주어지는 것이 아니라, 고객의 실제 업무와 공급자의 전문성이 만나는 <strong>상호작용 속에서 비로소 구성(Constructing)</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>W14c p11: <strong>정적 조사 vs 동적 관계</strong> — 동적 관계에서 암묵적 요구(tacit needs)가 도출된다. p12: 양자(KIBS–고객) 관계의 한계 → 새 렌즈(KISS)가 필요하다.</li>
+</ul>
+<h3 id="c04-h-서비스-bm의-여섯-차원-차량관리에-적용-w14b-p22">서비스 BM의 여섯 차원 — 차량관리에 적용 (W14b p22) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p22.jpg" alt="W14b p22" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p22</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>차원</th>
+<th>차량관리 KIBS에서</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>서비스 개념</td>
+<td>차량 추적을 넘어 화물·운송수단 상태와 경로계획을 돕는 가치 제안</td>
+</tr>
+<tr>
+<td>고객 상호작용</td>
+<td>고객의 운행정보와 업무조건을 받아 경로·차량계획에 반영</td>
+</tr>
+<tr>
+<td>파트너·가치체계</td>
+<td>위성통신·GPS·계획 소프트웨어와 물류 전문성</td>
+</tr>
+<tr>
+<td><strong>수익모델</strong></td>
+<td>고객이 어떻게 구매·지불하고 공급자가 지속적으로 포착할지는 <strong>별도로 분석할 질문</strong></td>
+</tr>
+<tr>
+<td>조직적 전달</td>
+<td>운행데이터 수집과 경로계획을 고객의 배차·운영 업무에 연결</td>
+</tr>
+<tr>
+<td>기술적 전달</td>
+<td>이동위성통신·GPS·경로 소프트웨어를 서비스 운영에 결합</td>
+</tr>
+</tbody></table></div>
+<p>출처 표기: Janssen &amp; den Hertog(2016)의 분석틀을 Miles et al.(1995) 사례에 <strong>적용한 것</strong>.</p>
+<h3 id="c04-h-혁신-역량의-네-단계-w14b-p23-강의용-해석">혁신 역량의 네 단계 (W14b p23, 강의용 해석)</h3>
+<p>문제와 기술 감지 → 서비스로 개념화 → 고객 운영과 조정 → 시장에 적용(다른 시장으로 넓히려면 현장별 요구를 다시 맞춰야 함).
+W14c p25는 같은 흐름을 <strong>지식 탐색(이용자 요구 감지·기술 옵션 감지) → 개념화 → 적용(공동생산·오케스트레이션, 확장·스트레칭)</strong>으로 그렸다.</p>
+<h3 id="c04-h-kics-의료-사례에-매핑-w14c-p26-28">KICS 의료 사례에 매핑 (W14c p26–28)</h3>
+<figure class="slide"><img src="images/W14c/p28.jpg" alt="W14c p28" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p28</figcaption></figure>
+<ul>
+<li>W14c p28 예: <strong>수익모델</strong> — 행위별 수가제에서 <strong>가치·성과 기반 지불제(Value-based pricing)</strong>로 / <strong>조직적 전달</strong> — 수직적 진료과에서 다학제 진료팀으로, 환자경험(PX) 책임자 도입 / <strong>기술적 전달</strong> — 대면 인프라에서 디지털 초연결로(AI 진단 보조, 원격 모니터링 웨어러블, 클라우드 EMR).</li>
+<li class="supp"><span class="tag tag-supp">보충</span>W14b에서는 차량관리(B2B)에 적용했고, W14c에서는 의료(KICS)에 적용했다 — 같은 틀이 두 덱에서 다른 사례로 쓰였다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c04-discussion" data-sec="c04-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+<li>🎯 토론 파일 미제출 카드(수업노트 W14 §22): <strong>서비스 혁신 연구의 빈 수익모델</strong>(W14b p22) — 여섯 차원 중 수익모델만 &#39;별도 질문&#39;으로 남았다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-examples" data-sec="c04-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>B2B SaaS 기업의 &#39;고객 성공(customer success)&#39; 담당자가 정기 미팅과 사용 로그 분석으로 고객 요구를 읽어 내는 방식은 Heikka가 말한 관계활동 속 고객지식 구성과 닮았다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-position" data-sec="c04-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>여섯 차원은 W12-1/02 <strong>Osterwalder 아홉 블록</strong>의 서비스판 요소 분해(→ X92 요소 분해형 분석틀). 수익모델이 비어 있다는 점은 W12-1/05 Teece의 <strong>가치 획득</strong> 문제와 같다.</li>
+<li>&#39;고객지식은 구성된다&#39;는 W02-1/01 암묵지, W13/02 Warde의 실천 as performance(수행 속에서 만들어짐)와 결이 같다.</li>
+<li>Heikka의 &quot;환자로 바로 일반화하지 말라&quot;는 경고가 W14-2/06(KICS)의 질문으로 이어진다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c04-related" data-sec="c04-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Heikka (2020); Janssen &amp; den Hertog (2016); Miles et al. (1995)</li>
+<li>연결: <a href="W14-2.html#c03">W14-2/03 KIBS 여섯 역할</a> · <a href="W14-2.html#c02">W14-2/02 차량관리 사례</a> · <a href="W12-1.html#c02">W12-1/02 Osterwalder 캔버스</a> · <a href="W12-1.html#c05">W12-1/05 Teece</a> · <a href="W14-2.html#c06">W14-2/06 KICS</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c04-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Heikka (2020) Constructing Customer Knowledge</li><li>Janssen &amp; den Hertog (2016) Developing Service-Based Business Models</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §15 p21–p23 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p10–11, p25–28 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KIBS">KIBS</a> · <a href="map.html?tag=customer-knowledge">customer-knowledge</a> · <a href="map.html?tag=constructing">constructing</a> · <a href="map.html?tag=tacit-needs">tacit-needs</a> · <a href="map.html?tag=relationship">relationship</a> · <a href="map.html?tag=Heikka">Heikka</a> · <a href="map.html?tag=service-business-model">service-business-model</a> · <a href="map.html?tag=six-dimensions">six-dimensions</a> · <a href="map.html?tag=revenue-model">revenue-model</a> · <a href="map.html?tag=innovation-capability">innovation-capability</a> · <a href="map.html?tag=Janssen-den-Hertog">Janssen-den-Hertog</a> · <a href="map.html?tag=BMI">BMI</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c04-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>&#39;데이터 원천으로서의 고객&#39;과 &#39;지식 구성 파트너로서의 고객&#39;을 비교하고, Heikka(2020)가 고객지식이 만들어지는 과정을 어떻게 설명했는지 쓰라. <span class="tag">비교형</span></li>
+<li>Janssen &amp; den Hertog의 서비스 BM 여섯 차원을 한 사례(차량관리 또는 의료)에 적용하라. <span class="tag">서술형</span></li>
+<li>비교형: 여섯 차원과 Osterwalder 캔버스(W12)는 무엇이 같고 다른가? 수익모델이 &#39;별도 질문&#39;으로 남은 의미는? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c04">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c03">KIBS의 여섯 역할과 고객과의 공동학습 — 고객기업도 혁신 주체다</a> · <a href="W14-2.html#c02">Miles의 KIBS 사례 — 차량관리·건축 PDI·컴퓨터 연속성·텔레워킹·환경 KIBS</a> · <a href="W14-2.html#c06">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</a> · <a href="W12-1.html#c02">Osterwalder의 아홉 블록과 캔버스 — 가치제안이 먼저다</a> · <a href="W12-2.html#c04">BMI의 네 경로 — 전환·확장·분리·플랫폼화(공동생산)</a> · <a href="W12-1.html#c05">Teece — 가치 창출·전달·획득과 동적 역량</a> · <a href="W02-1.html#c01">지식의 속성 — 암묵지와 형식지</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c05">
+  <h2 class="concept-title">KISS — 공급자에서 서비스 시스템으로, 디지털화와 환자 역할의 유동성</h2>
+  <p class="concept-en">Knowledge-Intensive Service Systems (Miles 2011): service outcomes as joint work of people, organisations, technologies and information; digitalisation reshapes service relations and data control; fluid patient roles</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 05</span>
+    <span>슬라이드 W14b p24, W14b p25, W14b p26, W14b p27, W14c p13, W14c p14, W14c p15, W14c p16, W14c p17</span>
+    <span class="stars" title="시험 중요도 4/5 — KISS 서비스 시스템·디지털 이중성·환자 역할 유동성 — W14b 4장 + W14c 5장. 덱 3단 구조의 가운데 축 — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c05" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c05-definition"><h4>한 줄 정의</h4><p><strong>KISS(Knowledge-Intensive Service System)</strong>는 분석을 서비스 <strong>공급자에서 서비스 시스템으로</strong> 넓힌다. 서비스 결과는 <strong>전문가·조직, 고객·이용자, 기술·정보, 파트너·제도의 자원이 함께 작동한 결과</strong>다(W14b p25, Miles 2011). 디지털화는 이 관계와 지식 흐름을 재구성하며 <strong>&quot;데이터를 누가 만들고 해석하며 통제하는가?&quot;</strong>라는 새 질문을 낳는다(p24).</p>
+</div>
+<div class="sec sec-analogy" id="c05-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>수술의 성공은 집도의 한 사람(KIBS식 공급자)이 아니라 마취과·간호팀·장비·전자차트·보험 규정, 그리고 퇴원 후 재활을 성실히 한 환자까지 <strong>팀 전체</strong>의 결과다. KISS는 그 팀 전체를 분석 단위로 삼는다.</p>
+</div>
+<div class="sec sec-core" id="c05-core"><h4>핵심 내용</h4><h3 id="c05-h-디지털화가-바꾸는-것-w14b-p24">디지털화가 바꾸는 것 (W14b p24)</h3>
+<p>새 연결(원격 소통·네트워크가 접점을 늘림) / 데이터 활용(수집·분석해 판단과 조정에 씀) / 업무 재편(자동화가 반복업무와 <strong>전문판단의 경계</strong>를 바꿈) / 새 질문: <strong>데이터를 누가 만들고 해석하며 통제하는가?</strong></p>
+<h3 id="c05-h-kiss-서비스-결과는-자원의-결합-w14b-p25">KISS — 서비스 결과는 자원의 결합 (W14b p25) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p25.jpg" alt="W14b p25" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p25</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>자원</th>
+<th>기여</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>전문가·조직</td>
+<td>지식과 서비스 수행</td>
+</tr>
+<tr>
+<td>고객·이용자</td>
+<td><strong>목표와 상황 지식</strong></td>
+</tr>
+<tr>
+<td>기술·정보</td>
+<td>데이터와 전달수단</td>
+</tr>
+<tr>
+<td>파트너·제도</td>
+<td>자원·규칙·연결</td>
+</tr>
+</tbody></table></div>
+<h3 id="c05-h-시스템-자원-4분면-w14c-p15">시스템 자원 4분면 (W14c p15)</h3>
+<figure class="slide"><img src="images/W14c/p15.jpg" alt="W14c p15" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p15</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>권리 있음 (Actor)</th>
+<th>권리 없음 (No Rights)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>물리적</td>
+<td><strong>사람</strong> — 행위 권리와 주체성(전문가·서비스 노동자·고객)</td>
+<td><strong>기술</strong> — 스스로의 권리 없음(진단 장비·하드웨어·공간)</td>
+</tr>
+<tr>
+<td>비물리적</td>
+<td><strong>조직</strong> — 법적·행정적 권리와 주체성(병원·기업 법인·규제기관)</td>
+<td><strong>정보</strong> — 권리 없음(환자 데이터·알고리즘·프로토콜·지식)</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span>&#39;권리 있음/없음&#39; 축이 있다는 점이 중요하다 — 환자 데이터는 &#39;권리 없는 자원&#39;으로 분류되지만, 그것을 낳은 환자는 &#39;권리 있는 사람&#39;이다. W14-2/07의 데이터 접근권 문제가 여기서 시작된다.</p>
+<h3 id="c05-h-디지털-기술의-이중성-w14c-p16">디지털 기술의 이중성 (W14c p16) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14c/p16.jpg" alt="W14c p16" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p16</figcaption></figure>
+<ul>
+<li><strong>자동화 및 표준화</strong>: 정형화된 데이터 수집·예약 시스템·반복 분석의 기계적 대체, 지식노동의 일상화(Routinization).</li>
+<li><strong>전문적 판단의 증폭</strong>: 데이터 기반 통찰이 더해지면서 인간의 직관·대인관계 역량·복합적 문제해결 능력이 오히려 더 높은 가치를 지님. &quot;디지털은 인간 전문가를 대체하는 것이 아니라 <strong>전문적 상호작용의 방식을 재배치</strong>한다.&quot;</li>
+</ul>
+<h3 id="c05-h-환자-역할은-단계마다-다르다-w14b-p26-w14c-p17">환자 역할은 단계마다 다르다 (W14b p26, W14c p17) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14c/p17.jpg" alt="W14c p17" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p17</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>단계 (W14c p17)</th>
+<th>환자 역할</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>진단</td>
+<td><strong>지식 제공자</strong></td>
+<td>증상과 데이터를 제공하는 핵심 정보원</td>
+</tr>
+<tr>
+<td>수술·집중치료</td>
+<td><strong>수동적 대상</strong></td>
+<td>의료기술과 전문가에 의해 처치받는 시스템의 물리적 대상 (W14b p26: 처치 순간 환자 역할은 제한)</td>
+</tr>
+<tr>
+<td>재활·만성관리</td>
+<td><strong>공동 생산자</strong></td>
+<td>웨어러블 피드백·생활습관 교정 등 적극적 실천 없이는 서비스 가치가 창출되지 않음 (W14b p26: 자기관리와 피드백이 성과를 바꿈)</td>
+</tr>
+</tbody></table></div>
+<p>결론(W14c p17): <strong>이용자(고객)는 한 가지 역할에 머물지 않으며, 시스템 설계는 이 유동성을 반영해야 한다.</strong></p>
+<h3 id="c05-h-디지털-의료의-데이터-흐름-w14b-p27">디지털 의료의 데이터 흐름 (W14b p27)</h3>
+<p>생성(환자·기기·진료) → 해석(전문직·기관·알고리즘) → 결정(치료·서비스 설계에 반영) → 환류(결과가 다음 행동을 바꿈). 연결된 데이터는 협업과 참여를 넓히지만 <strong>통제 문제</strong>도 만든다.</p>
+</div>
+<details class="sec sec-fold" id="c05-discussion" data-sec="c05-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-examples" data-sec="c05-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>당뇨 환자의 연속혈당측정기(CGM) 데이터가 의사·앱·보험사로 흐를 때, 누가 그 데이터를 해석하고 치료 결정에 쓰며 접근권을 갖는지가 p24 &#39;데이터를 누가 통제하나&#39;의 구체적 예다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-position" data-sec="c05-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>KIBS(양자 관계)의 한계에서 나온 <strong>시스템 렌즈</strong> — 혁신시스템론(NIS·SIS·TIS)이 기업 하나가 아니라 행위자·제도·지식의 결합을 본 것과 같은 이동이다. W01/11 Innovation Ecosystem의 서비스 버전.</li>
+<li>&#39;데이터를 누가 통제하나&#39;는 W12-1/08 데이터 공유의 거버넌스, W12-1/10 지능화·집중, W10-2 데이터 주권과 이어진다(→ X82·X83).</li>
+<li>디지털 이중성은 W12-1/08 D2 &quot;판단은 사람이&quot;와 같은 방향의 주장.</li>
+<li>W08/05 IT 재택돌봄(TIS)과 같은 의료·돌봄 영역 — 거기서는 기술의 사회 안착, 여기서는 서비스 시스템 안의 역할 배분을 본다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c05-related" data-sec="c05-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Miles (2011); Miles (2019)</li>
+<li>연결: <a href="W14-2.html#c01">W14-2/01 KIBS</a> · <a href="W14-2.html#c06">W14-2/06 KICS</a> · <a href="W14-2.html#c07">W14-2/07 환자 참여</a> · <a href="W12-1.html#c08">W12-1/08 디지털 전환과 AX</a> · <a href="W12-1.html#c10">W12-1/10 디지털 혁신의 가치 원천</a> · <a href="W08.html#c05">W08/05 IT 재택돌봄</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c05-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Miles (2011) From Knowledge-Intensive Services to Knowledge-Intensive Service Systems</li><li>Miles (2019) Transformations of Services</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §16 p24–p27 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p13–17 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KISS">KISS</a> · <a href="map.html?tag=service-system">service-system</a> · <a href="map.html?tag=Miles">Miles</a> · <a href="map.html?tag=resources">resources</a> · <a href="map.html?tag=people">people</a> · <a href="map.html?tag=organisations">organisations</a> · <a href="map.html?tag=technologies">technologies</a> · <a href="map.html?tag=information">information</a> · <a href="map.html?tag=digitalisation">digitalisation</a> · <a href="map.html?tag=duality">duality</a> · <a href="map.html?tag=data-control">data-control</a> · <a href="map.html?tag=healthcare">healthcare</a> · <a href="map.html?tag=patient-role">patient-role</a> · <a href="map.html?tag=co-production">co-production</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c05-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>KIBS에서 KISS로의 확장을 설명하라 — 분석 단위가 무엇에서 무엇으로 바뀌고, 서비스 결과를 만드는 자원은 무엇인가? <span class="tag">서술형</span></li>
+<li>의료 서비스의 단계(진단·수술·재활)에 따라 환자 역할이 어떻게 달라지는지 쓰고, &quot;시스템 설계는 이 유동성을 반영해야 한다&quot;의 의미를 설명하라. <span class="tag">서술형</span></li>
+<li>디지털 기술의 이중성(자동화·표준화 vs 전문적 판단의 증폭)을 설명하고, &quot;데이터를 누가 만들고 해석하며 통제하는가&quot;라는 질문과 연결하라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c05">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c01">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</a> · <a href="W14-2.html#c06">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</a> · <a href="W14-2.html#c07">환자 참여의 수준과 환자 주도성 — 누가 문제를 정의하고 우선순위를 정하는가</a> · <a href="W14-2.html#c08">KIBS·KISS·KICS 비교와 &quot;누가 이용자인가&quot; (Miles 2019)</a> · <a href="W12-1.html#c08">디지털 전환의 수준과 AX — 데이터 공유의 거버넌스가 비즈니스 모델이다</a> · <a href="W12-1.html#c10">디지털 혁신의 가치 원천 — 정보화·네트워크화·지능화와 과학기술의 밀도</a> · <a href="W08.html#c05">사례 1 — IT 재택돌봄: R&amp;D는 밀어 주는데 수요·표준이 막는다</a> · <a href="W01.html#c11">Innovation Ecosystem — 병목·오케스트레이터·거버넌스</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c06">
+  <h2 class="concept-title">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</h2>
+  <p class="concept-en">Knowledge-Intensive Consumer Services (Costa &amp; Mendonça 2019): extending KIBS research to final consumers and well-being; Malo Clinic's All-on-4; hard and soft innovation</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 06</span>
+    <span>슬라이드 W14b p28, W14b p29, W14c p18, W14c p19, W14c p20, W14c p21</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★★ KICS·Malo Clinic — W14b 2장 + W14c 4장 + 김예나 Q1 시트 답변('환자로 스콮을 넓히자는 주장'). 덱의 도착점 개념 — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c06" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c06-definition"><h4>한 줄 정의</h4><p><strong>KICS(Knowledge-Intensive Consumer Services)</strong>는 KIBS 중심의 혁신연구를 <strong>최종 소비자에게 직접 제공하는 서비스와 개인의 최종 성과(환자 웰빙)</strong>로 확장한다(W14b p28, Costa &amp; Mendonça 2019). 단, <strong>KICS만으로 소비자가 혁신주체라는 결론은 나오지 않는다.</strong> ✍️ 교수님의 표현으로는 &quot;의사만 들여다봤었는데, 환자도 들여다보자. <strong>환자로 스코프를 넓히자는 주장</strong>&quot;이다.</p>
+</div>
+<div class="sec sec-analogy" id="c06-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>예전 치과 평가는 &quot;임플란트가 잘 붙었나&quot;(치료 성과)만 봤다면, KICS는 &quot;환자가 수술을 덜 무서워했나, 빨리 일상으로 돌아갔나, 다시 웃을 수 있게 됐나&quot;(웰빙)까지 본다. 다만 그걸 <strong>누가 설계했느냐</strong>는 또 다른 문제다.</p>
+</div>
+<div class="sec sec-core" id="c06-core"><h4>핵심 내용</h4><h3 id="c06-h-kics의-등장-w14b-p28">KICS의 등장 (W14b p28) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p28.jpg" alt="W14b p28" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p28</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>연구배경</td>
+<td>KIBS와 기업 간 서비스가 혁신연구의 대표 대상이었다</td>
+</tr>
+<tr>
+<td>확장대상</td>
+<td><strong>최종 소비자에게 직접</strong> 서비스를 제공하는 활동</td>
+</tr>
+<tr>
+<td>최종성과</td>
+<td><strong>환자 웰빙</strong>과 개인의 필요를 혁신 분석에 포함</td>
+</tr>
+<tr>
+<td>개념의 한계</td>
+<td><strong>KICS만으로 소비자가 혁신주체라는 결론은 나오지 않는다</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>W14c p19: KIBS 연구의 <strong>사각지대</strong> — 신슘페터주의 연구가 기업 생산성·경쟁력에만 몰두했다.</li>
+</ul>
+<h3 id="c06-h-malo-clinic의-all-on-4-w14b-p29">Malo Clinic의 All-on-4 (W14b p29) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p29.jpg" alt="W14b p29" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p29</figcaption></figure>
+<ul>
+<li><strong>환자 문제와 임상 해법</strong>: 심한 턱뼈 흡수 치료는 골이식·긴 치료기간·큰 부담을 동반할 수 있었다. All-on-4는 <strong>네 개의 임플란트</strong>로 무치악 환자의 고정성 구강 재건을 더 짧은 시간에 제공하려는 프로토콜. 수술 부담·불확실성·비용을 줄이고 기능적·심리사회적 편익을 함께 높이려는 혁신.</li>
+<li><strong>임상지식을 제품·학습으로</strong>: Malo의 임상 경험이 임플란트 기업 <strong>Nobel Biocare</strong>와의 협력으로 도구·보철물·임플란트 제품 개선으로 이어졌고, 반복 개선과 교육·확산이 가능한 <strong>프로토콜과 제품군</strong>으로 발전했다. 환자 진료에서 나온 경험이 제조기업의 제품지식과 결합.</li>
+<li><strong>가치와 분석의 한계</strong>: 기술적 성과만으로 수용이 보장되지 않았다 — 주류 치의학계의 <strong>저항</strong>을 겪은 뒤 임상근거·전문적 평판·교육·국제 네트워크를 쌓았다. 환자 웰빙을 지향하는 KICS 혁신이지만 <strong>혁신 주도자는 주로 임상가와 기업</strong>이고, <strong>환자가 공동설계자였다고 자동으로 볼 수는 없다.</strong></li>
+<li>Costa &amp; Mendonça는 약 20년의 기업사를 따라 기술혁신·환자경험·공급자 협력·국제화의 결합을 분석했다.</li>
+</ul>
+<h3 id="c06-h-hard-soft-혁신-w14c-p20-21">Hard + Soft 혁신 (W14c p20–21)</h3>
+<figure class="slide"><img src="images/W14c/p20.jpg" alt="W14c p20" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p20</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hard Innovation</td>
+<td>최첨단 진단 장비, IT 플랫폼 기반 원격 모니터링, 신소재 등 물리적·기술적 성능의 진보</td>
+</tr>
+<tr>
+<td>Soft Innovation</td>
+<td>관계적 신뢰, 심미성(디자인), 감성적 안도감, 정체성과 라이프스타일에 대한 주관적 만족</td>
+</tr>
+<tr>
+<td>융합</td>
+<td><strong>전인적 삶의 질 향상</strong> — 최종 소비자의 육체적·심리적 웰빙을 동시에 극대화하는 고도의 지식집약적 활동</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>W14c p21 Malo Clinic 매핑: <strong>Front-office(Soft 융합)</strong> — 수술 대기시간 단축, 불안감을 없애는 갤러리형 공간 디자인, 전인적 환자 케어 프로세스 / <strong>Back-office(Hard 기반)</strong> — 3D CAD/CAM 설계, All-on-4 프로토콜 연구개발, 정밀 치과기공 자동화 공정.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c06-discussion" data-sec="c06-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><h3 id="c06-h-김예나-q1-kics의-39-k-39-는-누구의-지식인가-w14b-p29">✍️ 김예나 Q1 — KICS의 &#39;K&#39;는 누구의 지식인가 (W14b p29) <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>질문(김예나): KIBS의 지식집약성은 공급자 전문지식과 고객기업 현장지식의 <strong>결합</strong>이었다(W14-2/03). 그런데 Malo Clinic에서 지식을 만든 건 임상가·기업이고 환자는 웰빙을 누리는 쪽에 가깝다. KIBS→KICS 확장은 &#39;지식이 어디서 오느냐&#39;보다 &#39;서비스를 누가 받느냐&#39;(기업→최종소비자)의 확장인가, 아니면 소비자 지식이 혁신에 반영될 때 비로소 KICS인가?</li>
+</ul>
+<blockquote>
+<p>✍️ 교수님 답변 (시트 메모): &quot;의사만 들여다봤었는데, 환자도 들여다보자. 환자로 스콮을 넓히자는 주장임. 예전에는 웰빙 같은거 안보고 치료만 빨리되면 그만이었음. 이제 웰빙을 신경씀. 이거 자체가 소비자 지식(경험)을 신경쓰는건데, 웰빙 이외에는 확장되지 않았다는것은 한계점이 맞음.&quot;</p>
+</blockquote>
+<ul>
+<li>정리(수업노트 W14 §20): KICS는 분석 <strong>스코프를 환자로 넓히자는 주장</strong>이다. 웰빙에 주목한 것 자체가 소비자 경험지식을 반영한 것이지만, <strong>웰빙 이상으로 확장되지 않은 것은 한계</strong> → 두 선택지 중 &#39;받는 쪽 확장 + 제한적 지식 반영&#39;.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-examples" data-sec="c06-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>수술 전 불안을 줄이는 상담·공간 디자인에 투자하는 병원·치과의 &#39;환자경험(PX)&#39; 경영은 Soft 혁신의 예로 읽을 수 있다. 다만 그것이 환자가 혁신을 설계했다는 뜻은 아니다(p28 한계). (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-position" data-sec="c06-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>W10-1/06 <strong>공급자 편향과 소비자의 DUI</strong>, W02-1/06 <strong>불만족스러운 혁신</strong>, W13/04 &quot;지금까지는 다 공급자 입장&quot;으로 이어진 <strong>공급자 중심성 비판</strong>의 서비스 버전. KICS는 그 비판의 출발점이지 완성이 아니다(p28 한계).</li>
+<li>병원은 W12-1/07 Stabell &amp; Fjeldstad의 <strong>샵(문제해결) 미션</strong>의 대표 사례였다 — KICS는 그 샵의 &#39;고객&#39;을 혁신 분석 안으로 들인다.</li>
+<li>주류 치의학계의 저항 → 임상근거·평판·교육은 W08 TIS의 <strong>정당성(legitimation)</strong> 기능과 비교할 수 있다(<span class="tag tag-supp">보충</span>에이전트 연결).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c06-related" data-sec="c06-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Costa &amp; Mendonça (2019)</li>
+<li>연결: <a href="W14-2.html#c05">W14-2/05 KISS</a> · <a href="W14-2.html#c07">W14-2/07 환자 참여</a> · <a href="W10-1.html#c06">W10-1/06 공급자 편향과 소비자의 DUI</a> · <a href="W02-1.html#c06">W02-1/06 불만족스러운 혁신</a> · <a href="W13.html#c04">W13/04 소비자-시민</a> · <a href="W12-1.html#c07">W12-1/07 세 가지 기본 미션</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c06-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Costa &amp; Mendonça (2019) Knowledge-Intensive Consumer Services</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §17 p28–p29 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p18–21 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §20 김예나 Q1 — KICS의 'K'는 누구의 지식인가, 교수 답변 시트 메모 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KICS">KICS</a> · <a href="map.html?tag=consumer-services">consumer-services</a> · <a href="map.html?tag=well-being">well-being</a> · <a href="map.html?tag=healthcare">healthcare</a> · <a href="map.html?tag=dental">dental</a> · <a href="map.html?tag=Malo-Clinic">Malo-Clinic</a> · <a href="map.html?tag=All-on-4">All-on-4</a> · <a href="map.html?tag=Nobel-Biocare">Nobel-Biocare</a> · <a href="map.html?tag=hard-innovation">hard-innovation</a> · <a href="map.html?tag=soft-innovation">soft-innovation</a> · <a href="map.html?tag=front-office">front-office</a> · <a href="map.html?tag=back-office">back-office</a> · <a href="map.html?tag=patient">patient</a> · <a href="map.html?tag=Costa-Mendonca">Costa-Mendonca</a> · <a href="map.html?tag=core-frame">core-frame</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c06-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>KICS 개념이 KIBS 중심 혁신연구를 어떻게 확장하는지 쓰고, &quot;KICS만으로 소비자가 혁신주체라는 결론은 나오지 않는다&quot;는 한계를 Malo Clinic 사례로 설명하라. <span class="tag">서술형</span></li>
+<li>Malo Clinic의 All-on-4가 임상지식 → 제품·프로토콜 → 확산으로 이어진 과정과, 주류 학계의 저항을 넘은 방법을 쓰라. <span class="tag">서술형</span></li>
+<li>Hard 혁신과 Soft 혁신의 융합을 설명하고, Malo Clinic의 Front-office / Back-office에 적용하라. <span class="tag">서술형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c06">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c04">고객지식은 구성된다(Heikka)와 서비스 BM 혁신의 여섯 차원(Janssen &amp; den Hertog)</a> · <a href="W14-2.html#c05">KISS — 공급자에서 서비스 시스템으로, 디지털화와 환자 역할의 유동성</a> · <a href="W14-2.html#c07">환자 참여의 수준과 환자 주도성 — 누가 문제를 정의하고 우선순위를 정하는가</a> · <a href="W14-2.html#c08">KIBS·KISS·KICS 비교와 &quot;누가 이용자인가&quot; (Miles 2019)</a> · <a href="W10-1.html#c06">공급자 편향 — 그리고 소비자도 DUI를 한다</a> · <a href="W02-1.html#c06">불만족스러운 혁신 — Lundvall의 경고</a> · <a href="W13.html#c04">소비자-시민과 소비생활 혁신 — 기술혁신이 아니라 일상생활방식을 바꾼다</a> · <a href="W12-1.html#c07">Thompson과 Stabell &amp; Fjeldstad — 비즈니스의 세 가지 기본 미션</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c07">
+  <h2 class="concept-title">환자 참여의 수준과 환자 주도성 — 누가 문제를 정의하고 우선순위를 정하는가</h2>
+  <p class="concept-en">Levels of patient participation (data provision → opinion → co-design → agenda/decision); payers, providers and patients in the healthcare innovation system; enabling conditions and constraints of patient agency</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 07</span>
+    <span>슬라이드 W14b p30, W14b p31, W14b p32, W14b p33, W14c p22, W14c p31</span>
+    <span class="stars" title="시험 중요도 5/5 — ★★★ 환자 참여 수준·환자 주도성 — W14b 4장 + W14c p22·p31 + 김예나 Q2 시트 답변('이것을 고민하자는 것이 우리의 이야기!'). KICS vs SPT 긴장(X102) — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 5/5" role="img" data-stars="5"><span class="stars-on" aria-hidden="true">★★★★★</span><span class="stars-off" aria-hidden="true"></span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c07" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c07-definition"><h4>한 줄 정의</h4><p>환자 참여는 <strong>지식과 의사결정 권한의 수준</strong>으로 나눠 봐야 한다: <strong>자료제공 → 의견반영 → 공동설계 → 의제·결정</strong>(W14b p32). &quot;자료제공과 의견수렴은 <strong>혁신 방향을 바꾸는 권한</strong>과 다르다.&quot; 핵심 분석 질문은 <strong>누가 문제를 정의하고 지식을 해석하며 우선순위를 정하는가?</strong>(p33)</p>
+</div>
+<div class="sec sec-analogy" id="c07-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>병원 앱에 내 걸음 수가 올라가는 것(자료제공), 만족도 설문에 답하는 것(의견반영), 환자 대표로 새 진료 절차를 같이 짜는 것(공동설계), 병원이 내년에 어떤 진료를 우선 키울지 정하는 회의에 표를 갖고 앉는 것(의제·결정)은 모두 &#39;참여&#39;라 불리지만 권한의 크기가 전혀 다르다.</p>
+</div>
+<div class="sec sec-core" id="c07-core"><h4>핵심 내용</h4><h3 id="c07-h-의료에서-39-고객-39-은-하나가-아니다-w14b-p30">의료에서 &#39;고객&#39;은 하나가 아니다 (W14b p30)</h3>
+<figure class="slide"><img src="images/W14b/p30.jpg" alt="W14b p30" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p30</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>행위자</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>보험자·공공재정</td>
+<td>급여와 비용부담, 접근조건</td>
+</tr>
+<tr>
+<td>의료기관·전문직</td>
+<td>서비스 제공과 임상지식의 해석</td>
+</tr>
+<tr>
+<td>환자</td>
+<td>서비스를 경험하는 최종이용자</td>
+</tr>
+<tr>
+<td>보호자·환자단체</td>
+<td>돌봄 경험과 <strong>집합적 요구를 조직</strong></td>
+</tr>
+<tr>
+<td>기업·규제자</td>
+<td>기술·데이터·기준과 제도환경</td>
+</tr>
+</tbody></table></div>
+<p>&quot;&#39;고객&#39; 하나로 묶으면 <strong>비용·지식·경험·의사결정 권한의 차이</strong>가 가려진다.&quot;</p>
+<h3 id="c07-h-kics의-연구-공백은-39-연결-39-에-있다-w14b-p31">KICS의 연구 공백은 &#39;연결&#39;에 있다 (W14b p31)</h3>
+<p>KIBS 연구(기업고객–공급자의 지식교환·문제정의·공동학습)와 의료 연구(환자참여·공동생산, 전문직·기관의 제도맥락)를 잇는 것. 연결 질문: <strong>환자지식은 혁신에 어떻게 반영되고, 어떤 권한 구조가 제한하는가?</strong></p>
+<h3 id="c07-h-두-사다리-w14b-p32와-w14c-p22">두 사다리 — W14b p32와 W14c p22 <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p32.jpg" alt="W14b p32" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p32</figcaption></figure>
+<figure class="slide"><img src="images/W14c/p22.jpg" alt="W14c p22" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p22</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th><strong>W14b p32 (주 표기)</strong> — 권한의 수준</th>
+<th>W14c p22 — 환자의 역할</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>자료제공</strong> — 환자 경험과 데이터가 수집된다</td>
+<td><strong>수동적 수혜자</strong> — 전문가의 치료·처방을 일방적으로 수용</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>의견반영</strong> — 진료·서비스 개선 논의에 참여</td>
+<td><strong>데이터 제공자</strong> — 웨어러블·일상 기록으로 임상 데이터를 피드백</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>공동설계</strong> — 환자와 전문가가 서비스를 함께 설계</td>
+<td><strong>경험지식 생산자</strong> — 자신의 감정적·신체적 반응을 해석해 표준 프로토콜의 한계를 보완</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>의제·결정</strong> — 문제설정과 우선순위에 영향</td>
+<td><strong>서비스 공동 설계자</strong> — 환자 커뮤니티와의 연대로 새 케어 방식·서비스 개선을 요구하고 설계에 참여</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>주 표기를 W14b로 한 이유</strong>(에이전트 판단, 사용자 확인 필요): ① W14b는 표지 날짜(12/5)가 붙은 텍스트 본 자료이고 출처가 &quot;강의의 분석틀; Miles (2011)&quot;로 명시돼 있다. ② 김예나 Q2와 교수님 답변이 W14b p32를 근거로 오갔다. ③ W14b의 4단계 <strong>&#39;의제·결정&#39;</strong>이 p33 핵심 질문(&quot;누가 문제를 정의하고 우선순위를 정하는가&quot;)과 1부의 &#39;시민주도&#39;(W14-1/03)에 직접 대응한다.</li>
+<li class="supp"><span class="tag tag-supp">보충</span><strong>두 사다리의 차이</strong>: W14b는 <strong>권한의 크기</strong>(무엇을 결정하나)로, W14c는 <strong>환자가 내놓는 지식의 종류</strong>(아무것도 → 데이터 → 경험지식 → 설계)로 단계를 나눴다. W14c에는 &#39;의제·결정&#39; 칸이 없고 맨 아래에 &#39;수동적 수혜자&#39;가 추가됐다. W14b의 &#39;자료제공&#39;은 W14c의 &#39;데이터 제공자&#39;에 해당하고, W14c의 4단계 &#39;공동 설계자&#39;는 W14b의 3단계 &#39;공동설계&#39;와 4단계 &#39;의제·결정&#39;에 걸쳐 있다(커뮤니티 연대로 &quot;요구&quot;하는 부분). 답안에서는 어느 덱 기준인지 밝히고 쓰는 편이 안전하다.</li>
+</ul>
+<h3 id="c07-h-환자-주도성의-조건-w14b-p33">환자 주도성의 조건 (W14b p33) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p33.jpg" alt="W14b p33" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p33</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>가능조건</th>
+<th>제약구조</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>경험지식 공유, 지속적 상호작용, <strong>환자단체 역량</strong>, <strong>데이터 접근권</strong></td>
+<td><strong>임상 권위</strong>, 보험·수가 기준, 조직 위계, 시간 압박, <strong>디지털 격차</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>핵심 분석: <strong>누가 문제를 정의하고 지식을 해석하며 우선순위를 정하는가?</strong></li>
+<li>분배 질문: 참여가 만든 <strong>편익·비용·위험은 누구에게</strong> 돌아가는가?</li>
+<li>W14c p31 최종 연구 의제: <strong>의료 혁신시스템에서 환자의 지식은 어떻게 권한(Empowerment)이 되는가?</strong></li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c07-discussion" data-sec="c07-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><h3 id="c07-h-김예나-q2-kics의-환자-주도성-vs-사회적-실천-관점-w14b-p32">✍️ 김예나 Q2 — KICS의 환자 주도성 vs 사회적 실천 관점 (W14b p32) <span class="tag tag-exam">시험 포인트</span></h3>
+<ul>
+<li>질문(김예나): p32는 환자 참여를 자료제공에서 의제·결정까지 <strong>권한 수준</strong>으로 나누고 &quot;누가 문제를 정의하는가&quot;를 핵심 질문으로 둔다. 그런데 W13 사회적 실천 관점은 소비를 개인 선택보다 <strong>실천의 수행</strong>으로 보며 개인 주체성을 낮게 봤다. 최종 이용자를 혁신 주체로 세우려는 KICS와, 개인보다 실천을 분석 단위로 두는 SPT는 어떻게 맞물리거나 공존할 수 있는가?</li>
+</ul>
+<blockquote>
+<p>✍️ 교수님 답변 (시트 메모): &quot;&lt;&lt; 이것을 고민하자는 것이 우리의 이야기! 어떤게 더 유효?좋을지? 더 들여다봐야한다. 서로 반대를 주장하는 연구가 나오면 좋다. 근데 아직 안나옴 흙흙&quot;</p>
+</blockquote>
+<ul>
+<li>정리(수업노트 W14 §20): 이 긴장 자체가 수업이 던지려는 <strong>핵심 질문</strong>이다. 어느 쪽이 유효한지는 열린 문제이고, 두 관점이 정면으로 맞서는 연구는 <strong>아직 없다</strong> → 연구 공백(W13 &quot;소비자 행동 연구가 덜 됐다&quot; 답변과 같은 줄기).</li>
+<li>🎯 수업노트 W14 §22: 연구 공백 표시 — Term Paper·토론 재료.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-examples" data-sec="c07-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>희귀질환 환자단체가 직접 환자 등록 자료를 모으고 연구 우선순위를 제안하는 사례는 &#39;의제·결정&#39; 칸에 가까운 예로 자주 언급된다. 반면 병원 만족도 설문은 &#39;의견반영&#39;에 머문다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-position" data-sec="c07-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>1부 W14-1/03 <strong>수요자 스펙트럼(구매선택 → 이용·실천 → 수요형성 → 시민주도)</strong>과 같은 구조의 사다리. 1부의 &#39;시민 주도성&#39;이 2부에서 &#39;환자 주도성&#39;으로 반복된다(→ X100). KICS(행위자)와 SPT(실천)의 긴장은 X102.</li>
+<li><strong>행위자 중심(KICS) vs 실천 중심(SPT, W13/01·02)</strong>의 긴장 — 교수님이 &quot;우리의 이야기&quot;라고 적은 학기 후반의 핵심 쟁점.</li>
+<li>&#39;임상 권위&#39;·&#39;누가 지식을 해석하나&#39;는 W05-2/01 <strong>시민 인식론</strong>(전문가 vs 시민 지식), W11-1/03 과학기술 시민권과 같은 질문이다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c07-related" data-sec="c07-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Costa &amp; Mendonça (2019); Miles (2011); Miles (2019)</li>
+<li>연결: <a href="W14-2.html#c06">W14-2/06 KICS</a> · <a href="W14-2.html#c05">W14-2/05 KISS</a> · <a href="W14-1.html#c03">W14-1/03 수요자 주도성</a> · <a href="W13.html#c01">W13/01 선택 vs 수행</a> · <a href="W13.html#c04">W13/04 소비자-시민</a> · <a href="W05-2.html#c01">W05-2/01 시민 인식론</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c07-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Costa &amp; Mendonça (2019)</li><li>Miles (2011)</li><li>Miles (2019)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §18 p30–p33 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p22, p31 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §20 김예나 Q2 — KICS의 환자 주도성 vs 사회적 실천 관점, 교수 답변 시트 메모 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KICS">KICS</a> · <a href="map.html?tag=patient-participation">patient-participation</a> · <a href="map.html?tag=ladder">ladder</a> · <a href="map.html?tag=co-design">co-design</a> · <a href="map.html?tag=agenda-setting">agenda-setting</a> · <a href="map.html?tag=decision-power">decision-power</a> · <a href="map.html?tag=experiential-knowledge">experiential-knowledge</a> · <a href="map.html?tag=healthcare-innovation-system">healthcare-innovation-system</a> · <a href="map.html?tag=payer">payer</a> · <a href="map.html?tag=provider">provider</a> · <a href="map.html?tag=patient-organisation">patient-organisation</a> · <a href="map.html?tag=clinical-authority">clinical-authority</a> · <a href="map.html?tag=data-access">data-access</a> · <a href="map.html?tag=social-practice">social-practice</a> · <a href="map.html?tag=core-frame">core-frame</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c07-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>환자 참여의 네 수준(자료제공 → 의견반영 → 공동설계 → 의제·결정)을 설명하고, &quot;자료제공과 의견수렴은 혁신 방향을 바꾸는 권한과 다르다&quot;는 말의 의미를 쓰라. <span class="tag">서술형</span></li>
+<li>환자 주도성의 가능조건과 제약구조를 각각 두 가지 이상 들고, &quot;누가 문제를 정의하고 지식을 해석하며 우선순위를 정하는가&quot;라는 질문에 적용하라. <span class="tag">서술형</span></li>
+<li>비교형: 최종 이용자를 혁신 주체로 세우는 KICS와 개인보다 실천을 분석 단위로 두는 사회적 실천 관점(W13)은 어떻게 긴장하고 어떻게 공존할 수 있는가? <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c07">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c06">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</a> · <a href="W14-2.html#c05">KISS — 공급자에서 서비스 시스템으로, 디지털화와 환자 역할의 유동성</a> · <a href="W14-1.html#c03">수요자 주도성 — 선택하는 고객, 실천하는 이용자, 의제를 시작하는 시민</a> · <a href="W14-1.html#c08">여섯 연구 비교와 통합 분석틀 — 총량·실천·주도권을 묻는다</a> · <a href="W13.html#c01">소비는 개인의 선택인가, 일상의 수행인가 — 사회적 실천 접근의 중심 명제</a> · <a href="W13.html#c02">Warde의 실천 — 실천-as-entity와 실천-as-performance</a> · <a href="W13.html#c04">소비자-시민과 소비생활 혁신 — 기술혁신이 아니라 일상생활방식을 바꾼다</a> · <a href="W05-2.html#c01">시민 인식론의 정의</a> · <a href="W11-1.html#c03">과학기술 시민권 — 안전에 안심을 더하는 투쟁</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c08">
+  <h2 class="concept-title">KIBS·KISS·KICS 비교와 &quot;누가 이용자인가&quot; (Miles 2019)</h2>
+  <p class="concept-en">Comparing three paradigms of knowledge-intensive services (KIBS, KISS, KICS); Miles (2019) Transformations of Services — who is the user? human-centred service systems</p>
+  <div class="concept-meta">
+    <span>W14-2 · 개념 08</span>
+    <span>슬라이드 W14b p34, W14c p24, W14c p29, W14c p30, W14c p31</span>
+    <span class="stars" title="시험 중요도 4/5 — KIBS·KISS·KICS 비교와 누가 이용자인가(Miles 2019) — W14b p34 + W14c 비교표·세 원. 비교표는 출제형(X101) — 녹취 없음(메모 기반), 슬라이드 분량·구성 기준 잠정값 [확인 필요]" aria-label="시험 중요도 4/5" role="img" data-stars="4"><span class="stars-on" aria-hidden="true">★★★★</span><span class="stars-off" aria-hidden="true">★</span></span>
+    
+    <button type="button" class="focus-btn" data-focus-target="c08" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c08-definition"><h4>한 줄 정의</h4><p>지식집약적 서비스 연구는 <strong>KIBS(기업의 렌즈) → KISS(시스템의 렌즈) → KICS(인간의 렌즈)</strong>로 초점을 넓혀 왔고(W14c p3, p24), Miles(2019)는 이를 <strong>&quot;서비스 시스템의 이용자는 누구이며, 누구의 지식과 역량이 혁신의 중심에 놓이는가?&quot;</strong>라는 질문으로 마무리한다(W14b p34). 이용자에는 노동자·고객·최종이용자·서비스의 대상, <strong>주변에서 편익이나 피해를 겪는 사람까지</strong> 들어간다.</p>
+</div>
+<div class="sec sec-analogy" id="c08-analogy"><h4>쉽게 말하면 <span class="tag tag-supp">보충</span></h4><p>공항을 서비스 시스템으로 보면, 표를 산 승객(핵심 원)만 이용자가 아니다. 보안검색을 받아야 하는 사람·밤새 일하는 지상 직원(중간 원), 활주로 옆에서 소음을 견디는 주민(외부 원)도 이 서비스의 &#39;이용자&#39;다. 누구를 이용자로 셀지에 따라 &#39;좋은 서비스 혁신&#39;의 기준이 달라진다.</p>
+</div>
+<div class="sec sec-core" id="c08-core"><h4>핵심 내용</h4><h3 id="c08-h-세-패러다임-비교표-w14c-p24">세 패러다임 비교표 (W14c p24) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14c/p24.jpg" alt="W14c p24" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p24</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>KIBS</th>
+<th>KISS</th>
+<th>KICS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>초점 (Focus)</td>
+<td>기업 간 혁신 지원</td>
+<td>시스템 생태계 내 자원 결합</td>
+<td>최종 소비자의 웰빙과 삶의 질</td>
+</tr>
+<tr>
+<td>주요 대상 (Actor)</td>
+<td>B2B 고객 기업</td>
+<td>다중 이해관계자, 인프라, 규제</td>
+<td>B2C 소비자, 환자</td>
+</tr>
+<tr>
+<td>가치 창출 방식</td>
+<td>전문지식 이전 및 문제 해결</td>
+<td>자원의 동적 네트워크 상호작용</td>
+<td>Hard 기술과 Soft 경험의 전인적 융합</td>
+</tr>
+<tr>
+<td>지식의 흐름</td>
+<td>공급자 ↔ 기업고객 상호작용</td>
+<td>시스템 전반의 분산된 지식 융합</td>
+<td>환자 경험지식의 능동적 개입</td>
+</tr>
+<tr>
+<td>대표 문헌 (W14b p35)</td>
+<td>Miles et al. (1995), Miles (2003)</td>
+<td>Miles (2011)</td>
+<td>Costa &amp; Mendonça (2019)</td>
+</tr>
+<tr>
+<td>이 사이트 파일</td>
+<td>W14-2/01–04</td>
+<td>W14-2/05</td>
+<td>W14-2/06–07</td>
+</tr>
+</tbody></table></div>
+<p class="supp"><span class="tag tag-supp">보충</span>주의: KICS 칸의 &#39;환자 경험지식의 능동적 개입&#39;은 <strong>지향점</strong>이다. W14b p28·p29는 &quot;KICS만으로 소비자가 혁신주체라는 결론은 나오지 않는다&quot;, Malo Clinic의 혁신 주도자는 임상가와 기업이라고 못 박았다(W14-2/06). 표를 답안에 쓸 때 이 단서를 함께 적는 게 안전하다.</p>
+<h3 id="c08-h-miles-2019-누가-이용자인가-w14b-p34-w14c-p30">Miles (2019) — 누가 이용자인가 (W14b p34, W14c p30) <span class="tag tag-exam">시험 포인트</span></h3>
+<figure class="slide"><img src="images/W14b/p34.jpg" alt="W14b p34" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14b p34</figcaption></figure>
+<figure class="slide"><img src="images/W14c/p30.jpg" alt="W14c p30" loading="lazy" decoding="async" width="1400" height="788"><figcaption>W14c p30</figcaption></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>원 (W14c p30)</th>
+<th>누구</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>핵심 원</td>
+<td><strong>구매자·클라이언트</strong> — 비용을 지불하고 자발적으로 이용하는 직접 당사자(기존 기업과 주주의 주된 관심사)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>중간 원</td>
+<td><strong>비자발적 타깃 및 노동자</strong></td>
+<td>감옥의 수감자 등 비자발적 이용자, 시스템을 작동시키는 감정노동자·서비스 직원</td>
+</tr>
+<tr>
+<td>외부 원</td>
+<td><strong>간접적 피해·수혜자</strong> (외부효과, Collateral)</td>
+<td>도박 서비스 중독자의 가족, 공항 소음 피해자, 의료서비스로 안도를 얻는 환자 커뮤니티</td>
+</tr>
+</tbody></table></div>
+<p>W14c p30 핵심 메시지: <strong>인간 중심(Human-Centered) 디지털 설계는 주주 이익을 넘어, 확장된 의미의 모든 인간 당사자의 권리와 경험을 포괄해야 한다.</strong>
+W14c p31 최종 연구 의제: <strong>의료 혁신시스템에서 환자의 지식은 어떻게 권한(Empowerment)이 되는가?</strong></p>
+</div>
+<details class="sec sec-fold" id="c08-discussion" data-sec="c08-discussion">
+  <summary>수업에서 나온 논점<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>이 주차는 녹취가 없어 교수님 설명은 기록이 없다.</li>
+<li>수업노트 W14 §20 김예나 Q1·Q2(✍️ 시트 메모)가 모두 이 덱의 마지막 질문 — 누구의 지식이 중심에 놓이는가 — 을 겨냥했다(W14-2/06·07).</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-examples" data-sec="c08-examples">
+  <summary>보충 사례 <span class="tag tag-supp">보충</span><svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li class="supp"><span class="tag tag-supp">보충</span>배달 플랫폼을 Miles의 세 원으로 보면 주문자(핵심 원), 라이더·점주(중간 원), 배달 오토바이 소음·교통 위험을 겪는 주민(외부 원)이 모두 이용자다. 어느 원을 기준으로 하느냐에 따라 &#39;좋은 혁신&#39;의 평가가 달라진다. (외부 지식, 에이전트 해석)</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-position" data-sec="c08-position">
+  <summary>수업 프레임에서의 위치<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><strong>분석 단위의 이동</strong>이라는 점에서 W08/02 NIS·SIS·TIS 비교와 같은 형식의 비교표다. 혁신시스템론이 나라 → 산업 → 기술로 단위를 바꿨다면, 서비스 혁신론은 공급기업 → 서비스 시스템 → 인간(최종 이용자)으로 바꿨다(→ X101).</li>
+<li>&#39;외부 원&#39;(간접 피해자)까지 이용자로 세는 것은 W01/07 <strong>공공가치</strong>, W11-1/09 CPS의 <strong>형평성</strong> 질문과 같은 확장이다.</li>
+<li>1부 W14-1/03의 &#39;시민&#39;과 2부의 &#39;확장된 이용자&#39;는 학기 마지막 주제(시민의 역할)로 가는 두 갈래다.</li>
+</ul>
+</div>
+</details>
+<details class="sec sec-fold" id="c08-related" data-sec="c08-related">
+  <summary>관련 개념 · 논문<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li>Miles (2019); Miles et al. (1995); Miles (2003, 2011); Costa &amp; Mendonça (2019) (W14b p35 주요문헌)</li>
+<li>연결: <a href="W14-2.html#c01">W14-2/01 KIBS</a> · <a href="W14-2.html#c05">W14-2/05 KISS</a> · <a href="W14-2.html#c06">W14-2/06 KICS</a> · <a href="W14-2.html#c07">W14-2/07 환자 참여</a> · <a href="W08.html#c02">W08/02 NIS·SIS·TIS 비교</a> · <a href="W01.html#c07">W01/07 공공가치와 Civic Actor</a></li>
+</ul>
+</div>
+</details>
+
+<details class="sec-fold source-panel" data-sec="c08-source">
+  <summary>출처 · 태그<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body">
+    <h5>리딩</h5><ul class="source-list"><li>Miles (2019) Transformations of Services</li><li>Miles et al. (1995)</li><li>Miles (2011)</li><li>Costa &amp; Mendonça (2019)</li></ul>
+    <h5>수업노트</h5><ul class="source-list"><li>수업노트/W14_강의기록_261205.md §19 p34–p35 (메모 기반)</li><li>수업노트/W14_강의기록_261205.md §19′ W14c p23–24, p29–31 (메모 기반)</li></ul>
+    <h5>태그</h5><p class="source-tags"><a href="map.html?tag=KIBS">KIBS</a> · <a href="map.html?tag=KISS">KISS</a> · <a href="map.html?tag=KICS">KICS</a> · <a href="map.html?tag=comparison">comparison</a> · <a href="map.html?tag=paradigm">paradigm</a> · <a href="map.html?tag=user">user</a> · <a href="map.html?tag=human-centred">human-centred</a> · <a href="map.html?tag=worker">worker</a> · <a href="map.html?tag=involuntary-user">involuntary-user</a> · <a href="map.html?tag=collateral">collateral</a> · <a href="map.html?tag=stakeholder">stakeholder</a> · <a href="map.html?tag=Miles">Miles</a> · <a href="map.html?tag=core-frame">core-frame</a></p>
+  </div>
+</details>
+<div class="sec sec-quiz" id="c08-quiz">
+  <h4>예상 퀴즈 포인트</h4>
+  <ol class="quiz-list">
+<li>KIBS·KISS·KICS를 초점·주요 대상·가치 창출 방식·지식의 흐름으로 비교하고, 연구 초점이 어떤 방향으로 이동했는지 설명하라. <span class="tag">비교형</span></li>
+<li>Miles(2019)의 &quot;누가 이용자인가&quot; 질문을 세 원(구매자 / 비자발적 타깃·노동자 / 간접 피해·수혜자)으로 설명하고, 이것이 서비스 혁신 평가 기준을 어떻게 바꾸는지 쓰라. <span class="tag">서술형</span></li>
+<li>비교형: 혁신시스템론(NIS → SIS → TIS)의 분석 단위 이동과 서비스 혁신론(KIBS → KISS → KICS)의 이동을 비교하라. <span class="tag">비교형</span></li>
+</ol>
+  <p class="sec-quiz-link"><a href="quiz.html?week=W14-2&amp;c=c08">퀴즈 모드로 풀기 →</a></p>
+</div>
+
+  <p class="concept-related">관련: <a href="W14-2.html#c01">KIBS — 서비스 안의 혁신과 서비스를 통한 혁신, 지식집약적 기업서비스</a> · <a href="W14-2.html#c05">KISS — 공급자에서 서비스 시스템으로, 디지털화와 환자 역할의 유동성</a> · <a href="W14-2.html#c06">KICS — 최종 소비자 서비스와 웰빙, Malo Clinic의 All-on-4</a> · <a href="W14-2.html#c07">환자 참여의 수준과 환자 주도성 — 누가 문제를 정의하고 우선순위를 정하는가</a> · <a href="W14-1.html#c03">수요자 주도성 — 선택하는 고객, 실천하는 이용자, 의제를 시작하는 시민</a> · <a href="W08.html#c02">NIS · SIS · TIS — 분석 단위가 다르다</a> · <a href="W01.html#c07">공공가치와 Civic Actor</a> · <a href="W11-1.html#c09">2023년 확장 — 소비·생산 시스템(CPS), 그리고 덜 이론화된 형평성과 시민</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

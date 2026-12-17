@@ -172,13 +172,22 @@
     "lectured": true
   },
   {
-    "id": "W14",
+    "id": "W14-1",
     "date": "2026-12-05",
-    "topic": "시스템 전환과 국가의 역할: 개발국가",
-    "subtitle": "Developmental State",
-    "source": "",
+    "topic": "비즈니스 모델과 사회적 실천",
+    "subtitle": "지속가능성 전환을 누가 시작하고 움직이는가",
+    "source": "W13_지속가능성 전환을 누가 시작하고 움직이는가_ - 비즈니스 모델과 사회적 실천.pdf",
     "quiz": null,
-    "lectured": false
+    "lectured": true
+  },
+  {
+    "id": "W14-2",
+    "date": "2026-12-05",
+    "topic": "지식집약적 서비스 혁신의 진화",
+    "subtitle": "KIBS → KISS → KICS",
+    "source": "W14_1_지식집약적 서비스 혁신의 진화_ KIBS에서 KISS와 KICS로.pdf",
+    "quiz": null,
+    "lectured": true
   },
   {
     "id": "W15",
