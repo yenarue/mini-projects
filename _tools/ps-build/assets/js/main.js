@@ -216,21 +216,86 @@
     updateActive();
   }
 
-  /* ---------- 슬라이드 라이트박스 ---------- */
-  document.addEventListener('click', function (e) {
-    var img = e.target.closest ? e.target.closest('figure.slide img') : null;
-    if (!img) return;
+  /* ---------- 그림 라이트박스 ----------
+     슬라이드(figure.slide)와 개념 그림(figure.concept-diagram)을 누르면 크게 본다.
+     캡션을 함께 보여 주고, 닫기 버튼·Esc·바깥 클릭으로 닫는다. 키보드(Enter)로도 연다. */
+  var ZOOMABLE = 'figure.slide img, figure.concept-diagram img';
+  document.querySelectorAll(ZOOMABLE).forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + ' — ' : '') + '크게 보기');
+  });
+  function openLightbox(img) {
+    var fig = img.closest('figure');
+    var cap = fig && fig.querySelector('figcaption');
     var box = document.createElement('div');
     box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', '그림 크게 보기');
+    var inner = document.createElement('figure');
+    inner.className = 'lightbox-figure';
     var big = document.createElement('img');
     big.src = img.src;
     big.alt = img.alt;
-    box.appendChild(big);
-    box.addEventListener('click', function () { box.remove(); });
-    document.addEventListener('keydown', function esc(ev) {
-      if (ev.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); }
+    // SVG는 고유 크기가 없어 그대로 두면 기본 크기로 작게 나온다. 원래 그림의 가로세로 비율로
+    // 화면에 들어가는 가장 큰 크기를 계산해 정해 준다.
+    var ratio = img.clientWidth && img.clientHeight ? img.clientWidth / img.clientHeight : 0;
+    function fit() {
+      if (!ratio) return;
+      var maxW = Math.min(1400, window.innerWidth - 48);
+      var maxH = window.innerHeight - (window.innerWidth < 600 ? 160 : 140);
+      var w = Math.min(maxW, maxH * ratio);
+      big.style.width = Math.round(w) + 'px';
+      big.style.height = Math.round(w / ratio) + 'px';
+    }
+    fit();
+    // 원래 그림이 아직 로드 전(lazy)이라 크기를 몰랐다면, 큰 그림이 로드된 뒤 다시 맞춘다.
+    big.addEventListener('load', function () {
+      if (ratio) return;
+      ratio = (big.naturalWidth && big.naturalHeight) ? big.naturalWidth / big.naturalHeight
+        : (img.clientWidth && img.clientHeight ? img.clientWidth / img.clientHeight : 0);
+      if (ratio) fit(); else big.style.width = Math.min(1400, window.innerWidth - 48) + 'px';
     });
+    window.addEventListener('resize', fit);
+    inner.appendChild(big);
+    if (cap && cap.textContent.trim()) {
+      var c = document.createElement('figcaption');
+      c.textContent = cap.textContent.trim();
+      inner.appendChild(c);
+    }
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'lightbox-close';
+    close.setAttribute('aria-label', '닫기');
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    box.appendChild(inner);
+    box.appendChild(close);
+    var prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    function done() {
+      box.remove();
+      document.documentElement.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', fit);
+      img.focus({ preventScroll: true });
+    }
+    function onKey(ev) { if (ev.key === 'Escape') { ev.stopPropagation(); done(); } }
+    box.addEventListener('click', function (ev) { if (ev.target === box || ev.target.closest('.lightbox-close')) done(); });
+    document.addEventListener('keydown', onKey);
     document.body.appendChild(box);
+    close.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest ? e.target.closest(ZOOMABLE) : null;
+    if (img) openLightbox(img);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var img = e.target.closest ? e.target.closest(ZOOMABLE) : null;
+    if (!img) return;
+    e.preventDefault();
+    openLightbox(img);
   });
 
   /* ---------- 검색 ----------
