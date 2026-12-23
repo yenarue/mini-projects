@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="530" fill="#fcfcfb"/>
+<defs><marker id="a184f95" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#184f95"/></marker><marker id="aa23b2d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a23b2d"/></marker></defs>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">확률과 통계는 방향이 반대다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">같은 재료를 쓰지만 한쪽은 모집단에서 표본으로, 다른 쪽은 표본에서 모집단으로 간다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">이 수업이 다루는 것은 오른쪽 — 관찰한 일부로 모르는 전체를 판단하는 일이다</text>
+<rect x="45" y="105" width="380" height="255" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="235.0" y="132" text-anchor="middle" font-size="15" fill="#184f95" font-weight="700">확률 (Probability)</text>
+<text x="235.0" y="152" text-anchor="middle" font-size="11.5" fill="#52514e">모집단을 알 때 표본 결과를 예측한다</text>
+<rect x="83" y="178" width="128" height="66" rx="8" fill="#ffffff" opacity="0.8" stroke="#184f95" stroke-width="1.6"/>
+<text x="147.0" y="206" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">모집단</text>
+<text x="147.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781">전체 — 알고 있다</text>
+<rect x="259" y="178" width="128" height="66" rx="8" fill="#ffffff" opacity="0.8" stroke="#184f95" stroke-width="1.6"/>
+<text x="323.0" y="206" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">표본</text>
+<text x="323.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781">일부 — 예측 대상</text>
+<line x1="223" y1="211.0" x2="247" y2="211.0" stroke="#184f95" stroke-width="2.6" marker-end="url(#a184f95)"/>
+<text x="235.0" y="168" text-anchor="middle" font-size="0" fill="#184f95">→</text>
+<rect x="75" y="272" width="320" height="72" rx="8" fill="#ffffff" opacity="0.6"/>
+<text x="235.0" y="294" text-anchor="middle" font-size="11.5" fill="#898781" font-weight="600">예시 — 동전</text>
+<text x="235.0" y="316" text-anchor="middle" font-size="12" fill="#0b0b0b">이 동전이 공정하다는 걸 안다</text>
+<text x="235.0" y="334" text-anchor="middle" font-size="12" fill="#184f95" font-weight="700">→ 앞면 확률 50%를 예측</text>
+<rect x="475" y="105" width="380" height="255" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="665.0" y="132" text-anchor="middle" font-size="15" fill="#a23b2d" font-weight="700">통계 (Statistics)</text>
+<text x="665.0" y="152" text-anchor="middle" font-size="11.5" fill="#52514e">관찰한 것으로부터 모르는 것을 추론한다</text>
+<rect x="513" y="178" width="128" height="66" rx="8" fill="#ffffff" opacity="0.8" stroke="#a23b2d" stroke-width="1.6"/>
+<text x="577.0" y="206" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">표본</text>
+<text x="577.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781">일부 — 관찰했다</text>
+<rect x="689" y="178" width="128" height="66" rx="8" fill="#ffffff" opacity="0.8" stroke="#a23b2d" stroke-width="1.6"/>
+<text x="753.0" y="206" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">모집단</text>
+<text x="753.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781">전체 — 모른다</text>
+<line x1="653" y1="211.0" x2="677" y2="211.0" stroke="#a23b2d" stroke-width="2.6" marker-end="url(#aa23b2d)"/>
+<text x="665.0" y="168" text-anchor="middle" font-size="0" fill="#a23b2d">→</text>
+<rect x="505" y="272" width="320" height="72" rx="8" fill="#ffffff" opacity="0.6"/>
+<text x="665.0" y="294" text-anchor="middle" font-size="11.5" fill="#898781" font-weight="600">예시 — 동전</text>
+<text x="665.0" y="316" text-anchor="middle" font-size="12" fill="#0b0b0b">동전을 100번 던져봤다</text>
+<text x="665.0" y="334" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">→ 이 동전이 공정한지 판단</text>
+<rect x="60" y="384" width="780" height="126" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="410" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">통계적 추론이 성립하려면, 표본이 어떻게 흔들리는지를 확률로 표현할 수 있어야 한다.</text>
+<text x="450" y="432" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">그래서 이 과목은 확률(W02-1)을 먼저 배우고, 그 언어로 추론(W02-2 이후)을 한다.</text>
+<rect x="112" y="458" width="126" height="26" rx="13" fill="#184f95" opacity="0.12"/>
+<text x="175" y="475" text-anchor="middle" font-size="11.5" fill="#184f95" font-weight="700">표본추출·편향</text>
+<text x="245" y="475" text-anchor="middle" font-size="12" fill="#898781" font-weight="700">›</text>
+<rect x="252" y="458" width="126" height="26" rx="13" fill="#184f95" opacity="0.12"/>
+<text x="315" y="475" text-anchor="middle" font-size="11.5" fill="#184f95" font-weight="700">표본분포·CLT</text>
+<text x="385" y="475" text-anchor="middle" font-size="12" fill="#898781" font-weight="700">›</text>
+<rect x="392" y="458" width="126" height="26" rx="13" fill="#2f7d52" opacity="0.12"/>
+<text x="455" y="475" text-anchor="middle" font-size="11.5" fill="#2f7d52" font-weight="700">신뢰구간</text>
+<text x="525" y="475" text-anchor="middle" font-size="12" fill="#898781" font-weight="700">›</text>
+<rect x="532" y="458" width="126" height="26" rx="13" fill="#2f7d52" opacity="0.12"/>
+<text x="595" y="475" text-anchor="middle" font-size="11.5" fill="#2f7d52" font-weight="700">가설검정</text>
+<text x="665" y="475" text-anchor="middle" font-size="12" fill="#898781" font-weight="700">›</text>
+<rect x="672" y="458" width="126" height="26" rx="13" fill="#7a5200" opacity="0.12"/>
+<text x="735" y="475" text-anchor="middle" font-size="11.5" fill="#7a5200" font-weight="700">회귀·예측</text>
+<text x="450" y="500" text-anchor="middle" font-size="11.5" fill="#898781">모두 "일부를 보고 전체를 말해도 되는가"라는 한 질문의 변주다.</text>
+</svg>

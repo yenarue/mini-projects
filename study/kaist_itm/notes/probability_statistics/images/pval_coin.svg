@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="440" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">p-value의 직관 — 공정한 동전이라면 이 결과가 얼마나 드문가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">H₀: 이 동전은 공정하다 (앞면 확률 50%) · 동전을 10번 던졌더니 앞면이 10번 나왔다</text>
+<text x="450.0" y="78" text-anchor="middle" font-size="12.5" fill="#52514e">막대 = H₀가 참일 때 각 결과가 나올 확률</text>
+<line x1="90" y1="330.0" x2="790" y2="330.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="80" y="334.0" text-anchor="end" font-size="11" fill="#898781">0</text>
+<line x1="90" y1="275.0" x2="790" y2="275.0" stroke="#e6e4df" stroke-width="1"/>
+<line x1="90" y1="220.0" x2="790" y2="220.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="80" y="224.0" text-anchor="end" font-size="11" fill="#898781">0.12</text>
+<line x1="90" y1="165.0" x2="790" y2="165.0" stroke="#e6e4df" stroke-width="1"/>
+<line x1="90" y1="110.0" x2="790" y2="110.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="80" y="114.0" text-anchor="end" font-size="11" fill="#898781">0.246</text>
+<rect x="100.2" y="329.1" width="43.3" height="1.5" fill="#a23b2d" fill-opacity="0.9" stroke="#a23b2d" stroke-width="1"/>
+<text x="121.8" y="348.0" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">0</text>
+<rect x="163.8" y="321.3" width="43.3" height="8.7" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="185.5" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">1</text>
+<rect x="227.5" y="290.7" width="43.3" height="39.3" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="249.1" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">2</text>
+<rect x="291.1" y="225.2" width="43.3" height="104.8" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="312.7" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">3</text>
+<rect x="354.7" y="146.7" width="43.3" height="183.3" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="376.4" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">4</text>
+<rect x="418.4" y="110.0" width="43.3" height="220.0" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="440.0" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">5</text>
+<rect x="482.0" y="146.7" width="43.3" height="183.3" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="503.6" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">6</text>
+<rect x="545.6" y="225.2" width="43.3" height="104.8" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="567.3" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">7</text>
+<rect x="609.3" y="290.7" width="43.3" height="39.3" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="630.9" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">8</text>
+<rect x="672.9" y="321.3" width="43.3" height="8.7" fill="#6fa3d6" fill-opacity="0.55" stroke="#123f73" stroke-width="1"/>
+<text x="694.5" y="348.0" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="400">9</text>
+<rect x="736.5" y="329.1" width="43.3" height="1.5" fill="#a23b2d" fill-opacity="0.9" stroke="#a23b2d" stroke-width="1"/>
+<text x="758.2" y="348.0" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">10</text>
+<line x1="90" y1="330" x2="790" y2="330" stroke="#0b0b0b" stroke-width="1.4"/>
+<text x="440.0" y="370" text-anchor="middle" font-size="12" fill="#52514e">10번 중 앞면이 나온 횟수</text>
+<line x1="758.2" y1="274" x2="758.2" y2="316" stroke="#a23b2d" stroke-width="2"/>
+<path d="M 753.2 310 L 763.2 310 L 758.2 320 Z" fill="#a23b2d"/>
+<text x="752.2" y="266" text-anchor="end" font-size="12.5" font-weight="700" fill="#a23b2d">관찰된 결과</text>
+<rect x="90" y="386" width="700" height="52" rx="8" fill="#ffffff" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="106" y="407" font-size="12.5" fill="#0b0b0b"><tspan font-weight="700">p-value</tspan> = H₀가 참일 때 &#8220;이만큼 또는 더 극단적인&#8221; 결과가 나올 확률 = <tspan font-weight="700" fill="#a23b2d">2 / 1024 ≈ 0.002</tspan>  (양극단 0회·10회)</text>
+<text x="106" y="427" font-size="12.5" fill="#52514e">드물다는 것은 불가능하다는 뜻이 아니다. 그러나 너무 드물면 &#8220;공정하다&#8221;는 처음 가정을 의심하게 된다.</text>
+</svg>

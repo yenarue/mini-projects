@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="430" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">다중공선성 — 설명변수끼리 정보가 겹치면 무엇이 문제인가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">겹치는 부분이 클수록 '어느 변수의 몫인지' 나눌 수 없다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">VIF = 1 / (1 − Rⱼ²) · Rⱼ²는 Xⱼ를 나머지 설명변수로 회귀한 결정계수</text>
+<rect x="60" y="105" width="380" height="255" rx="10" fill="#f0efec" opacity="0.55"/>
+<text x="250" y="131" text-anchor="middle" font-size="14.5" fill="#0b0b0b" font-weight="700">정보가 거의 겹치지 않을 때</text>
+<circle cx="170" cy="232" r="72" fill="#2a78d6" opacity="0.30"/>
+<circle cx="330" cy="232" r="72" fill="#2f7d52" opacity="0.30"/>
+<circle cx="170" cy="232" r="72" fill="none" stroke="#184f95" stroke-width="1.6" opacity="0.7"/>
+<circle cx="330" cy="232" r="72" fill="none" stroke="#2f7d52" stroke-width="1.6" opacity="0.7"/>
+<text x="140" y="237" text-anchor="middle" font-size="15" fill="#184f95" font-weight="700">X₁</text>
+<text x="360" y="237" text-anchor="middle" font-size="15" fill="#2f7d52" font-weight="700">X₂</text>
+<text x="250" y="335" text-anchor="middle" font-size="15" fill="#2f7d52" font-weight="700">VIF ≈ 1.2</text>
+<text x="250" y="356" text-anchor="middle" font-size="12" fill="#52514e">계수를 각 변수에 안정적으로 배분한다</text>
+<text x="250" y="385" text-anchor="middle" font-size="12" fill="#52514e">표본이 바뀌어도 계수가 크게 흔들리지 않는다</text>
+<rect x="460" y="105" width="380" height="255" rx="10" fill="#f0efec" opacity="0.55"/>
+<text x="650" y="131" text-anchor="middle" font-size="14.5" fill="#0b0b0b" font-weight="700">정보가 크게 겹칠 때</text>
+<circle cx="618" cy="232" r="72" fill="#2a78d6" opacity="0.30"/>
+<circle cx="682" cy="232" r="72" fill="#2f7d52" opacity="0.30"/>
+<circle cx="618" cy="232" r="72" fill="none" stroke="#184f95" stroke-width="1.6" opacity="0.7"/>
+<circle cx="682" cy="232" r="72" fill="none" stroke="#2f7d52" stroke-width="1.6" opacity="0.7"/>
+<text x="588" y="237" text-anchor="middle" font-size="15" fill="#184f95" font-weight="700">X₁</text>
+<text x="712" y="237" text-anchor="middle" font-size="15" fill="#2f7d52" font-weight="700">X₂</text>
+<text x="650" y="335" text-anchor="middle" font-size="15" fill="#a23b2d" font-weight="700">VIF ≈ 12</text>
+<text x="650" y="356" text-anchor="middle" font-size="12" fill="#52514e">겹친 몫을 어느 쪽에 줄지 정할 수 없다</text>
+<text x="650" y="385" text-anchor="middle" font-size="12" fill="#52514e">표준오차가 커지고 계수가 요동친다 — 부호까지 뒤집힌다</text>
+<line x1="450" y1="110" x2="450" y2="360" stroke="#e6e4df" stroke-width="1"/>
+<text x="450" y="413" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="600">주의 — 계수가 변했다고 곧 다중공선성은 아니다. VIF가 낮은데 계수가 이동했다면 누락변수편향이고, 변수를 넣은 쪽이 더 정확하다.</text>
+</svg>

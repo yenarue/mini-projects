@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="900" height="470" fill="#fcfcfb"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">표본을 4배 키워야 오차가 겨우 절반으로 — 표본 키우기의 수확체감</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#52514e">SE = σ / √n  (σ = 100만원 가정) · 곡선이 평평해질수록 추가 표본의 효과가 줄어든다</text>
+
+  <!-- axes -->
+  <line x1="110" y1="400" x2="820" y2="400" stroke="#898781" stroke-width="1.5"/>
+  <line x1="110" y1="110" x2="110" y2="400" stroke="#898781" stroke-width="1.5"/>
+  <text x="465" y="440" text-anchor="middle" font-size="13" fill="#52514e">표본크기 n →</text>
+  <text x="70" y="255" text-anchor="middle" font-size="13" fill="#52514e" transform="rotate(-90 70 255)">표준오차 SE (만원)</text>
+
+  <!-- y gridlines / ticks: SE 0,5,10,15,20 -->
+  <g font-size="11" fill="#898781" text-anchor="end">
+    <line x1="110" y1="400" x2="820" y2="400" stroke="#e4e2dd" stroke-width="1"/>
+    <line x1="110" y1="330" x2="820" y2="330" stroke="#e4e2dd" stroke-width="1"/><text x="102" y="334">5</text>
+    <line x1="110" y1="260" x2="820" y2="260" stroke="#e4e2dd" stroke-width="1"/><text x="102" y="264">10</text>
+    <line x1="110" y1="190" x2="820" y2="190" stroke="#e4e2dd" stroke-width="1"/><text x="102" y="194">15</text>
+    <line x1="110" y1="120" x2="820" y2="120" stroke="#e4e2dd" stroke-width="1"/><text x="102" y="124">20</text>
+    <text x="102" y="404">0</text>
+  </g>
+
+  <!-- SE curve: SE=100/sqrt(n). Map n in [0,1600] to x[110,820], SE in [0,20] to y[400,120].
+       x = 110 + (n/1600)*710 ; y = 400 - (SE/20)*280
+       sample points computed: n25 SE20 -> x121 y120 ; n50 SE14.14 -> x132 y202 ;
+       n100 SE10 -> x154 y260 ; n200 SE7.07 -> x199 y301 ; n400 SE5 -> x287 y330 ;
+       n800 SE3.54 -> x465 y350 ; n1600 SE2.5 -> x820 y365 -->
+  <path d="M121,120 Q132,202 154,260 T287,330 Q465,350 820,365" fill="none" stroke="#1c5cab" stroke-width="3"/>
+
+  <!-- key points -->
+  <g>
+    <circle cx="121" cy="120" r="6" fill="#1c5cab"/>
+    <text x="140" y="112" font-size="12.5" font-weight="700" fill="#0b0b0b">n=25 · SE 20.0</text>
+
+    <circle cx="154" cy="260" r="6" fill="#1c5cab"/>
+    <text x="172" y="255" font-size="12.5" font-weight="700" fill="#0b0b0b">n=100 · SE 10.0</text>
+
+    <circle cx="287" cy="330" r="6" fill="#1c5cab"/>
+    <text x="305" y="325" font-size="12.5" font-weight="700" fill="#0b0b0b">n=400 · SE 5.0</text>
+
+    <circle cx="820" cy="365" r="6" fill="#1c5cab"/>
+    <text x="812" y="388" text-anchor="end" font-size="12.5" font-weight="700" fill="#0b0b0b">n=1,600 · SE 2.5</text>
+  </g>
+
+  <!-- 4x -> half annotation -->
+  <text x="470" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#a23b2d">n 4배 ↑  →  SE 절반 ↓  (√4 = 2)</text>
+  <text x="470" y="172" text-anchor="middle" font-size="12" fill="#52514e">처음 100명은 큰 효과, 뒤로 갈수록 같은 개선에 훨씬 많은 표본이 든다</text>
+</svg>

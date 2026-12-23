@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="560" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">통계적 판단의 세 가지 축</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">셋을 모두 통과해야 의사결정이 된다 — 하나라도 빠지면 숫자에서 멈춘다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">이 과목 전체가 이 세 축을 차례로 채워가는 과정이다</text>
+<rect x="45" y="108" width="262" height="318" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="45" y="108" width="262" height="5" rx="2.5" fill="#184f95"/>
+<text x="176.0" y="142" text-anchor="middle" font-size="14.5" fill="#184f95" font-weight="700">① 통계적 유의성</text>
+<rect x="61" y="156" width="230" height="52" rx="7" fill="#ffffff" opacity="0.7"/>
+<text x="176.0" y="178" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">핵심 질문</text>
+<text x="176.0" y="198" text-anchor="middle" font-size="11.5" fill="#0b0b0b" font-weight="600">우연만으로 설명하기 어려운가?</text>
+<text x="176.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">흔한 오류</text>
+<text x="176.0" y="246" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">p &lt; 0.05 = 중요하다?</text>
+<text x="176.0" y="268" text-anchor="middle" font-size="10.3" fill="#52514e">p값은 '우연인가'만 말할 뿐 '중요한가'는</text>
+<text x="176.0" y="284" text-anchor="middle" font-size="10.3" fill="#52514e">말하지 않는다</text>
+<line x1="67" y1="324" x2="285" y2="324" stroke="#e6e4df" stroke-width="1"/>
+<text x="176.0" y="340" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">이 위키에서 다루는 곳</text>
+<text x="176.0" y="360" text-anchor="middle" font-size="10.8" fill="#184f95">· 가설검정의 논리</text>
+<text x="176.0" y="378" text-anchor="middle" font-size="10.8" fill="#184f95">· p-value와 유의수준</text>
+<text x="176.0" y="396" text-anchor="middle" font-size="10.8" fill="#184f95">· 1·2종 오류와 검정력</text>
+<rect x="321" y="108" width="262" height="318" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="321" y="108" width="262" height="5" rx="2.5" fill="#7a5200"/>
+<text x="452.0" y="142" text-anchor="middle" font-size="14.5" fill="#7a5200" font-weight="700">② 실질적 중요성</text>
+<rect x="337" y="156" width="230" height="52" rx="7" fill="#ffffff" opacity="0.7"/>
+<text x="452.0" y="178" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">핵심 질문</text>
+<text x="452.0" y="190" text-anchor="middle" font-size="11.5" fill="#0b0b0b" font-weight="600">차이나 효과의 크기가</text>
+<text x="452.0" y="206" text-anchor="middle" font-size="11.5" fill="#0b0b0b" font-weight="600">실제로 의미 있는가?</text>
+<text x="452.0" y="196" text-anchor="middle" font-size="11.5" fill="#0b0b0b"></text>
+<text x="452.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">흔한 오류</text>
+<text x="452.0" y="246" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">n이 크면 작은 차이도 유의해진다</text>
+<text x="452.0" y="268" text-anchor="middle" font-size="10.3" fill="#52514e">표본 10만이면 0.3mmHg도 p &lt;</text>
+<text x="452.0" y="284" text-anchor="middle" font-size="10.3" fill="#52514e">0.05. 표본 30이면 15mmHg도</text>
+<text x="452.0" y="300" text-anchor="middle" font-size="10.3" fill="#52514e">유의하지 않다</text>
+<line x1="343" y1="324" x2="561" y2="324" stroke="#e6e4df" stroke-width="1"/>
+<text x="452.0" y="340" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">이 위키에서 다루는 곳</text>
+<text x="452.0" y="360" text-anchor="middle" font-size="10.8" fill="#7a5200">· 효과크기와 실무적 중요성</text>
+<text x="452.0" y="378" text-anchor="middle" font-size="10.8" fill="#7a5200">· 신뢰구간</text>
+<text x="452.0" y="396" text-anchor="middle" font-size="10.8" fill="#7a5200">· 단순회귀와 R²</text>
+<rect x="597" y="108" width="262" height="318" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="597" y="108" width="262" height="5" rx="2.5" fill="#2f7d52"/>
+<text x="728.0" y="142" text-anchor="middle" font-size="14.5" fill="#2f7d52" font-weight="700">③ 의사결정 맥락</text>
+<rect x="613" y="156" width="230" height="52" rx="7" fill="#ffffff" opacity="0.7"/>
+<text x="728.0" y="178" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">핵심 질문</text>
+<text x="728.0" y="196" text-anchor="middle" font-size="11.5" fill="#0b0b0b" font-weight="600">이 결과로 무엇을 결정할 것인가?</text>
+<text x="728.0" y="226" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">흔한 오류</text>
+<text x="728.0" y="246" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">분석 결과만으로 결정한다</text>
+<text x="728.0" y="268" text-anchor="middle" font-size="10.3" fill="#52514e">부작용·비용·위험·윤리·실행가능성을 함께</text>
+<text x="728.0" y="284" text-anchor="middle" font-size="10.3" fill="#52514e">고려해야 한다</text>
+<line x1="619" y1="324" x2="837" y2="324" stroke="#e6e4df" stroke-width="1"/>
+<text x="728.0" y="340" text-anchor="middle" font-size="10.5" fill="#898781" font-weight="600">이 위키에서 다루는 곳</text>
+<text x="728.0" y="360" text-anchor="middle" font-size="10.8" fill="#2f7d52">· 전후 비교의 함정</text>
+<text x="728.0" y="378" text-anchor="middle" font-size="10.8" fill="#2f7d52">· 상관관계와 인과관계</text>
+<text x="728.0" y="396" text-anchor="middle" font-size="10.8" fill="#2f7d52">· 설명·예측·기술의 구분</text>
+<rect x="60" y="444" width="780" height="98" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="472" text-anchor="middle" font-size="13.5" fill="#0b0b0b" font-weight="700">"통계적 분석은 숫자로 끝나지 않고, 판단으로 완성된다."</text>
+<text x="450" y="496" text-anchor="middle" font-size="12" fill="#52514e">① 만 보고 보고하면 "유의합니다"에서 멈추고, ②까지 봐야 "의미 있는 크기입니다"가 되며,</text>
+<text x="450" y="516" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">③까지 가야 비로소 "그래서 이렇게 하겠습니다"가 된다.</text>
+</svg>

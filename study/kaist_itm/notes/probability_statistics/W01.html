@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="통계적 사고, 데이터 탐색, 확률 기초 개념 정리 4개">
+  <title>W01 · 통계적 사고, 데이터 탐색, 확률 기초 — 확률및통계학</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active" aria-current="page">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html" class="active" aria-current="page">W01<span class="weeknav-t"> 탐색·확률</span></a><a href="W02.html">W02<span class="weeknav-t"> 분포·표본</span></a><a href="W03.html">W03<span class="weeknav-t"> 검정·비교</span></a><a href="W04.html">W04<span class="weeknav-t"> 관계</span></a><a href="W05.html">W05<span class="weeknav-t"> 회귀·분류</span></a><a href="W06.html">W06<span class="weeknav-t"> 설명·예측</span></a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W01 · 7/3–7/4 · 개념 4개</div>
+  <h1>통계적 사고, 데이터 탐색, 확률 기초</h1>
+  
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c1" class="is-open">
+      <a href="#c1" data-concept="c1" class="active">
+        <span class="side-no">1</span>
+        <span class="side-title">통계적 사고</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c1-def" class="side-sub-sec" data-anchor="c1-def">정의</a></li>
+        <li><a href="#c1-h1" class="side-sub-h" data-anchor="c1-h1">확률과 통계는 방향이 반대다</a></li>
+        <li><a href="#c1-h2" class="side-sub-h" data-anchor="c1-h2">통계적 판단의 세 가지 축</a></li>
+        <li><a href="#c1-h3" class="side-sub-h" data-anchor="c1-h3">통계적 문제해결 과정 — 9단계</a></li>
+        <li><a href="#c1-intuition" class="side-sub-sec" data-anchor="c1-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c1-h4" class="side-sub-h" data-anchor="c1-h4">오해 ① &quot;통계는 공식을 외워 계산하는 과목이다&quot;</a></li>
+        <li><a href="#c1-h5" class="side-sub-h" data-anchor="c1-h5">오해 ② &quot;평균만 보면 충분하다&quot;</a></li>
+        <li><a href="#c1-h6" class="side-sub-h" data-anchor="c1-h6">오해 ③ &quot;AI가 통계를 대체한다&quot;</a></li>
+        <li><a href="#c1-h7" class="side-sub-h" data-anchor="c1-h7">오해 ④ &quot;분석 결과가 좋으면 실행하면 된다&quot;</a></li>
+        <li><a href="#c1-h8" class="side-sub-h" data-anchor="c1-h8">이 개념을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c2">
+      <a href="#c2" data-concept="c2">
+        <span class="side-no">2</span>
+        <span class="side-title">데이터 탐색과 분포</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c2-def" class="side-sub-sec" data-anchor="c2-def">정의</a></li>
+        <li><a href="#c2-h1" class="side-sub-h" data-anchor="c2-h1">평균 하나로는 결정할 수 없다</a></li>
+        <li><a href="#c2-intuition" class="side-sub-sec" data-anchor="c2-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c2-h2" class="side-sub-h" data-anchor="c2-h2">오해 ① &quot;요약 통계가 같으면 데이터도 같다&quot;</a></li>
+        <li><a href="#c2-h3" class="side-sub-h" data-anchor="c2-h3">오해 ② &quot;박스플롯은 그냥 상자 그림이다&quot;</a></li>
+        <li><a href="#c2-h4" class="side-sub-h" data-anchor="c2-h4">오해 ③ &quot;현실 데이터는 대체로 정규분포다&quot;</a></li>
+        <li><a href="#c2-h5" class="side-sub-h" data-anchor="c2-h5">오해 ④ &quot;로그변환은 데이터를 조작하는 것이다&quot;</a></li>
+        <li><a href="#c2-h6" class="side-sub-h" data-anchor="c2-h6">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c3">
+      <a href="#c3" data-concept="c3">
+        <span class="side-no">3</span>
+        <span class="side-title">확률 기초</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c3-def" class="side-sub-sec" data-anchor="c3-def">정의</a></li>
+        <li><a href="#c3-h1" class="side-sub-h" data-anchor="c3-h1">통계는 왜 확률을 필요로 하는가</a></li>
+        <li><a href="#c3-h2" class="side-sub-h" data-anchor="c3-h2">확률의 네 가지 기본 법칙</a></li>
+        <li><a href="#c3-h3" class="side-sub-h" data-anchor="c3-h3">확률은 데이터에서 세어 구할 수도 있다</a></li>
+        <li><a href="#c3-intuition" class="side-sub-sec" data-anchor="c3-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c3-h4" class="side-sub-h" data-anchor="c3-h4">오해 ① &quot;확률은 정해진 값이다&quot;</a></li>
+        <li><a href="#c3-h5" class="side-sub-h" data-anchor="c3-h5">오해 ② &quot;확률과 조건부확률은 방향이 같다&quot;</a></li>
+        <li><a href="#c3-h6" class="side-sub-h" data-anchor="c3-h6">오해 ③ &quot;독립이라고 보고 곱하면 된다&quot;</a></li>
+        <li><a href="#c3-h7" class="side-sub-h" data-anchor="c3-h7">오해 ④ &quot;말로 표현해도 충분하다&quot;</a></li>
+        <li><a href="#c3-h8" class="side-sub-h" data-anchor="c3-h8">이 개념을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c4">
+      <a href="#c4" data-concept="c4">
+        <span class="side-no">4</span>
+        <span class="side-title">기댓값 기반 의사결정</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c4-def" class="side-sub-sec" data-anchor="c4-def">정의</a></li>
+        <li><a href="#c4-h1" class="side-sub-h" data-anchor="c4-h1">강의 사례 — 재입원 예방 프로그램 도입 여부</a></li>
+        <li><a href="#c4-h2" class="side-sub-h" data-anchor="c4-h2">수식이 말하는 것, 말하지 못하는 것</a></li>
+        <li><a href="#c4-intuition" class="side-sub-sec" data-anchor="c4-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c4-h3" class="side-sub-h" data-anchor="c4-h3">오해 ① &quot;기댓값이 크면 더 좋은 선택이다&quot;</a></li>
+        <li><a href="#c4-h4" class="side-sub-h" data-anchor="c4-h4">오해 ② &quot;확률만 정확하면 기댓값은 믿을 수 있다&quot;</a></li>
+        <li><a href="#c4-h5" class="side-sub-h" data-anchor="c4-h5">오해 ③ &quot;기댓값이 양수면 실행하면 된다&quot;</a></li>
+        <li><a href="#c4-h6" class="side-sub-h" data-anchor="c4-h6">오해 ④ &quot;손실은 이익의 반대일 뿐이다&quot;</a></li>
+        <li><a href="#c4-h7" class="side-sub-h" data-anchor="c4-h7">이 개념을 쓰는 상황 조건</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">통계적 사고, 데이터 탐색, 확률 기초</h1>
+      <p class="week-meta">W01 · 7/3–7/4 · 개념 4개</p>
+      
+    </div>
+    
+<section class="concept" id="c1">
+  <h2 class="concept-title">통계적 사고</h2>
+  <p class="concept-en">Statistical Thinking</p>
+  <p class="concept-q">통계는 왜 '요약 기술'이 아니라 '판단 방법'인가?</p>
+  <div class="concept-meta">
+    <span>W01 · 개념 1</span><span>출처 OT 자료 「오리엔테이션 및 통계적 사고의 이해」 PART 02~04 (p.9~32)</span>
+    <button type="button" class="focus-btn" data-focus-target="c1" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c1-oneliner"><h4>한 줄 정의</h4><p>통계란 불확실한 상황에서 데이터를 근거로 합리적 판단을 내리는 사고 과정이다 (강의자료 p.17).</p></div>
+  <div class="sec sec-def" id="c1-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><ul>
+<li><strong>데이터</strong>는 판단의 출발점이다</li>
+<li><strong>확률</strong>은 불확실성을 표현하는 언어다</li>
+<li><strong>통계</strong>는 표본으로부터 모집단을 추론하는 방법이다</li>
+<li><strong>의사결정</strong>은 분석 결과와 현실 맥락을 함께 고려해야 한다</li>
+</ul>
+<p><strong>통계는 숫자를 다루는 기술이라기보다 불확실한 상황에서 판단하는 방법이다.</strong></p>
+<h3 id="c1-h1">확률과 통계는 방향이 반대다</h3>
+<p>이 차이를 알면 과목 전체의 순서가 보인다.</p>
+<figure class="concept-diagram"><img src="images/think_prob_vs_stat.svg" alt="확률은 모집단에서 표본으로, 통계는 표본에서 모집단으로 간다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">확률은 모집단에서 표본으로, 통계는 표본에서 모집단으로 간다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>확률 (Probability)</th>
+<th>통계 (Statistics)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>방향</td>
+<td><strong>모집단 → 표본</strong></td>
+<td><strong>표본 → 모집단</strong></td>
+</tr>
+<tr>
+<td>아는 것</td>
+<td>모집단을 안다</td>
+<td>표본만 관찰했다</td>
+</tr>
+<tr>
+<td>하는 일</td>
+<td>표본 결과를 예측</td>
+<td>모르는 것을 추론</td>
+</tr>
+<tr>
+<td>동전 예시</td>
+<td>이 동전이 공정하다는 걸 안다 → 앞면 확률 50%를 예측</td>
+<td>동전을 100번 던져봤다 → 이 동전이 공정한지 판단</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>통계적 추론이 성립하려면 표본이 어떻게 흔들리는지를 확률로 표현할 수 있어야 한다.</strong> 그래서 이 과목은 <a href="W02.html#c2">확률과 분포</a>를 먼저 배우고, 그 언어로 <a href="W02.html#c5">표본추출</a> → <a href="W02.html#c7">표본분포</a> → <a href="W02.html#c8">신뢰구간</a> → <a href="W03.html#c1">가설검정</a>으로 나아간다.</p>
+<p><strong>결국 이 과목 전체가 묻는 것은 하나다. &quot;일부를 보고 전체를 말해도 되는가?&quot;</strong></p>
+<h3 id="c1-h2">통계적 판단의 세 가지 축</h3>
+<figure class="concept-diagram"><img src="images/think_three_axes.svg" alt="유의성·중요성·의사결정 맥락 — 셋을 모두 통과해야 의사결정이 된다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">유의성·중요성·의사결정 맥락 — 셋을 모두 통과해야 의사결정이 된다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>축</th>
+<th>핵심 질문</th>
+<th>흔한 오류</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 통계적 유의성</strong></td>
+<td>우연만으로 설명하기 어려운가?</td>
+<td>p &lt; 0.05 = 중요하다? → <strong>아니다</strong></td>
+</tr>
+<tr>
+<td><strong>② 실질적 중요성</strong></td>
+<td>차이나 효과의 크기가 실제로 의미 있는가?</td>
+<td>n이 크면 작은 차이도 유의해진다</td>
+</tr>
+<tr>
+<td><strong>③ 의사결정 맥락</strong></td>
+<td>이 결과로 무엇을 결정할 것인가?</td>
+<td>분석 결과만으로 의사결정하지 말 것</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>&quot;통계적 분석은 숫자로 끝나지 않고, 판단으로 완성된다&quot;</strong> (강의자료 p.27). ①만 보고 보고하면 &quot;유의합니다&quot;에서 멈추고, ②까지 봐야 &quot;의미 있는 크기입니다&quot;가 되며, <strong>③까지 가야 &quot;그래서 이렇게 하겠습니다&quot;가 된다.</strong></p>
+<h3 id="c1-h3">통계적 문제해결 과정 — 9단계</h3>
+<p>강의자료(p.26)에 나온 흐름이다. <strong>질문으로 시작해서 한계를 적는 것으로 끝난다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>묻는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 문제 제기</td>
+<td>무엇을 알고 싶은가?</td>
+</tr>
+<tr>
+<td>② 데이터 확인</td>
+<td>어떤 데이터가 필요한가?</td>
+</tr>
+<tr>
+<td>③ 데이터 수집·준비</td>
+<td>데이터는 믿을 수 있는가?</td>
+</tr>
+<tr>
+<td>④ 탐색적 분석</td>
+<td>어떤 분포와 패턴이 있는가?</td>
+</tr>
+<tr>
+<td>⑤ 확률적 사고</td>
+<td>우연과 변동성은 어느 정도인가?</td>
+</tr>
+<tr>
+<td>⑥ 통계적 추론</td>
+<td>표본으로부터 무엇을 말할 수 있는가?</td>
+</tr>
+<tr>
+<td>⑦ 해석</td>
+<td>원래 질문에 어떻게 답하는가?</td>
+</tr>
+<tr>
+<td>⑧ 의사결정</td>
+<td>이제 무엇을 해야 하는가?</td>
+</tr>
+<tr>
+<td>⑨ <strong>한계 인식</strong></td>
+<td><strong>무엇을 말할 수 없는가?</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>눈여겨볼 단계는 ⑨다.</strong> 보고서는 대개 ⑧에서 끝나는데, 이 데이터로 말할 수 없는 것을 적어 두지 않으면 읽는 사람이 결과를 지나치게 해석한다.</p>
+</div>
+<div class="sec sec-intuition" id="c1-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c1-h4">오해 ① &quot;통계는 공식을 외워 계산하는 과목이다&quot;</h3>
+<p><strong>교과서 문제와 현실 문제는 질문의 형태부터 다르다</strong> (강의자료 p.12).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>교과서 문제 (공식 중심)</th>
+<th>현실의 문제 (판단 중심)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>평균을 구하시오</td>
+<td>이 신약 후보물질의 효과가 있다고 볼 수 있는가?</td>
+</tr>
+<tr>
+<td>분산을 구하시오</td>
+<td>이 병원의 재입원율 증가는 우연인가?</td>
+</tr>
+<tr>
+<td>유의수준 5%에서 검정하시오</td>
+<td>어떤 고객군이 이탈할 가능성이 높은가?</td>
+</tr>
+<tr>
+<td>회귀계수를 해석하시오</td>
+<td>이 AI 모델은 실제 업무에 충분히 신뢰할 수 있는가?</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>공식을 아는 데서 시작하지만, 목표는 그 결과가 무엇을 뜻하는지 아는 것이다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>공식 중심 통계</th>
+<th>사고 중심 통계 (이 수업의 접근)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>출발점: 주어진 문제</td>
+<td>출발점: <strong>현실의 질문</strong></td>
+</tr>
+<tr>
+<td>데이터: 이미 정리된 숫자</td>
+<td>데이터: 수집·정제·해석이 필요한 자료</td>
+</tr>
+<tr>
+<td>핵심 활동: 공식 대입</td>
+<td>핵심 활동: <strong>질문 설정 → 분석 → 해석</strong></td>
+</tr>
+<tr>
+<td>결과: 정답</td>
+<td>결과: <strong>근거 있는 판단</strong></td>
+</tr>
+<tr>
+<td>목표: 시험문제 해결</td>
+<td>목표: <strong>의사결정 지원</strong></td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="c1-h5">오해 ② &quot;평균만 보면 충분하다&quot;</h3>
+<p><strong>A병원과 B병원의 평균 입원일수가 둘 다 7일이라고 하자</strong> (강의자료 p.18).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>병원</th>
+<th>평균 입원일수</th>
+<th>실제 분포</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A병원</td>
+<td>7일</td>
+<td>대부분 6~8일 (안정적)</td>
+</tr>
+<tr>
+<td>B병원</td>
+<td>7일</td>
+<td>일부 1<del>2일 / 일부 15</del>20일 (불안정)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>평균은 같아도 두 병원의 운영은 전혀 다르다.</strong> B병원은 병상 회전, 인력 배치, 응급 대응을 모두 예측하기 어렵다.</p>
+<p><strong>그래서 통계에서는 숫자 하나가 아니라 분포와 변동성을 읽는다.</strong> 이 문제의식이 <a href="W01.html#c2">데이터 탐색과 분포</a>와 <a href="W02.html#c4">왜도와 첨도</a>로 이어진다.</p>
+<h3 id="c1-h6">오해 ③ &quot;AI가 통계를 대체한다&quot;</h3>
+<p><strong>오히려 반대다. AI를 많이 쓸수록 통계적 사고가 더 중요해진다</strong> (강의자료 p.13~14).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>AI가 할 수 있는 것</th>
+<th>여전히 사람이 해야 하는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>반복 계산과 패턴 인식 자동화</td>
+<td><strong>데이터 품질·대표성·편향 판단</strong></td>
+</tr>
+<tr>
+<td>대규모 데이터 예측</td>
+<td><strong>모델 성능 지표 해석</strong></td>
+</tr>
+<tr>
+<td>이미지·언어 처리</td>
+<td><strong>예측 결과를 경영·정책 판단으로 연결</strong></td>
+</tr>
+<tr>
+<td>최적화 제안</td>
+<td><strong>위험·윤리·실행 가능성 고려</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>AI 모델이 <strong>&quot;이 환자의 재입원 위험 예측 확률은 72%입니다&quot;</strong>라고 말했다면, 바로 물어야 할 질문이 있다 (강의자료 p.32).</p>
+<ul>
+<li>72%는 어떻게 산출되었는가?</li>
+<li>학습 데이터는 이 병원·환자군을 <strong>대표</strong>하는가? → <a href="W02.html#c5">표본편향</a></li>
+<li>모델 성능(정밀도·재현율)은 어느 수준인가? → <a href="W05.html#c3">분류 성능 지표</a></li>
+<li>실제 재입원율과 잘 <strong>보정(calibrated)</strong> 되어 있는가?</li>
+<li>어떤 변수가 예측에 가장 큰 영향을 주었는가?</li>
+<li>이 예측을 임상 의사결정에 <strong>어떻게 사용할 것인가</strong>?</li>
+</ul>
+<p><strong>이 여섯 가지를 묻는 것이 바로 통계적 사고다.</strong> AI를 제대로 쓰려면 통계적 사고부터 갖춰야 한다.</p>
+<h3 id="c1-h7">오해 ④ &quot;분석 결과가 좋으면 실행하면 된다&quot;</h3>
+<p><strong>데이터가 결정을 대신해 주지는 않는다</strong> (강의자료 p.29). 강의자료의 데이터 기반 의사결정 5단계는 한 번 지나가고 끝나는 순서가 아니라 <strong>되풀이하는 과정</strong>이고, <strong>최종 판단에서는 맥락·목적·비용·위험·윤리·실행 가능성을 함께 따진다.</strong></p>
+<p>신약 후보물질 A의 효과를 판단한다고 하자. 단순하게 물으면 &quot;약 A를 투여한 집단의 평균 반응률이 높은가?&quot; 하나지만, <strong>통계적으로 생각하면 물어야 할 것이 여섯 가지다</strong> (강의자료 p.30).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>질문</th>
+<th>이 위키에서 다루는 곳</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>비교 대상(대조군)은 무엇인가?</td>
+<td><a href="W03.html#c6">전후 비교의 함정</a></td>
+</tr>
+<tr>
+<td>표본은 어떻게 선정되었는가?</td>
+<td><a href="W02.html#c5">표본추출과 표본편향</a></td>
+</tr>
+<tr>
+<td>차이는 얼마나 크고, 우연일 수 있는가?</td>
+<td><a href="W03.html#c1">가설검정</a>·<a href="W03.html#c2">p-value</a></td>
+</tr>
+<tr>
+<td>임상적으로도 의미 있는 차이인가?</td>
+<td><a href="W03.html#c4">효과크기와 실무적 중요성</a></td>
+</tr>
+<tr>
+<td>어떤 환자군에서 효과가 다른가?</td>
+<td><a href="W03.html#c7">ANOVA</a>·<a href="W05.html#c1">다중회귀</a></td>
+</tr>
+<tr>
+<td>부작용·위험은? 일반화할 수 있는가?</td>
+<td>③ 의사결정 맥락 (통계 밖의 판단)</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="c1-h8">이 개념을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다. 가이드의 첫 질문을 던지기 전에 먼저 필요한 게 통계적 사고다.</p>
+</blockquote>
+<p><strong>통계적 사고가 먼저 필요한 때 (사실상 모든 분석의 시작)</strong></p>
+<ul>
+<li>기법을 고르기 <strong>전</strong>: &quot;무엇을 알고 싶은가&quot;가 정해져야 기법도 정해진다</li>
+<li>남이 한 분석 결과를 받았을 때: 대표성·불확실성·해석 범위를 되묻는다</li>
+<li>AI나 자동화 도구가 낸 결과를 볼 때: 숫자가 어떻게 만들어졌는지 묻는다</li>
+<li>보고서를 마무리하기 전: <strong>&quot;무엇을 말할 수 없는가&quot;</strong>(9단계의 ⑨)를 적는다</li>
+</ul>
+<p><strong>이 사고가 대체할 수 없는 것</strong></p>
+<ul>
+<li><strong>도메인 지식</strong>: 무엇이 중요한 질문인지는 통계가 정해 주지 않는다</li>
+<li><strong>데이터 품질</strong>: 잘못 모은 데이터는 어떤 기법으로도 바로잡을 수 없다</li>
+<li><strong>가치 판단</strong>: 어느 오류가 더 비싼지, 무엇이 윤리적인지는 통계 밖의 문제다 → <a href="W03.html#c3">1종·2종 오류</a></li>
+</ul>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트가 이 틀을 따른 지점</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서는 9단계 중 ⑦~⑨를 거치면서 결론이 뒤집혔다.</p>
+<p>⑥ 통계적 추론까지의 결과는 &quot;AI 활용 기업의 효과 인식이 유의하게 높다(+0.198, p &lt; .001)&quot;였다. 여기서 멈췄다면 결론은 &quot;AI를 도입하자&quot;였을 것이다.</p>
+<p>그런데 <strong>⑦ 해석 단계에서 세 가지 축을 차례로 따져 보자</strong> 답이 달라졌다. ② 실질적 중요성을 보니 <a href="W03.html#c4">Cohen&#39;s d = 0.261로 &#39;작은&#39; 수준</a>이었고, 통제변수를 넣자 계수가 <strong>−0.011로 사라졌다</strong>. ⑨ 한계 인식에서는 관찰 자료라 <a href="W04.html#c3">인과를 말할 수 없다</a>고 명시했다.</p>
+<p><strong>최종 결론은 &quot;성과 인식을 가르는 것은 AI 도입 여부가 아니라 디지털 기반과 전담 조직이다&quot;였다.</strong> ⑥에서 멈췄을 때와 정반대의 의사결정이다.</p>
+<p><strong>실무 교훈</strong> — <strong>중요한 발견은 대개 ⑦~⑨ 단계에서 나온다.</strong> 계산은 도구가 해 주지만, &quot;이 결과를 믿어도 되는가&quot;와 &quot;무엇을 말할 수 없는가&quot;는 사람이 물어야 한다.</p>
+</blockquote>
+</div>
+<details class="sec sec-fold" id="c1-apply" data-sec="c1-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>공식 중심으로 보면</th>
+<th>통계적 사고로 보면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;신약 반응률이 대조군보다 높다&quot;</td>
+<td>평균 비교 → 유의</td>
+<td>대조군 설계는? 효과 크기는? 부작용은? 어떤 환자군에서?</td>
+</tr>
+<tr>
+<td>&quot;이번 달 이탈률이 3%p 올랐다&quot;</td>
+<td>전월 대비 계산</td>
+<td>평소 월별 변동폭은? 계절성은? 측정 기준이 바뀌지 않았나?</td>
+</tr>
+<tr>
+<td>&quot;고객 만족도가 4.2점이다&quot;</td>
+<td>평균 보고</td>
+<td>분포는? 응답률은? 불만족 고객이 응답을 안 한 건 아닌가?</td>
+</tr>
+<tr>
+<td>&quot;AI 모델 정확도 95%&quot;</td>
+<td>성능 좋음</td>
+<td>기저율은? 학습 데이터가 우리 환경을 대표하나? 어떤 오류가 비싼가?</td>
+</tr>
+<tr>
+<td>&quot;A안이 B안보다 매출이 높았다&quot;</td>
+<td>평균 비교</td>
+<td>같은 기간인가? 다른 조치가 동시에 있었나? 차이가 비용을 넘는가?</td>
+</tr>
+<tr>
+<td>&quot;설문 결과 80%가 찬성했다&quot;</td>
+<td>비율 보고</td>
+<td>누구에게 물었나? 문항이 유도적이지 않았나? 신뢰구간은?</td>
+</tr>
+<tr>
+<td>&quot;작년보다 사고가 30% 줄었다&quot;</td>
+<td>감소율 계산</td>
+<td>보고 기준이 바뀌었나? 평균회귀는 아닌가? 대조 지역은?</td>
+</tr>
+</tbody></table>
+</div>
+<p>일곱 사례에서 던지는 질문은 결국 같다. 통계적 사고는 <strong>숫자를 무조건 의심하는 게 아니라, 그 숫자가 어떻게 나왔는지 따져 보는 것</strong>이다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c1-script" data-sec="c1-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;통계라고 하면 평균 구하고 공식 외우는 걸 떠올리시는데, 실무에서 필요한 건 그게 아닙니다. <strong>&#39;이 숫자를 믿고 결정해도 되는가&#39;를 따지는 사고방식</strong>이에요.</p>
+<p>예를 들어 두 병원의 평균 입원일수가 똑같이 7일이라고 해봅시다. 같아 보이죠. 그런데 한 곳은 대부분 6<del>8일로 안정적이고, 다른 곳은 1</del>2일과 15~20일이 섞여 있습니다. <strong>평균은 같지만 운영은 완전히 다른 병원</strong>입니다.</p>
+<p>그래서 항상 세 가지를 순서대로 봅니다. <strong>첫째, 이 차이가 우연일 수 있나. 둘째, 우연이 아니라면 그 크기가 실제로 의미 있나. 셋째, 그래서 우리가 무엇을 할 것인가.</strong></p>
+<p>세 번째까지 가야 분석이 끝납니다. <strong>&#39;유의합니다&#39;는 결론이 아니라 중간 결과</strong>거든요. 그리고 마지막으로 <strong>&#39;이 데이터로 말할 수 없는 건 무엇인가&#39;</strong>를 꼭 적습니다. 그게 없으면 듣는 사람이 과하게 해석합니다.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c1-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>통계는 불확실한 상황에서 데이터를 근거로 합리적 판단을 내리는 사고 과정이다.</strong> 핵심은 계산이 아니라 판단이다.</li>
+<li><strong>확률과 통계는 방향이 반대다.</strong> 확률은 모집단 → 표본, 통계는 표본 → 모집단. 이 과목에서 배우는 것은 후자이고, 그러려면 전자를 먼저 알아야 한다.</li>
+<li><strong>통계적 판단에는 세 축이 있다.</strong> ① 통계적 유의성(우연인가) ② 실질적 중요성(충분히 큰가) ③ 의사결정 맥락(무엇을 할 것인가). <strong>셋을 모두 따져야 의사결정으로 이어진다.</strong></li>
+<li><strong>문제해결은 9단계이고, 마지막이 &quot;무엇을 말할 수 없는가&quot;다.</strong> 보고서에서 가장 자주 빠지는 단계인데, 중요한 발견이 여기서 나오는 경우가 많다.</li>
+<li><strong>평균 하나로 판단하지 않는다.</strong> 같은 평균이라도 산포·이상치·꼬리·집단 구조가 다를 수 있다.</li>
+<li><strong>AI는 통계를 대체하지 않는다.</strong> 대표성·편향·지표 해석·의사결정 연결·윤리는 여전히 사람이 판단해야 하고, AI를 많이 쓸수록 이 판단이 더 중요해진다.</li>
+<li><strong>의사결정 활용</strong> — 분석을 시작하기 전에 <strong>&quot;무엇을 알고 싶은가&quot;</strong>를 한 문장으로 적어 두자. 분석이 끝나면 <strong>&quot;이 결과로 무엇을 바꿀 것인가&quot;</strong>와 <strong>&quot;이 데이터로는 무엇을 말할 수 없는가&quot;</strong>도 적자. 이 문장들이 있으면 어떤 기법을 쓸지는 자연스럽게 정해진다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c1-related" data-sec="c1-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W01.html#c2">데이터 탐색과 분포</a> — &quot;평균만 보면 충분한가&quot;에 대한 본격적인 답</li>
+<li><a href="W01.html#c3">확률 기초</a> — 불확실성을 수치로 표현하는 언어</li>
+<li><a href="W01.html#c4">기댓값 기반 의사결정</a> — 불확실성을 하나의 숫자로 요약해 선택하는 법</li>
+<li><a href="W02.html#c5">표본추출과 표본편향</a> — &quot;일부를 보고 전체를 말해도 되는가&quot;의 전제 조건</li>
+<li><a href="W03.html#c1">가설검정의 논리</a> — 세 축 중 ①을 다루는 도구</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — 세 축 중 ②를 다루는 도구</li>
+<li><a href="W06.html#c1">설명·예측·기술의 구분</a> — 세 축 중 ③을 따질 때 가장 먼저 정할 것. &quot;이 결과로 무엇을 할 것인가&quot;에 따라 기법이 달라진다</li>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — 9단계의 ⑨ &quot;무엇을 말할 수 없는가&quot;가 가장 자주 걸리는 지점</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W01.html#c3">확률 기초</a> · <a href="W02.html#c5">표본추출과 표본편향</a> · <a href="W03.html#c1">가설검정의 논리</a> · <a href="W06.html#c1">설명·예측·기술의 구분</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c2">
+  <h2 class="concept-title">데이터 탐색과 분포</h2>
+  <p class="concept-en">Exploratory Data Analysis and Distributions</p>
+  <p class="concept-q">데이터의 중심과 퍼짐을 어떻게 읽는가? 평균이 같아도 데이터가 전혀 다를 수 있는 이유는?</p>
+  <div class="concept-meta">
+    <span>W01 · 개념 2</span><span>출처 W01-2 「Python, 데이터 탐색, 분포 및 확률기초」 PART 04~05 (p.20~45)</span>
+    <button type="button" class="focus-btn" data-focus-target="c2" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c2-oneliner"><h4>한 줄 정의</h4><p>기술통계량은 데이터를 숫자 몇 개로 요약해 준다. 다만 그 숫자들이 무엇을 놓치는지도 알고 써야 한다 (강의자료 p.21).</p></div>
+  <div class="sec sec-def" id="c2-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>통계량</th>
+<th>의미</th>
+<th>Python</th>
+<th><strong>한계</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>평균 (mean)</td>
+<td>합계 ÷ 개수</td>
+<td><code>df[&#39;charges&#39;].mean()</code></td>
+<td>극단값에 민감</td>
+</tr>
+<tr>
+<td>중앙값 (median)</td>
+<td>정렬 시 가운데 값</td>
+<td><code>df[&#39;charges&#39;].median()</code></td>
+<td>분포 형태를 모름</td>
+</tr>
+<tr>
+<td>표준편차 (std)</td>
+<td>편차의 평균적 크기</td>
+<td><code>df[&#39;charges&#39;].std()</code></td>
+<td>단위 해석 필요</td>
+</tr>
+<tr>
+<td>사분위수 (Q1/Q3)</td>
+<td>하위·상위 25% 경계</td>
+<td><code>df[&#39;charges&#39;].quantile(0.25)</code></td>
+<td>이상치 포함</td>
+</tr>
+<tr>
+<td>최솟값·최댓값</td>
+<td>데이터 범위</td>
+<td><code>df[&#39;charges&#39;].min()/.max()</code></td>
+<td>이상치 반영</td>
+</tr>
+</tbody></table>
+</div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub><mspace width="2em"/><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mspace width="2em"/><mi>s</mi><mo>=</mo><msqrt><msup><mi>s</mi><mn>2</mn></msup></msqrt></mrow><annotation encoding="application/x-tex">\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2 \qquad s = \sqrt{s^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0361em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0039em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9639em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0361em;"><span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>숫자마다 답하는 질문이 다르다. 그중 하나만 보면 전체 모습을 놓친다.</strong></p>
+<p>Colab에서는 <code>df.describe()</code> 한 줄로 개수·평균·표준편차·5수치요약을 한 번에 볼 수 있다. 다만 <strong>숫자를 읽었다고 분포를 이해한 건 아니다.</strong></p>
+<h3 id="c2-h1">평균 하나로는 결정할 수 없다</h3>
+<p>강의자료(p.29)의 병원 대기시간 사례를 보면 이 문제가 잘 드러난다.</p>
+<figure class="concept-diagram"><img src="images/eda_mean_trap.svg" alt="평균 30분 A병원과 평균 32분 B병원 — 분포를 그리면 이야기가 달라진다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">평균 30분 A병원과 평균 32분 B병원 — 분포를 그리면 이야기가 달라진다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>A병원</th>
+<th>B병원</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>평균</td>
+<td>30분</td>
+<td>32분</td>
+</tr>
+<tr>
+<td><strong>중앙값</strong></td>
+<td>30분</td>
+<td><strong>7분</strong></td>
+</tr>
+<tr>
+<td>표준편차</td>
+<td>2.9분</td>
+<td><strong>57.5분</strong></td>
+</tr>
+<tr>
+<td>최대</td>
+<td>41분</td>
+<td><strong>248분</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>B병원은 80%가 10분 이내지만 5%는 3시간 이상 기다린다.</strong> 평균 32분으로는 어느 쪽도 설명이 안 된다. 평균이 2분 길다는 이유로 B병원을 고르거나 피한다면, 20명 중 1명이 겪는 일을 통째로 놓치고 결정하는 셈이다.</p>
+<p><strong>강의자료의 다른 두 사례도 마찬가지다</strong> (p.29).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>무슨 일이 있었나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>평균 소득의 함정</strong></td>
+<td>&quot;지난 10년간 평균 가구소득 20% 증가&quot; → 실제로는 <strong>상위 1% 소득이 폭등해 평균을 끌어올렸고, 중앙값 소득은 오히려 감소</strong></td>
+</tr>
+<tr>
+<td><strong>이상치 제거가 만든 금융위기</strong></td>
+<td>2008년 이전 은행들이 주택담보대출 모델에서 &#39;이상치&#39;를 제거했다 → <strong>제거된 이상치가 바로 대규모 부도 사태의 신호였다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>이상치는 지울 대상이 아니라 들여다볼 대상이다.</strong></p>
+</div>
+<div class="sec sec-intuition" id="c2-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c2-h2">오해 ① &quot;요약 통계가 같으면 데이터도 같다&quot;</h3>
+<p><strong>그렇지 않다.</strong> 평균·분산·상관계수·회귀식이 <strong>모두 같은데</strong> 모양은 전혀 다른 데이터 네 묶음이 있다.</p>
+<figure class="concept-diagram"><img src="images/corr_anscombe.svg" alt="Anscombe의 4분할 — 요약 통계가 전부 같은데 모양은 전부 다르다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">Anscombe의 4분할 — 요약 통계가 전부 같은데 모양은 전부 다르다</figcaption></figure><p>강의자료(p.31~32)의 Anscombe 4분할이다. 네 묶음 모두 x평균 9.0, y평균 7.50, r = 0.816, 회귀식 y = 3.00 + 0.500x로 동일하다. 그런데 진짜 직선 관계는 하나뿐이고, 나머지는 곡선이거나 점 하나 때문에 숫자가 그렇게 나온 것이다.</p>
+<p><strong>그래서 계산하기 전에 그림부터 그린다.</strong> 이 원칙은 <a href="W04.html#c2">상관분석</a>에서 다시 나오고, <a href="W04.html#c4">회귀</a>와 <a href="W03.html#c5">t-test</a>에서도 &quot;검정 전에 박스플롯 먼저&quot;로 반복된다.</p>
+<h3 id="c2-h3">오해 ② &quot;박스플롯은 그냥 상자 그림이다&quot;</h3>
+<p><strong>박스플롯 한 장에는 다섯 숫자와 이상치 기준이 모두 들어 있다.</strong></p>
+<figure class="concept-diagram"><img src="images/eda_boxplot_anatomy.svg" alt="박스플롯의 구조 — 5수치요약과 IQR 기반 이상치 경계" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">박스플롯의 구조 — 5수치요약과 IQR 기반 이상치 경계</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>요소</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>상자의 아래·위</td>
+<td><strong>Q1, Q3</strong> — 하위 25%, 상위 25% 경계</td>
+</tr>
+<tr>
+<td>상자 안의 굵은 선</td>
+<td><strong>중앙값</strong></td>
+</tr>
+<tr>
+<td>상자의 길이</td>
+<td><strong>IQR = Q3 − Q1</strong> — 가운데 50%가 퍼진 폭</td>
+</tr>
+<tr>
+<td>수염</td>
+<td>Q1 − 1.5×IQR ~ Q3 + 1.5×IQR 안의 실제 최솟값·최댓값</td>
+</tr>
+<tr>
+<td>수염 밖의 점</td>
+<td><strong>이상치 후보</strong></td>
+</tr>
+</tbody></table>
+</div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>이상치 경계</mtext><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mo>×</mo><mtext>IQR</mtext><mspace width="1em"/><mtext>또는</mtext><mspace width="1em"/><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mo>×</mo><mtext>IQR</mtext></mrow><annotation encoding="application/x-tex">\text{이상치 경계} = Q_3 + 1.5 \times \text{IQR} \quad\text{또는}\quad Q_1 - 1.5 \times \text{IQR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">이상치</span><span class="mord"> </span><span class="mord hangul_fallback">경계</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">IQR</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord hangul_fallback">또는</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">IQR</span></span></span></span></span></span></div>
+<pre><code class="language-python">Q1 = df[&#39;charges&#39;].quantile(0.25)
+Q3 = df[&#39;charges&#39;].quantile(0.75)
+IQR = Q3 - Q1
+upper_bound = Q3 + 1.5 * IQR
+outliers = df[df[&#39;charges&#39;] &gt; upper_bound]
+</code></pre>
+<p><strong>IQR 방법은 &quot;가운데 50%의 폭보다 1.5배 넘게 벗어난 값&quot;에 표시를 해 줄 뿐이다. 지우라는 뜻이 아니다.</strong> 강의자료(p.42)는 이상치를 찾았다면 이렇게 물어보라고 한다.</p>
+<ul>
+<li>이상 고비용 환자에게 <strong>공통적인 특성</strong>이 있는가?</li>
+<li>이 환자들을 <strong>사전에 식별</strong>할 수 있다면 어떤 개입이 가능한가?</li>
+<li><strong>이상치를 제거하면 분석 결론이 어떻게 달라지는가?</strong></li>
+</ul>
+<p><strong>박스플롯은 집단을 비교할 때 가장 쓸모 있다.</strong> 진단군별·부서별로 나란히 그리면 중심·퍼짐·이상치가 한눈에 비교된다. <a href="W03.html#c5">t-test</a>나 <a href="W03.html#c7">ANOVA</a>를 하기 전에 꼭 거쳐야 하는 단계다.</p>
+<h3 id="c2-h4">오해 ③ &quot;현실 데이터는 대체로 정규분포다&quot;</h3>
+<p><strong>의료비·소득·매출은 정규분포가 아니라 로그정규분포에 가깝다</strong> (강의자료 p.33).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>정규분포</th>
+<th>로그정규분포</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모양</td>
+<td>좌우 대칭 — 종 모양</td>
+<td><strong>오른쪽 꼬리가 긴 비대칭</strong></td>
+</tr>
+<tr>
+<td>평균 vs 중앙값</td>
+<td>평균 = 중앙값</td>
+<td><strong>평균 &gt; 중앙값</strong></td>
+</tr>
+<tr>
+<td>전형적 데이터</td>
+<td>키·체온·측정오차</td>
+<td><strong>의료비·소득·기업 매출</strong></td>
+</tr>
+<tr>
+<td>특징</td>
+<td>극단값이 드물다</td>
+<td><strong>소수 고비용이 평균을 끌어올린다</strong></td>
+</tr>
+<tr>
+<td>로그변환 후</td>
+<td>변화 없음</td>
+<td><strong>정규분포에 근사</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>평균이 중앙값보다 크면 오른쪽 꼬리가 길다고 의심해 본다.</strong> 이걸 숫자로 재는 방법이 <a href="W02.html#c4">왜도와 첨도</a>다.</p>
+<h3 id="c2-h5">오해 ④ &quot;로그변환은 데이터를 조작하는 것이다&quot;</h3>
+<p><strong>로그변환은 데이터를 바꾸는 게 아니라 데이터를 보는 눈금을 바꾸는 것이다</strong> (강의자료 p.34).</p>
+<figure class="concept-diagram"><img src="images/eda_log_transform.svg" alt="로그변환 전후 — 같은 데이터인데 평균과 중앙값이 일치하게 된다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">로그변환 전후 — 같은 데이터인데 평균과 중앙값이 일치하게 된다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>변환 전</th>
+<th>변환 후</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>평균 vs 중앙값</td>
+<td>426 vs 319 (<strong>1.34배</strong>)</td>
+<td>5.76 vs 5.76 (<strong>거의 일치</strong>)</td>
+</tr>
+<tr>
+<td>왜도</td>
+<td><strong>2.91</strong></td>
+<td><strong>−0.04</strong></td>
+</tr>
+<tr>
+<td>모양</td>
+<td>왼쪽에 뭉치고 이상치가 멀다</td>
+<td>고르게 펼쳐져 종 모양에 가깝다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>얻는 것은 세 가지다.</strong> ① 그림이 읽기 쉬워지고 ② 분포가 정규분포에 가까워지고 ③ <a href="W02.html#c8">신뢰구간</a>·<a href="W04.html#c4">회귀분석</a>의 결과를 더 믿을 수 있게 된다.</p>
+<p><strong>단, 해석할 때는 원래 단위로 되돌려야 한다.</strong> &quot;로그 의료비가 0.1 늘었다&quot;로는 아무것도 결정할 수 없다. 로그 스케일의 계수는 대략 <strong>비율 변화(%)</strong>로 읽고, 최종 보고는 원래 단위로 환산한다.</p>
+<h3 id="c2-h6">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다. 어떤 기법을 쓰든 데이터 탐색부터 하고 시작한다.</p>
+</blockquote>
+<p><strong>탐색적 분석은 언제나 먼저 한다</strong></p>
+<ul>
+<li>어떤 검정이나 모형을 쓰든 <strong>항상 먼저</strong>: 분포를 모르면 기법의 가정이 맞는지 확인할 수 없다</li>
+<li>집단을 비교하기 전 → <strong>박스플롯</strong>으로 중심·퍼짐·이상치를 먼저 본다</li>
+<li>두 연속형 변수의 관계를 보기 전 → <strong>산점도</strong>부터 (<a href="W04.html#c2">상관분석</a>)</li>
+<li>결과를 보고하기 전 → 평균만 적지 말고 <strong>중앙값·표준편차·범위</strong>를 함께</li>
+</ul>
+<p><strong>무엇을 보고 무엇을 판단하는가</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>그림</th>
+<th>보이는 것</th>
+<th>다음 단계</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>히스토그램</strong></td>
+<td>분포 모양, 봉우리 수, 치우침</td>
+<td>치우쳤으면 로그변환 또는 중앙값 사용</td>
+</tr>
+<tr>
+<td><strong>박스플롯</strong></td>
+<td>5수치요약, 이상치, 집단 간 비교</td>
+<td>이상치 조사, <a href="W03.html#c5">집단 비교 검정</a></td>
+</tr>
+<tr>
+<td><strong>산점도</strong></td>
+<td>두 변수의 관계 모양, 이상치, 하위집단</td>
+<td><a href="W04.html#c2">상관</a>·<a href="W04.html#c4">회귀</a></td>
+</tr>
+<tr>
+<td><strong>describe()</strong></td>
+<td>요약 숫자</td>
+<td>평균 vs 중앙값 차이로 왜도 짐작</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>EDA가 답하지 못하는 것</strong></p>
+<ul>
+<li><strong>우연인가</strong> → <a href="W03.html#c1">가설검정</a>이 필요하다. 그림에서 보이는 차이가 표본의 흔들림일 수 있다</li>
+<li><strong>모집단에서도 그런가</strong> → <a href="W02.html#c5">표본추출</a>·<a href="W02.html#c8">신뢰구간</a></li>
+<li><strong>원인인가</strong> → <a href="W04.html#c3">상관관계와 인과관계</a></li>
+</ul>
+<p><strong>흔한 함정</strong> — 그림을 여러 장 그려 보다가 &quot;뭔가 있어 보이는&quot; 패턴만 골라 검정하면 <a href="W03.html#c7">1종 오류가 누적된다</a>. <strong>탐색할 때 쓴 데이터와 확인할 때 쓰는 데이터는 나눈다.</strong></p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트에서 EDA가 결론을 만든 지점</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서 AI 활용군과 비활용군의 만족도 평균 차이는 +0.198로 작았다. 여기서 멈췄다면 &quot;차이가 작다&quot;가 전부였을 것이다.</p>
+<p><strong>그런데 분포를 펼쳐 보니 다른 게 보였다.</strong> 4점 이상 비율은 74.1% → 75.5%로 거의 같은데, <strong>5점(&#39;매우 효과있음&#39;) 비율만 17.9% → 35.5%로 두 배</strong>였다. <strong>차이는 &#39;효과가 있다고 느끼느냐&#39;가 아니라 &#39;얼마나 강하게 느끼느냐&#39;에서 났다.</strong></p>
+<p>이 관찰이 6장의 이분화 분석(<a href="W05.html#c2">로지스틱 회귀</a>)으로 이어졌고, &quot;만족도를 긍정 응답률로만 관리하면 이런 변화를 놓친다&quot;는 실무 시사점이 여기서 나왔다.</p>
+<p><strong>실무 교훈</strong> — <strong>평균 차이가 작다는 것과 분포가 같다는 것은 다르다.</strong> 요약 숫자가 밋밋할수록 분포를 꼭 펼쳐 봐야 한다.</p>
+</blockquote>
+</div>
+<details class="sec sec-fold" id="c2-apply" data-sec="c2-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>평균만 보면</th>
+<th>EDA로 보면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>병원 재원일수 관리</td>
+<td>평균 7일 — 목표 달성</td>
+<td>대부분 5~8일인데 소수가 30일 이상 → <strong>장기 재원 환자가 병상을 묶는다</strong></td>
+</tr>
+<tr>
+<td>고객 구매액 분석</td>
+<td>평균 객단가 5만원</td>
+<td>대다수 2만원 + 소수 헤비유저 → <strong>평균 고객은 존재하지 않는다</strong></td>
+</tr>
+<tr>
+<td>콜센터 응답시간</td>
+<td>평균 40초</td>
+<td>대부분 20초, 피크 시간대만 5분 → <strong>시간대별로 나눠 봐야 한다</strong></td>
+</tr>
+<tr>
+<td>임상시험 반응</td>
+<td>평균 개선 3점</td>
+<td>이봉분포 — 반응군과 무반응군이 섞임 → <strong>하위집단 분석 필요</strong></td>
+</tr>
+<tr>
+<td>직원 급여 형평성</td>
+<td>평균 급여 비교</td>
+<td>중앙값과 분포를 봐야 함 → <strong>소수 고연봉이 평균을 왜곡</strong></td>
+</tr>
+<tr>
+<td>생산 불량률</td>
+<td>월 평균 2%</td>
+<td>특정 주에만 급등 → <strong>이상치가 원인 규명의 단서</strong></td>
+</tr>
+<tr>
+<td>배송 소요일</td>
+<td>평균 2.5일</td>
+<td>95%는 2일, 5%가 2주 → <strong>그 5%가 모든 컴플레인을 만든다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>꼬리가 긴 데이터에서는 &quot;평균적인 사례&quot;가 실제로는 거의 없다.</strong> 그리고 중요한 결정은 대개 평균이 아니라 꼬리 쪽에서 내려진다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c2-script" data-sec="c2-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;데이터를 받으면 평균부터 보게 되는데, <strong>평균만 보면 크게 헷갈릴 수 있습니다.</strong></p>
+<p>예를 들어 두 병원의 평균 대기시간이 30분, 32분이라고 해봅시다. 2분 차이니까 비슷해 보이죠. 그런데 뜯어보면 한 곳은 <strong>모두가 30분쯤</strong> 기다리고, 다른 곳은 <strong>80%가 10분 만에 끝나는데 5%는 세 시간 넘게</strong> 기다립니다. <strong>완전히 다른 병원인데 평균은 거의 같아요.</strong></p>
+<p>그래서 항상 그림을 먼저 그립니다. <strong>히스토그램으로 모양을 보고, 박스플롯으로 가운데 절반과 튀는 값을 봅니다.</strong> 특히 의료비나 매출처럼 <strong>소수가 아주 큰 값을 갖는 데이터</strong>는 평균이 중앙값보다 훨씬 커지는데, 이럴 땐 로그를 씌워서 보면 모양이 정리됩니다.</p>
+<p>그리고 튀는 값이 나왔을 때 지우고 싶어지는데, <strong>2008년 금융위기 때 은행들이 딱 그걸 했습니다.</strong> 지운 이상치가 바로 부도의 신호였거든요. <strong>이상치는 지울 게 아니라 들여다봐야 합니다.</strong>&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c2-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>기술통계량은 각각 다른 질문에 답한다.</strong> 평균은 극단값에 민감하고, 중앙값은 분포 모양을 모르며, 표준편차는 단위 해석이 필요하다. 하나만 봐서는 안 된다.</li>
+<li><strong>평균 하나로 결정하지 않는다.</strong> 평균 30분과 32분인 두 병원이 실제로는 완전히 다른 운영일 수 있다. 평균·중앙값·표준편차·분포를 함께 본다.</li>
+<li><strong>요약 통계가 같아도 데이터는 전혀 다를 수 있다.</strong> Anscombe의 4분할이 그 예다. <strong>계산하기 전에 그림부터 그린다.</strong></li>
+<li><strong>박스플롯 한 장에 5수치요약과 이상치 기준(Q3 + 1.5×IQR)이 들어 있다.</strong> 집단을 비교하는 검정을 하기 전에 먼저 집단별로 나란히 그려 본다.</li>
+<li><strong>의료비·소득·매출은 로그정규분포에 가깝다.</strong> 평균 &gt; 중앙값이면 오른쪽 꼬리를 의심하고, 로그변환으로 모양을 정리한 뒤 해석은 원래 단위로 되돌린다.</li>
+<li><strong>이상치는 지울 대상이 아니라 들여다볼 대상이다.</strong> 2008년 금융위기 전 은행들이 제거한 이상치가 바로 부도 사태의 신호였다.</li>
+<li><strong>의사결정 활용</strong> — 보고서에 평균을 쓸 때마다 <strong>&quot;이 평균에 딱 맞는 사례가 실제로 있나?&quot;</strong>를 물어보자. 꼬리가 긴 데이터에서는 평균적인 고객·환자·거래가 거의 없다. 그리고 <strong>중요한 결정은 대개 평균이 아니라 꼬리 쪽 사례에서 내려진다.</strong></li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c2-related" data-sec="c2-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W01.html#c1">통계적 사고</a> — &quot;평균만 보면 충분한가&quot;라는 질문이 처음 나온 문서</li>
+<li><a href="W02.html#c4">왜도와 첨도</a> — 치우침과 꼬리 두께를 숫자로 요약하는 다음 단계. 로그변환이 여기서 다시 나온다</li>
+<li><a href="W02.html#c3">정규분포와 Z-점수</a> — 정규분포를 가정해도 되는지 판단하는 기준</li>
+<li><a href="W04.html#c2">상관분석</a> — Anscombe의 4분할이 다시 등장한다. &quot;산점도가 먼저&quot;의 근거</li>
+<li><a href="W02.html#c2">확률분포 기초</a> — 데이터 생성 구조에 맞는 분포를 고르는 법</li>
+<li><a href="W03.html#c5">t-test의 세 가지 유형</a> — 집단 비교 전 박스플롯을 먼저 그리는 이유</li>
+<li><a href="W02.html#c5">표본추출과 표본편향</a> — EDA로 본 패턴이 모집단에서도 성립하는지의 문제</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W01.html#c1">통계적 사고</a> · <a href="W02.html#c4">왜도와 첨도</a> · <a href="W02.html#c3">정규분포와 Z-점수</a> · <a href="W04.html#c2">상관분석</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c3">
+  <h2 class="concept-title">확률 기초</h2>
+  <p class="concept-en">Probability Fundamentals</p>
+  <p class="concept-q">불확실성을 숫자로 어떻게 표현하는가?</p>
+  <div class="concept-meta">
+    <span>W01 · 개념 3</span><span>출처 W01-2 「Python, 데이터 탐색, 분포 및 확률기초」 PART 06 (p.46~49) · 보조자료 「확률」 I. 기초이론</span>
+    <button type="button" class="focus-btn" data-focus-target="c3" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c3-oneliner"><h4>한 줄 정의</h4><p>확률은 불확실한 정도를 숫자로 나타낸 것이다.</p></div>
+  <div class="sec sec-def" id="c3-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>0과 1 사이의 값으로, 어떤 일이 얼마나 자주 일어나는지를 보여 준다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>A</mi><mtext>가 일어나는 경우의 수</mtext></mrow><mtext>가능한 모든 경우의 수</mtext></mfrac><mspace width="2em"/><mn>0</mn><mo>≤</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(A) = \frac{A\text{가 일어나는 경우의 수}}{\text{가능한 모든 경우의 수}} \qquad 0 \le P(A) \le 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord hangul_fallback">가능한</span><span class="mord"> </span><span class="mord hangul_fallback">모든</span><span class="mord"> </span><span class="mord hangul_fallback">경우의</span><span class="mord"> </span><span class="mord hangul_fallback">수</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord text"><span class="mord hangul_fallback">가</span><span class="mord"> </span><span class="mord hangul_fallback">일어나는</span><span class="mord"> </span><span class="mord hangul_fallback">경우의</span><span class="mord"> </span><span class="mord hangul_fallback">수</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<h3 id="c3-h1">통계는 왜 확률을 필요로 하는가</h3>
+<p>강의자료(p.47)는 이렇게 세 줄로 답한다.</p>
+<ul>
+<li><strong>표본은 뽑을 때마다 결과가 달라진다</strong> (표본변동성)</li>
+<li><strong>그 흔들림의 크기를 수치로 표현해야 한다</strong></li>
+<li><strong>그 수치가 바로 확률이다</strong></li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>확률 없이 말하면</th>
+<th>확률로 말하면</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30일 재입원</td>
+<td>&quot;재입원 가능성이 높은 환자다&quot;</td>
+<td><strong>&quot;이 환자의 재입원 확률은 68%다&quot;</strong></td>
+</tr>
+<tr>
+<td>신약 효과</td>
+<td>&quot;효과가 있는 것 같다&quot;</td>
+<td><strong>&quot;우연일 확률이 3%다 (p = 0.03)&quot;</strong></td>
+</tr>
+<tr>
+<td>의료비 예측</td>
+<td>&quot;비용이 많이 들 것 같다&quot;</td>
+<td><strong>&quot;500만원 초과 확률이 40%다&quot;</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>확률이 없으면 &quot;얼마나 확신하는가&quot;를 말할 수 없다.</strong> 통계가 확률을 빌려 말하는 이유가 여기 있다. <a href="W01.html#c1">통계적 사고</a>에서 본 &quot;확률과 통계는 방향이 반대다&quot;가 실무에서는 이런 뜻이다.</p>
+<h3 id="c3-h2">확률의 네 가지 기본 법칙</h3>
+<p>보조자료 「확률」 I. 기초이론에 나오는 네 가지다. <strong>뒤에 나오는 계산은 모두 이 네 가지로 풀린다.</strong></p>
+<figure class="concept-diagram"><img src="images/prob_rules.svg" alt="여사상·덧셈·곱셈·독립 — 확률의 네 가지 기본 법칙" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">여사상·덧셈·곱셈·독립 — 확률의 네 가지 기본 법칙</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>법칙</th>
+<th>식</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 여사상</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A^c) = 1 - P(A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span></td>
+<td>A가 일어나지 않을 확률</td>
+</tr>
+<tr>
+<td><strong>② 덧셈 법칙</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \cup B) = P(A) + P(B) - P(A \cap B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span></td>
+<td>겹친 부분을 한 번 빼준다</td>
+</tr>
+<tr>
+<td><strong>③ 곱셈 법칙</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \cap B) = P(A) \times P(B \mid A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span></td>
+<td>연달아 일어날 확률</td>
+</tr>
+<tr>
+<td><strong>④ 독립</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B \mid A) = P(B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span></td>
+<td>조건을 알아도 확률이 그대로</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>③과 ④가 만나면 익숙한 형태가 된다.</strong> A와 B가 독립이면 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B|A) = P(B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span>이므로</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \cap B) = P(A) \times P(B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>계산이 이렇게 쉬워지니까 실무에서는 습관처럼 독립을 가정하게 된다.</strong> 그게 왜 위험한지는 아래 오해 ③에서 다룬다.</p>
+<h3 id="c3-h3">확률은 데이터에서 세어 구할 수도 있다</h3>
+<p>주사위처럼 경우의 수를 셀 수 있는 상황은 드물다. <strong>실무에서는 과거 데이터에서 몇 번 일어났는지 세어 확률을 추정한다.</strong></p>
+<pre><code class="language-python"># 전체 30일 재입원율
+p_readmit = df[&#39;readmit_30&#39;].mean()
+
+# 흡연자의 재입원율 — 조건부확률
+p_smoker = df[df[&#39;smoker&#39;]==&#39;yes&#39;][&#39;readmit_30&#39;].mean()
+
+# 65세 이상 + 흡연자
+high_risk = df[(df[&#39;age&#39;]&gt;=65) &amp; (df[&#39;smoker&#39;]==&#39;yes&#39;)]
+p_highrisk = high_risk[&#39;readmit_30&#39;].mean()
+
+print(f&#39;상대위험도: {p_highrisk/p_readmit:.2f}배&#39;)
+</code></pre>
+<p><strong>0/1로 코딩한 열의 평균이 곧 그 사건의 확률이다.</strong> 보조자료에도 &quot;개인의 사망시점 예측은 어려워도, <strong>과거의 경험을 기초로</strong> 일정 기간의 사망확률은 예측이 가능하다&quot;는 말이 나온다. 확률은 공식으로 계산해서만 얻는 게 아니라 <strong>쌓인 경험에서도 얻는다.</strong> → <a href="W02.html#c2">확률분포 기초</a></p>
+</div>
+<div class="sec sec-intuition" id="c3-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c3-h4">오해 ① &quot;확률은 정해진 값이다&quot;</h3>
+<p><strong>조건이 붙으면 확률이 달라진다.</strong> 같은 환자라도 우리가 그 환자에 대해 무엇을 아느냐에 따라 확률이 바뀐다.</p>
+<figure class="concept-diagram"><img src="images/prob_conditional_steps.svg" alt="조건이 하나씩 붙을 때마다 재입원 확률이 15% → 20% → 24%로 올라간다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">조건이 하나씩 붙을 때마다 재입원 확률이 15% → 20% → 24%로 올라간다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>확률</th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P(재입원)</td>
+<td>전체 1,000명 중 150명</td>
+<td><strong>15.0%</strong></td>
+</tr>
+<tr>
+<td>P(재입원 | 흡연)</td>
+<td>흡연자 300명 중 60명</td>
+<td><strong>20.0%</strong></td>
+</tr>
+<tr>
+<td>P(재입원 | 흡연, 65세↑)</td>
+<td>고위험군 125명 중 30명</td>
+<td><strong>24.0%</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>고위험군의 재입원율은 전체 평균의 약 1.6배다.</strong> 조건을 하나씩 붙일수록 집단마다 위험이 얼마나 다른지 보인다.</p>
+<p><strong>여기서 자연스럽게 두 가지 질문이 나온다</strong> (강의자료 p.49)</p>
+<ul>
+<li><strong>이 차이가 우연인가?</strong> → <a href="W03.html#c1">가설검정</a></li>
+<li><strong>새 정보(응급실 방문 이력 등)가 오면 확률이 어떻게 갱신되는가?</strong> → <a href="W02.html#c1">베이즈 정리</a></li>
+</ul>
+<h3 id="c3-h5">오해 ② &quot;확률과 조건부확률은 방향이 같다&quot;</h3>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A|B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span>와 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B|A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>는 <strong>전혀 다른 값</strong>이다. &quot;재입원한 환자 중 흡연자 비율&quot;과 &quot;흡연자 중 재입원한 비율&quot;은 같지 않다.</p>
+<p>위 데이터로 확인해 보면 이렇다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>계산</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P(재입원 | 흡연)</td>
+<td>60 ÷ 300</td>
+<td><strong>20.0%</strong></td>
+</tr>
+<tr>
+<td>P(흡연 | 재입원)</td>
+<td>60 ÷ 150</td>
+<td><strong>40.0%</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>분모가 다르기 때문이다.</strong> 이 둘을 헷갈리면 의료 검사 결과를 크게 잘못 읽게 되는데, 이를 바로잡는 도구가 <a href="W02.html#c1">베이즈 정리</a>다.</p>
+<h3 id="c3-h6">오해 ③ &quot;독립이라고 보고 곱하면 된다&quot;</h3>
+<p><strong>곱셈 법칙의 단순화(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \cap B) = P(A)P(B)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span>)는 독립일 때만 성립한다.</strong> 그런데 현실 데이터에서는 변수끼리 서로 얽혀 있는 경우가 대부분이다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>잘못된 계산</th>
+<th>무엇이 틀렸나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;부품 A 고장 1%, 부품 B 고장 1% → 동시 고장 0.01%&quot;</td>
+<td>같은 전원·온도·진동을 공유하면 함께 고장 난다</td>
+</tr>
+<tr>
+<td>&quot;대출 A 부도 2%, 대출 B 부도 2% → 동시 부도 0.04%&quot;</td>
+<td><strong>2008년 금융위기의 구조</strong> — 주택가격이라는 공통 요인이 있었다</td>
+</tr>
+<tr>
+<td>&quot;검사 1 음성, 검사 2 음성 → 질병 확률 거의 0&quot;</td>
+<td>두 검사가 같은 원리라면 같은 이유로 함께 틀린다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>독립은 따져 봐야 할 &#39;가정&#39;이지 당연한 사실이 아니다.</strong> 독립이라고 보고 그냥 곱하면 <strong>극단적인 일이 일어날 확률을 늘 실제보다 작게 잡게</strong> 된다.</p>
+<p>이 문제는 세 문서로 이어진다. <a href="W02.html#c1">독립과 종속의 정의</a>, <a href="W04.html#c1">독립성 검정</a>(&quot;두 범주형 변수는 독립이다&quot;가 귀무가설), <a href="W02.html#c4">꼬리 위험</a>.</p>
+<h3 id="c3-h7">오해 ④ &quot;말로 표현해도 충분하다&quot;</h3>
+<p>&quot;가능성이 높다&quot;, &quot;드물게 발생한다&quot;, &quot;상당히 확실하다&quot; 같은 말은 <strong>사람마다 떠올리는 숫자가 다르다.</strong> 강의자료(p.47)의 대비표가 바로 이 문제를 다룬다.</p>
+<p><strong>숫자로 말하면 세 가지를 할 수 있다</strong></p>
+<ol>
+<li><strong>비교</strong> — &quot;68%&quot;와 &quot;40%&quot;는 비교할 수 있지만 &quot;높다&quot;와 &quot;꽤 된다&quot;는 비교할 수 없다</li>
+<li><strong>검증</strong> — 나중에 실제로 얼마나 일어났는지 맞춰 볼 수 있다 (보정, calibration)</li>
+<li><strong>계산</strong> — 확률끼리 더하고 곱해서 <a href="W01.html#c4">기댓값</a>을 낼 수 있다</li>
+</ol>
+<h3 id="c3-h8">이 개념을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다. 가이드에 나오는 모든 기법이 확률을 바탕으로 한다.</p>
+</blockquote>
+<p><strong>확률로 말해야 하는 때</strong></p>
+<ul>
+<li><strong>얼마나 불확실한지 알려야 할 때</strong> — &quot;아마도&quot;가 아니라 &quot;68%&quot;</li>
+<li><strong>여러 가능성을 비교할 때</strong> — 선택지별 확률을 나란히 놓아야 <a href="W01.html#c4">기댓값</a> 계산이 가능하다</li>
+<li><strong>조건에 따라 위험이 달라질 때</strong> — 집단별 조건부확률로 나눠 본다</li>
+<li><strong>예측 모형의 출력을 해석할 때</strong> → <a href="W05.html#c2">로지스틱 회귀</a>의 출력이 곧 확률이다</li>
+</ul>
+<p><strong>확률만으로는 부족한 때</strong></p>
+<ul>
+<li><strong>그 확률을 믿어도 되는가</strong> → 표본이 작으면 추정한 값 자체가 불안정하다. <a href="W02.html#c8">신뢰구간</a></li>
+<li><strong>차이가 우연인가</strong> → <a href="W03.html#c1">가설검정</a></li>
+<li><strong>새 정보가 왔을 때</strong> → <a href="W02.html#c1">베이즈 정리</a></li>
+<li><strong>결과의 크기가 다를 때</strong> → 확률만으로는 결정할 수 없다. 확률 × 결과값 = <a href="W01.html#c4">기댓값</a></li>
+</ul>
+<p><strong>확률을 구할 때 확인할 것</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>확인</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>분모가 무엇인가</td>
+<td>조건부확률은 분모가 핵심이다</td>
+</tr>
+<tr>
+<td>표본이 몇 건인가</td>
+<td>10건 중 3건의 &quot;30%&quot;와 1,000건 중 300건의 &quot;30%&quot;는 다르다</td>
+</tr>
+<tr>
+<td>그 데이터가 대표성이 있는가</td>
+<td>→ <a href="W02.html#c5">표본추출과 표본편향</a></td>
+</tr>
+<tr>
+<td>독립을 가정했는가</td>
+<td>가정했다면 근거가 있는가</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html" title="프로젝트 소개 보기">두 프로젝트 사례</a></p><p><strong>두 프로젝트에서 확률이 쓰인 방식</strong> — <span class="link-plain">개별 프로젝트</span>에서는 <a href="W05.html#c2">로지스틱 회귀</a>가 &quot;AI 도입 준비도&quot;를 확률로 출력했고, 그 확률에 기준값을 적용해 대상 기업을 선별했다. <strong>확률 순서대로 줄을 세우면 우선순위가 되고, 기준값을 정하면 명단이 된다.</strong></p>
+<p><span class="link-plain">팀 프로젝트</span>에서는 확률(비율)을 <strong>구간으로</strong> 보고했다. 유료·업무 이용이 4.5%로 0에 가까워서, 정규근사 신뢰구간을 쓰면 하한이 음수가 나온다. 그래서 <strong>윌슨 신뢰구간</strong>을 썼다. 확률이 0이나 1에 가까우면 흔히 쓰는 근사가 맞지 않는다는 걸 실제로 확인한 사례다.</p>
+<p><strong>실무 교훈</strong> — <strong>확률은 점 하나로 보고하지 말고 구간과 함께 보고한다.</strong> &quot;4.5%&quot;보다 &quot;4.5% (95% CI 3.4~5.9%)&quot;가 더 정직하다. 표본이 작거나 확률이 0이나 1에 가까울수록 이 차이가 커진다.</p>
+</blockquote>
+</div>
+<details class="sec sec-fold" id="c3-apply" data-sec="c3-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>확률로 바꾸면</th>
+<th>주의할 점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>신약 부작용 발생</td>
+<td>&quot;드물다&quot; → &quot;0.3% (1,000명 중 3명)&quot;</td>
+<td>분모가 어떤 환자군인지 명시</td>
+</tr>
+<tr>
+<td>설비 고장 예측</td>
+<td>&quot;곧 고장날 것 같다&quot; → &quot;30일 내 고장 확률 12%&quot;</td>
+<td>여러 부품의 독립 가정 주의</td>
+</tr>
+<tr>
+<td>고객 이탈</td>
+<td>&quot;이탈 위험군&quot; → &quot;이탈 확률 상위 10%&quot;</td>
+<td>확률 자체를 우선순위로 쓴다</td>
+</tr>
+<tr>
+<td>재고 결품</td>
+<td>&quot;부족할 수도&quot; → &quot;결품 확률 8%&quot;</td>
+<td>결품 비용과 곱해야 결정이 된다</td>
+</tr>
+<tr>
+<td>임상시험 성공</td>
+<td>&quot;가능성 있다&quot; → &quot;3상 성공 확률 55%&quot;</td>
+<td>과거 유사 사례의 기저율 확인</td>
+</tr>
+<tr>
+<td>대출 부도</td>
+<td>개별 부도율 2%</td>
+<td><strong>동시 부도를 곱셈으로 계산하면 안 된다</strong></td>
+</tr>
+<tr>
+<td>검사 양성 판정</td>
+<td>&quot;양성이면 질병&quot; → P(질병|양성) 계산 필요</td>
+<td>→ <a href="W02.html#c1">베이즈 정리</a></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>확률을 말할 때는 분모도 같이 말한다.</strong> &quot;30%&quot;만으로는 무엇 중의 30%인지 알 수 없고, 분모가 바뀌면 같은 상황이라도 확률이 완전히 달라진다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c3-script" data-sec="c3-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;보고할 때 &#39;가능성이 높습니다&#39;라고 하면 듣는 사람마다 다르게 받아들입니다. 누구는 60%로, 누구는 90%로요. <strong>그래서 숫자로 말합니다. &#39;이 환자의 재입원 확률은 68%입니다&#39;처럼요.</strong></p>
+<p>확률은 대단한 계산이 필요한 게 아니에요. <strong>과거 데이터에서 세면 됩니다.</strong> 퇴원 환자 1,000명 중 150명이 재입원했으면 15%죠.</p>
+<p>그런데 여기서 중요한 게 하나 있습니다. <strong>조건을 붙이면 확률이 달라집니다.</strong> 전체로는 15%인데, 흡연자만 보면 20%, 흡연하면서 65세 이상이면 24%로 올라갑니다. <strong>같은 사람인데 우리가 무엇을 아느냐에 따라 확률이 바뀌는 거죠.</strong></p>
+<p>마지막으로 조심할 게 하나 있어요. <strong>두 사건이 서로 무관하다고 넘겨짚고 확률을 곱하면 안 됩니다.</strong> 대출 두 건의 부도율이 각각 2%라고 해서 동시 부도가 0.04%인 건 아니에요. 집값이 떨어지면 둘 다 같이 무너지니까요. <strong>2008년 금융위기 때 바로 이 계산이 틀렸습니다.</strong>&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c3-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>확률은 불확실한 정도를 숫자로 나타낸 것이다.</strong> 표본은 뽑을 때마다 달라지는데, 그 차이가 얼마나 되는지 숫자로 말해야 &quot;얼마나 확신하는가&quot;를 전할 수 있다.</li>
+<li><strong>모든 계산은 네 가지 법칙으로 풀린다.</strong> 여사상, 덧셈, 곱셈, 독립이다. 특히 곱셈 법칙 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mi mathvariant="normal">∣</mi><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \cap B) = P(A)P(B|A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>에서 조건부확률과 <a href="W02.html#c1">베이즈 정리</a>가 나온다.</li>
+<li><strong>확률은 계산해서 얻는 것만이 아니라 데이터에서 세어 구할 수도 있다.</strong> 0/1 열의 평균이 곧 그 사건의 확률이다.</li>
+<li><strong>조건이 붙으면 확률이 달라진다.</strong> 재입원 확률이 전체 15% → 흡연자 20% → 흡연·고령 24%로 단계적으로 오른다. 조건부확률로 집단마다 위험이 얼마나 다른지 볼 수 있다.</li>
+<li><strong>P(A|B)와 P(B|A)는 전혀 다른 값이다.</strong> 분모가 다르기 때문이고, 이 혼동을 바로잡는 것이 베이즈 정리다.</li>
+<li><strong>독립은 가정이지 사실이 아니다.</strong> 습관처럼 확률을 곱하면 극단적인 일의 위험을 늘 작게 잡게 된다.</li>
+<li><strong>의사결정 활용</strong> — 보고서에 &quot;가능성이 높다&quot;라고 적혀 있으면 <strong>&quot;무엇 중 몇 %인가&quot;로 바꿔 쓰자.</strong> 숫자와 분모가 있어야 서로 비교하고, 나중에 맞았는지 확인하고, <a href="W01.html#c4">기댓값</a>까지 계산해서 실제로 고를 수 있다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c3-related" data-sec="c3-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W01.html#c1">통계적 사고</a> — 확률은 통계적 추론을 가능하게 하는 언어다</li>
+<li><a href="W01.html#c4">기댓값 기반 의사결정</a> — 확률에 결과값을 곱해 선택으로 연결하는 다음 단계</li>
+<li><a href="W02.html#c1">조건부확률과 베이즈 정리</a> — 조건부확률의 정식화. 독립과 종속의 정의, 새 정보로 확률을 갱신하는 법</li>
+<li><a href="W02.html#c2">확률분포 기초</a> — 개별 확률에서 &quot;가능한 값들의 확률 지도&quot;로 확장</li>
+<li><a href="W04.html#c1">카이제곱 검정</a> — &quot;두 범주형 변수는 독립이다&quot;를 실제로 검정하는 도구</li>
+<li><a href="W02.html#c8">신뢰구간</a> — 추정한 확률이 얼마나 흔들리는지를 구간으로 표현</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 설명변수로 확률을 예측하는 모형. 출력이 곧 확률이다</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W01.html#c1">통계적 사고</a> · <a href="W02.html#c1">조건부확률과 베이즈 정리</a> · <a href="W02.html#c2">확률분포 기초 (베르누이·이항·포아송)</a> · <a href="W01.html#c4">기댓값 기반 의사결정</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c4">
+  <h2 class="concept-title">기댓값 기반 의사결정</h2>
+  <p class="concept-en">Expected Value and Decision Making</p>
+  <p class="concept-q">어떤 선택지가 '평균적으로' 더 나은가? 기댓값만 보면 안 되는 때는?</p>
+  <div class="concept-meta">
+    <span>W01 · 개념 4</span><span>출처 W01-2 「Python, 데이터 탐색, 분포 및 확률기초」 p.25~26, PART 06 (p.50~51)</span>
+    <button type="button" class="focus-btn" data-focus-target="c4" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c4-oneliner"><h4>한 줄 정의</h4><p>기댓값은 각 결과에 확률을 가중치로 곱한 합이다.</p></div>
+  <div class="sec sec-def" id="c4-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>불확실한 상황에서 평균적으로 기대할 수 있는 결과를 숫자 하나로 보여 준다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub><mo>⋅</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E[X] = \sum_{i=1}^{n} x_i \cdot P(x_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>각 결과값(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)에 그 결과가 일어날 확률(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>)을 곱해서 모두 더한다.</strong></p>
+<p><a href="W01.html#c3">확률</a>만으로는 선택할 수 없다. &quot;성공 확률 70%&quot;를 알아도, 성공했을 때 얼마를 얻고 실패했을 때 얼마를 잃는지 모르면 결정이 안 된다. <strong>기댓값은 확률과 결과값을 곱해서 둘을 한 숫자에 담는다.</strong></p>
+<h3 id="c4-h1">강의 사례 — 재입원 예방 프로그램 도입 여부</h3>
+<figure class="concept-diagram"><img src="images/ev_calculation.svg" alt="기댓값 계산의 해부와 성공확률 민감도" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">기댓값 계산의 해부와 성공확률 민감도</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>확률</th>
+<th>재정효과 (1인당)</th>
+<th>곱</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>재입원 예방 성공</td>
+<td>0.70</td>
+<td><strong>+180만원</strong> (재입원 비용 절감)</td>
+<td>+126</td>
+</tr>
+<tr>
+<td>예방 실패 (재입원)</td>
+<td>0.30</td>
+<td><strong>−50만원</strong> (프로그램 비용만 추가)</td>
+<td>−15</td>
+</tr>
+<tr>
+<td><strong>기댓값 E[X]</strong></td>
+<td>1.00</td>
+<td></td>
+<td><strong>+111만원</strong></td>
+</tr>
+</tbody></table>
+</div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">(</mo><mo>+</mo><mn>180</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0.70</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>50</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0.30</mn><mo>=</mo><mn>126</mn><mo>−</mo><mn>15</mn><mo>=</mo><mo>+</mo><mn>111</mn><mtext>만원</mtext></mrow><annotation encoding="application/x-tex">E[X] = (+180) \times 0.70 + (-50) \times 0.30 = 126 - 15 = +111\text{만원}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">+</span><span class="mord">180</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.70</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">50</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">126</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">111</span><span class="mord text"><span class="mord hangul_fallback">만원</span></span></span></span></span></span></div>
+<p><strong>E[X]가 0보다 크니, 길게 보면 도입할 만하다.</strong></p>
+<pre><code class="language-python">p_success, p_failure = 0.70, 0.30
+gain, loss = 180, -50          # 만원
+ev = p_success * gain + p_failure * loss
+print(f&#39;기댓값: {ev}만원&#39;)      # = 111만원
+</code></pre>
+<h3 id="c4-h2">수식이 말하는 것, 말하지 못하는 것</h3>
+<p>강의자료(p.26)도 이 차이를 직접 짚는다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>수식이 말하는 것</th>
+<th>수식이 말하지 못하는 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>확률이 높은 결과에 더 큰 가중치를 준다</td>
+<td><strong>단 한 번의 결과가 어떻게 될지는 알 수 없다</strong></td>
+</tr>
+<tr>
+<td>좋은 결과와 나쁜 결과를 하나의 숫자로 종합한다</td>
+<td><strong>확률 추정 자체가 틀리면 기댓값도 틀린다</strong></td>
+</tr>
+<tr>
+<td>E[X] &gt; 0이면 장기적으로 기대이익이 양수다</td>
+<td><strong>분산(위험의 크기)이 반영되지 않는다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>E[X]는 &#39;장기적 평균 결과&#39;이지 &#39;이번 한 번의 결과&#39;가 아니다.</strong></p>
+</div>
+<div class="sec sec-intuition" id="c4-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c4-h3">오해 ① &quot;기댓값이 크면 더 좋은 선택이다&quot;</h3>
+<p><strong>기댓값이 똑같아도 위험은 전혀 다를 수 있다.</strong> 기댓값이 똑같이 +111만원인 세 대안을 나란히 놓아 보면 분명하다.</p>
+<figure class="concept-diagram"><img src="images/ev_same_mean_diff_risk.svg" alt="기댓값은 모두 +111만원인데 표준편차는 27만원부터 363만원까지" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">기댓값은 모두 +111만원인데 표준편차는 27만원부터 363만원까지</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>결과 구조</th>
+<th>기댓값</th>
+<th>표준편차</th>
+<th>손실 확률</th>
+<th>최악</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong> (강의 사례)</td>
+<td>+180 (70%) / −50 (30%)</td>
+<td>+111</td>
+<td>105만원</td>
+<td>30%</td>
+<td>−50</td>
+</tr>
+<tr>
+<td><strong>B</strong> 안전형</td>
+<td>+120 (90%) / +30 (10%)</td>
+<td>+111</td>
+<td><strong>27만원</strong></td>
+<td><strong>0%</strong></td>
+<td>+30</td>
+</tr>
+<tr>
+<td><strong>C</strong> 고위험형</td>
+<td>+1,200 (10%) / −10 (90%)</td>
+<td>+111</td>
+<td><strong>363만원</strong></td>
+<td><strong>90%</strong></td>
+<td>−10</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>기댓값만 보면 셋은 똑같다.</strong> 하지만 자금 여유가 없는 조직이라면 B밖에 고를 수 없고, 여러 번 반복할 수 있고 손실도 견딜 수 있다면 A나 C를 골라도 된다.</p>
+<p><strong>한 번만 하는 결정이라면 평균보다 최악의 경우를 견딜 수 있는지부터 본다.</strong> &quot;분산도 함께 봐야 한다&quot;는 말이 실무에서는 이런 뜻이다. <a href="W02.html#c4">왜도와 첨도</a>에서 꼬리 위험을 따로 다루는 이유도 여기 있다.</p>
+<h3 id="c4-h4">오해 ② &quot;확률만 정확하면 기댓값은 믿을 수 있다&quot;</h3>
+<p><strong>기댓값은 확률을 얼마로 잡느냐에 따라 그대로 달라진다.</strong> 위 사례에서 성공 확률이 얼마까지 떨어지면 결론이 뒤집히는지 계산해 보면 이렇다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>180</mn><mi>p</mi><mo>−</mo><mn>50</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mn>230</mn><mi>p</mi><mo>=</mo><mn>50</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mi>p</mi><mo>=</mo><mn>21.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">180p - 50(1-p) = 0 \;\Rightarrow\; 230p = 50 \;\Rightarrow\; p = 21.7\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">180</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">230</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">21.7%</span></span></span></span></span></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>성공 확률</th>
+<th>기댓값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20%</td>
+<td><strong>−4만원</strong></td>
+</tr>
+<tr>
+<td><strong>21.7%</strong></td>
+<td><strong>0 (손익분기)</strong></td>
+</tr>
+<tr>
+<td>30%</td>
+<td>+19만원</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>+65만원</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>+111만원</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>성공 확률이 21.7% 아래로 떨어지면 도입 가치가 사라진다.</strong> 지금 추정한 70%는 그보다 한참 높으니 결론은 꽤 믿을 만하다. <strong>이런 계산을 민감도 분석이라고 하는데, 기댓값을 보고할 때는 꼭 같이 붙여야 한다.</strong></p>
+<p><strong>민감도 분석은 &quot;내가 잡은 확률이 얼마나 틀려도 결론이 그대로인가?&quot;를 알려 준다.</strong> 손익분기점이 지금 추정치 바로 옆에 있다면, 숫자 하나만 조금 틀려도 결론이 뒤집히는 위태로운 결정이다.</p>
+<h3 id="c4-h5">오해 ③ &quot;기댓값이 양수면 실행하면 된다&quot;</h3>
+<p><strong>기댓값에는 돈으로 따질 수 있는 결과만 들어간다.</strong> 강의자료(p.51)가 든 한계 네 가지 중 세 가지가 이 문제다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>반영되지 않는 것</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>위험(분산)</strong></td>
+<td>기댓값이 같아도 위험 수준이 다를 수 있다</td>
+</tr>
+<tr>
+<td><strong>단 한 번의 결정</strong></td>
+<td>반복되지 않는 선택에서 &#39;평균&#39;은 의미가 없을 수 있다</td>
+</tr>
+<tr>
+<td><strong>비재무적 요소</strong></td>
+<td>환자 안전, 직원 부담, 평판 리스크</td>
+</tr>
+<tr>
+<td><strong>모델 리스크</strong></td>
+<td>확률 추정 자체가 틀릴 수 있다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>기댓값은 판단 기준 중 하나일 뿐이다. 통계는 판단을 대신해 주지 않고, 판단을 도울 뿐이다.</strong></p>
+<p><a href="W01.html#c1">통계적 사고</a>에서 본 <strong>세 번째 축(의사결정 맥락)</strong>이 바로 이것이다. ①·② 축을 다 따지고 기댓값까지 계산했더라도, 마지막에는 맥락·비용·위험·윤리·실행 가능성을 함께 보고 판단한다.</p>
+<h3 id="c4-h6">오해 ④ &quot;손실은 이익의 반대일 뿐이다&quot;</h3>
+<p><strong>같은 금액이라도 이익과 손실의 무게가 다른 경우가 많다.</strong></p>
+<ul>
+<li><strong>되돌릴 수 없는 손실</strong> — 파산, 면허 취소, 환자 사망은 &quot;다음에 만회&quot;할 수 없다</li>
+<li><strong>비대칭 비용</strong> — 재고 결품과 재고 과잉의 비용이 다르고, <a href="W03.html#c3">1종 오류와 2종 오류</a>의 비용도 다르다</li>
+<li><strong>규모에 따라 다른 무게</strong> — 1억을 잃는 일이 자본금 10억인 회사와 1,000억인 회사에 같은 의미일 수 없다</li>
+</ul>
+<p><strong>그래서 기댓값이 양수라도 &quot;그 손실이 실현됐을 때 우리가 살아남는가&quot;를 따로 물어야 한다.</strong> 기댓값을 계산한다고 이 질문에 답이 나오지는 않는다.</p>
+<h3 id="c4-h7">이 개념을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다. 기법으로 결과를 얻은 뒤, 마지막에 무엇을 할지 고를 때 기댓값을 쓴다.</p>
+</blockquote>
+<p><strong>기댓값 계산이 적합한 때</strong></p>
+<ul>
+<li>결과가 <strong>몇 개의 시나리오</strong>로 정리되고, 각각의 <strong>확률과 금액</strong>을 추정할 수 있을 때</li>
+<li><strong>여러 대안을 하나의 수치로 비교</strong>해야 할 때</li>
+<li><strong>여러 번 반복하는 결정</strong>일 때 — 길게 보면 실제로 평균만큼 얻는다</li>
+<li><strong>감이나 경험이 아닌 논리적 기준</strong>이 필요할 때 (강의자료 p.51)</li>
+</ul>
+<p><strong>기댓값만으로 결정하면 안 되는 때</strong></p>
+<ul>
+<li><strong>딱 한 번 하는 결정</strong> → 평균만큼 얻는다는 보장이 없다. 최악의 경우를 본다</li>
+<li><strong>최악의 결과가 치명적일 때</strong> → 파산·사망·회복 불가능한 손실</li>
+<li><strong>확률을 얼마로 잡아야 할지 매우 불확실할 때</strong> → 민감도 분석에서 손익분기점이 추정치 가까이 있다면 결정을 미룬다</li>
+<li><strong>돈으로 따지기 어려운 가치가 클 때</strong> → 안전·신뢰·공정성은 금액으로 바꿀 수 없다</li>
+<li><strong>기댓값이 같은 대안들 중에서 고를 때</strong> → 분산·손실 확률·최악의 경우로 가른다</li>
+</ul>
+<p><strong>기댓값 보고에 반드시 함께 넣을 것</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>확률의 출처</strong></td>
+<td>과거 데이터인가, 전문가 추정인가, 가정인가</td>
+</tr>
+<tr>
+<td><strong>민감도 분석</strong></td>
+<td>확률이 얼마나 바뀌면 결론이 뒤집히는가 (손익분기점)</td>
+</tr>
+<tr>
+<td><strong>분산 또는 최악의 경우</strong></td>
+<td>기댓값만으로는 위험이 안 보인다</td>
+</tr>
+<tr>
+<td><strong>반복 가능 여부</strong></td>
+<td>한 번뿐인지, 여러 번인지</td>
+</tr>
+</tbody></table>
+</div>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html" title="프로젝트 소개 보기">두 프로젝트 사례</a></p><p><strong>두 프로젝트에서 기댓값 논리가 쓰인 곳</strong> — E[X]를 직접 계산하지는 않았지만, <strong>기댓값과 같은 계산이 여러 곳에 들어 있다.</strong></p>
+<p><span class="link-plain">개별 프로젝트</span>의 <a href="W05.html#c3">로지스틱 회귀 기준값 선택</a>이 바로 기댓값 계산이다. FP 비용과 FN 비용을 추정해 <strong>기대비용이 가장 작은 지점</strong>을 고르는 것이 &quot;비용 기반 기준값 선택&quot;이고, 식으로 쓰면 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mtext>비용</mtext><mo stretchy="false">]</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>FP</mtext><mo stretchy="false">)</mo><mo>×</mo><msub><mi>C</mi><mrow><mi>F</mi><mi>P</mi></mrow></msub><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>FN</mtext><mo stretchy="false">)</mo><mo>×</mo><msub><mi>C</mi><mrow><mi>F</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E[\text{비용}] = P(\text{FP}) \times C_{FP} + P(\text{FN}) \times C_{FN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mopen">[</span><span class="mord text"><span class="mord hangul_fallback">비용</span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">FP</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">FP</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">FN</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">FN</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>을 가장 작게 만드는 문제다.</p>
+<p><a href="W03.html#c3">1종 오류와 2종 오류</a>에서 &quot;어느 오류가 더 비싼가&quot;를 물은 것도 같다. <strong>확률(α, β)에 비용을 곱해 비교하면 그게 곧 기댓값이다.</strong></p>
+<p><strong>실무 교훈</strong> — 기댓값은 따로 배우는 기법이라기보다 <strong>확률을 결정으로 바꾸는 마지막 계산</strong>이다. 분류 기준값, 유의수준, 표본 크기, 재고 수준처럼 실무에서 기준선을 정하는 문제는 대부분 기대비용을 가장 작게 만드는 문제로 바꿔 풀 수 있다.</p>
+</blockquote>
+</div>
+<details class="sec sec-fold" id="c4-apply" data-sec="c4-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>의사결정</th>
+<th>기댓값 계산</th>
+<th>함께 봐야 할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>재입원 예방 프로그램 도입</td>
+<td>성공률 × 절감액 − 실패율 × 비용</td>
+<td>환자 안전, 직원 부담</td>
+</tr>
+<tr>
+<td>신약 후보물질 개발 지속</td>
+<td>성공확률 × 시장가치 − 개발비</td>
+<td>성공확률 추정의 신뢰도, 자금 여력</td>
+</tr>
+<tr>
+<td>재고 수준 결정</td>
+<td>결품 확률 × 결품비용 + 과잉 확률 × 보관비용</td>
+<td>두 비용의 비대칭성</td>
+</tr>
+<tr>
+<td>설비 예방정비 시점</td>
+<td>고장 확률 × 정지손실 − 정비비용</td>
+<td>안전 규제, 최악의 사고 시나리오</td>
+</tr>
+<tr>
+<td>신규 시장 진출</td>
+<td>시나리오별 수익 × 확률</td>
+<td><strong>한 번뿐인 결정</strong> — 최악의 경우 생존 가능성</td>
+</tr>
+<tr>
+<td>보험 가입 여부</td>
+<td>사고 확률 × 손실액 vs 보험료</td>
+<td><strong>기댓값은 대개 음수다</strong> — 그래도 가입하는 이유가 분산 회피</td>
+</tr>
+<tr>
+<td>소송 vs 합의</td>
+<td>승소 확률 × 배상액 − 소송비용</td>
+<td>평판, 시간, 경영진 주의력</td>
+</tr>
+<tr>
+<td>분류모형 기준값 선택</td>
+<td>P(FP) × FP비용 + P(FN) × FN비용 최소화</td>
+<td>→ <a href="W05.html#c3">분류 성능 지표</a></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>보험이 좋은 예다.</strong> 보험사도 이익을 내야 하니, 가입자 입장에서 기댓값은 대개 마이너스다. <strong>그래도 가입하는 게 합리적인 이유는 감당할 수 없는 손실을 감당할 수 있는 비용으로 바꿔 주기 때문이다.</strong> 기댓값만 보고 결정하면 안 되는 이유를 이만큼 잘 보여 주는 예도 드물다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c4-script" data-sec="c4-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;성공 확률이 70%라는 것만으로는 결정할 수 없습니다. <strong>성공하면 얼마를 얻고 실패하면 얼마를 잃는지</strong>를 같이 봐야죠.</p>
+<p>그래서 곱해서 더합니다. 재입원 예방 프로그램을 예로 들면, <strong>성공하면 1인당 180만원을 아끼고 실패하면 50만원을 더 씁니다. 180 곱하기 0.7에서 50 곱하기 0.3을 빼면 111만원.</strong> 평균적으로 한 명당 111만원 이득이니 도입할 만합니다.</p>
+<p>다만 두 가지를 꼭 같이 봅니다. 첫째, <strong>이 결론이 확률 추정에 얼마나 민감한가.</strong> 계산해보니 성공률이 22% 밑으로만 안 떨어지면 이득이더군요. 지금 추정이 70%니까 꽤 안전합니다.</p>
+<p>둘째, <strong>기댓값이 같아도 위험은 다릅니다.</strong> 90% 확률로 조금씩 버는 안과, 10% 확률로 크게 벌고 90%는 잃는 안이 기댓값은 똑같을 수 있어요. <strong>여러 번 반복할 수 있으면 평균이 실현되지만, 딱 한 번 하는 결정이라면 평균은 의미가 없습니다. 그때는 최악의 경우를 견딜 수 있는지부터 봐야 합니다.</strong>&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c4-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>기댓값 E[X] = Σ(결과값 × 확률).</strong> 확률만으로는 선택할 수 없고, 결과값을 곱해야 의사결정으로 넘어간다.</li>
+<li><strong>강의 사례</strong> — 성공 70%에 +180만원, 실패 30%에 −50만원이면 E[X] = +111만원. 0보다 크니 길게 보면 도입할 만하다.</li>
+<li><strong>E[X]는 &#39;장기적 평균 결과&#39;이지 &#39;이번 한 번의 결과&#39;가 아니다.</strong> 한 번으로 끝나는 결정에서는 평균만큼 얻는다는 보장이 없다.</li>
+<li><strong>기댓값이 같아도 위험은 전혀 다르다.</strong> 같은 +111만원이라도 표준편차가 27만원인 안과 363만원인 안, 손실 확률이 0%인 안과 90%인 안이 있다.</li>
+<li><strong>민감도 분석을 꼭 붙인다.</strong> 이 사례의 손익분기 성공확률은 21.7%다. 확률을 얼마나 잘못 잡아도 결론이 그대로인지 보여 줘야 한다.</li>
+<li><strong>기댓값에는 돈으로 따질 수 있는 결과만 들어간다.</strong> 환자 안전·직원 부담·평판 리스크는 빠지고, 되돌릴 수 없는 손실은 같은 금액이라도 무게가 다르다.</li>
+<li><strong>의사결정 활용</strong> — 기댓값을 계산했다면 세 가지를 더 물어보자. <strong>이 확률은 어디서 나왔나? 확률을 얼마나 잘못 잡아도 결론이 그대로인가? 최악의 경우가 터져도 우리가 버틸 수 있나?</strong> 셋 다 답할 수 있어야 그 숫자를 믿고 결정할 수 있다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c4-related" data-sec="c4-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W01.html#c3">확률 기초</a> — 기댓값을 계산할 때 쓰는 확률을 다룬다. 확률에 결과값을 곱하는 데서 이 문서가 시작한다</li>
+<li><a href="W01.html#c1">통계적 사고</a> — 세 번째 축(의사결정 맥락)이 기댓값의 한계와 정확히 겹친다</li>
+<li><a href="W02.html#c4">왜도와 첨도</a> — 분산만으로 부족한 꼬리 위험. 기댓값이 가장 크게 배신하는 지점</li>
+<li><a href="W03.html#c3">1종 오류·2종 오류와 검정력</a> — 오류 확률에 비용을 곱해 비교하는 순간 기댓값 문제가 된다</li>
+<li><a href="W05.html#c3">분류 성능 지표</a> — 비용 기반 기준값 선택이 곧 기대비용 최소화</li>
+<li><a href="W01.html#c2">데이터 탐색과 분포</a> — &quot;평균적인 사례가 실제로 존재하는가&quot;라는 같은 질문</li>
+<li><a href="W02.html#c8">신뢰구간</a> — 기댓값에 쓰인 확률 자체의 불확실성을 표현하는 방법</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W01.html#c3">확률 기초</a> · <a href="W01.html#c1">통계적 사고</a> · <a href="W03.html#c3">1종 오류·2종 오류와 검정력</a> · <a href="W02.html#c4">왜도와 첨도</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

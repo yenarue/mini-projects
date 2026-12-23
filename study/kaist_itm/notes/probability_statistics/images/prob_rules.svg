@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0.0" y="0" width="900" height="530" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">확률의 네 가지 기본 법칙</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">보조자료 「확률」 I. 기초이론 — 이후의 모든 계산이 이 넷 위에 올라간다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#898781">네모는 전체(표본공간), 원은 사건이다</text>
+<rect x="36.0" y="110" width="200" height="212" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="36.0" y="110" width="200" height="4" rx="2" fill="#184f95"/>
+<text x="136.0" y="136" text-anchor="middle" font-size="13.5" fill="#184f95" font-weight="700">① 여사상</text>
+<text x="136.0" y="292" text-anchor="middle" font-size="12.5" fill="#184f95" font-weight="700">P(Aᶜ) = 1 − P(A)</text>
+<text x="136.0" y="310" text-anchor="middle" font-size="10.5" fill="#52514e">A가 일어나지 않을 확률</text>
+<rect x="61.0" y="156" width="150" height="86" rx="4" fill="#ffffff" opacity="0.75" stroke="#898781" stroke-width="1.2"/>
+<rect x="61.0" y="156" width="150" height="86" rx="4" fill="#898781" opacity="0.18"/>
+<circle cx="136.0" cy="199.0" r="30" fill="#184f95" opacity="0.45"/>
+<text x="136.0" y="204.0" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">A</text>
+<text x="77.0" y="172" text-anchor="start" font-size="12" fill="#52514e" font-weight="700">Aᶜ</text>
+<rect x="258.0" y="110" width="200" height="212" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="258.0" y="110" width="200" height="4" rx="2" fill="#2f7d52"/>
+<text x="358.0" y="136" text-anchor="middle" font-size="13.5" fill="#2f7d52" font-weight="700">② 덧셈 법칙</text>
+<text x="358.0" y="292" text-anchor="middle" font-size="12.5" fill="#2f7d52" font-weight="700">P(A∪B) = P(A)+P(B)−P(A∩B)</text>
+<text x="358.0" y="310" text-anchor="middle" font-size="10.5" fill="#52514e">겹친 부분을 한 번 빼준다</text>
+<rect x="283.0" y="156" width="150" height="86" rx="4" fill="#ffffff" opacity="0.75" stroke="#898781" stroke-width="1.2"/>
+<circle cx="338.0" cy="199.0" r="30" fill="#184f95" opacity="0.38"/>
+<circle cx="378.0" cy="199.0" r="30" fill="#2f7d52" opacity="0.38"/>
+<text x="324.0" y="204.0" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">A</text>
+<text x="392.0" y="204.0" text-anchor="middle" font-size="13" fill="#2f7d52" font-weight="700">B</text>
+<text x="358.0" y="204.0" text-anchor="middle" font-size="12" fill="#0b0b0b" font-weight="700">∩</text>
+<rect x="480.0" y="110" width="200" height="212" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="480.0" y="110" width="200" height="4" rx="2" fill="#7a5200"/>
+<text x="580.0" y="136" text-anchor="middle" font-size="13.5" fill="#7a5200" font-weight="700">③ 곱셈 법칙</text>
+<text x="580.0" y="292" text-anchor="middle" font-size="12.5" fill="#7a5200" font-weight="700">P(A∩B) = P(A)·P(B|A)</text>
+<text x="580.0" y="310" text-anchor="middle" font-size="10.5" fill="#52514e">연달아 일어날 확률</text>
+<rect x="505.0" y="156" width="150" height="86" rx="4" fill="#ffffff" opacity="0.75" stroke="#898781" stroke-width="1.2"/>
+<rect x="519.0" y="178" width="50" height="42" rx="4" fill="#184f95" opacity="0.35"/>
+<text x="544.0" y="203" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">A</text>
+<text x="580.0" y="203" text-anchor="middle" font-size="14" fill="#898781" font-weight="700">→</text>
+<rect x="591.0" y="178" width="50" height="42" rx="4" fill="#7a5200" opacity="0.35"/>
+<text x="616.0" y="203" text-anchor="middle" font-size="12" fill="#7a5200" font-weight="700">B|A</text>
+<text x="580.0" y="170" text-anchor="middle" font-size="10" fill="#898781">A가 일어난 뒤 B</text>
+<rect x="680.0" y="110" width="200" height="212" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="680.0" y="110" width="200" height="4" rx="2" fill="#a23b2d"/>
+<text x="780.0" y="136" text-anchor="middle" font-size="13.5" fill="#a23b2d" font-weight="700">④ 독립</text>
+<text x="780.0" y="292" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">P(B|A) = P(B)</text>
+<text x="780.0" y="310" text-anchor="middle" font-size="10.5" fill="#52514e">조건을 알아도 확률이 그대로</text>
+<rect x="705.0" y="156" width="150" height="86" rx="4" fill="#ffffff" opacity="0.75" stroke="#898781" stroke-width="1.2"/>
+<circle cx="747.0" cy="199.0" r="26" fill="#184f95" opacity="0.35"/>
+<circle cx="813.0" cy="199.0" r="26" fill="#a23b2d" opacity="0.35"/>
+<text x="747.0" y="204.0" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">A</text>
+<text x="813.0" y="204.0" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">B</text>
+<text x="780.0" y="204.0" text-anchor="middle" font-size="13" fill="#898781" font-weight="700">⫫</text>
+<rect x="36" y="346" width="828" height="132" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="374" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">곱셈 법칙에서 A와 B가 독립이면 P(B|A) = P(B)이므로 P(A∩B) = P(A)·P(B)로 단순해진다.</text>
+<text x="450" y="398" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">이 단순화가 계산을 쉽게 해주기 때문에, 실무에서는 독립을 습관적으로 가정하게 된다.</text>
+<text x="450" y="426" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">그러나 현실 데이터에서 변수들은 대부분 서로 종속이다.</text>
+<text x="450" y="448" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">독립은 '가정'이며, 그 가정이 맞는지 검증하는 것이 분석의 핵심이다.</text>
+</svg>

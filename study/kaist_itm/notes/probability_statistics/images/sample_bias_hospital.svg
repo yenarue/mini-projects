@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arw2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#898781"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="430" fill="#fcfcfb"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">같은 데이터, 다른 표본 → 완전히 다른 결론</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#52514e">hospital_data 1,000명에서 뽑는 방법만 바꿔도 평균 의료비 추정이 달라진다</text>
+
+  <!-- axis -->
+  <line x1="70" y1="330" x2="830" y2="330" stroke="#898781" stroke-width="2" marker-end="url(#arw2)"/>
+  <text x="828" y="356" text-anchor="end" font-size="12" fill="#52514e">평균 의료비 (추정값) →</text>
+
+  <!-- 모집단 평균 truth line -->
+  <line x1="270" y1="110" x2="270" y2="330" stroke="#0b0b0b" stroke-width="2.5"/>
+  <rect x="150" y="86" width="240" height="24" rx="6" fill="#0b0b0b"/>
+  <text x="270" y="103" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfcfb">모집단 전체 평균 (참값 μ)</text>
+  <circle cx="270" cy="330" r="5" fill="#0b0b0b"/>
+
+  <!-- 표본 A: 무작위 (≈ truth) -->
+  <circle cx="286" cy="330" r="7" fill="#1c5cab"/>
+  <line x1="286" y1="330" x2="286" y2="150" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="196" y="150" width="180" height="58" rx="10" fill="#cde2fb" stroke="#2a78d6" stroke-width="2"/>
+  <text x="286" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#184f95">표본 A · 무작위 100명</text>
+  <text x="286" y="190" text-anchor="middle" font-size="11.5" fill="#0b0b0b">≈ 모집단 평균</text>
+  <text x="286" y="204" text-anchor="middle" font-size="11" fill="#1c5cab" font-weight="700">→ 대표성 있음 ✓</text>
+
+  <!-- 표본 C: 65세 이상 (> truth) -->
+  <circle cx="500" cy="330" r="7" fill="#c98500"/>
+  <line x1="500" y1="330" x2="500" y2="230" stroke="#c98500" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="410" y="230" width="180" height="58" rx="10" fill="#fdecc7" stroke="#c98500" stroke-width="2"/>
+  <text x="500" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#7a5200">표본 C · 65세↑ 100명</text>
+  <text x="500" y="270" text-anchor="middle" font-size="11.5" fill="#0b0b0b">＞ 모집단 평균 (고령 편향)</text>
+  <text x="500" y="284" text-anchor="middle" font-size="11" fill="#a67400" font-weight="700">→ 전체 의료비 과대추정</text>
+
+  <!-- 표본 B: 고비용 (>> truth) -->
+  <circle cx="710" cy="330" r="7" fill="#c0392b"/>
+  <line x1="710" y1="330" x2="710" y2="150" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="620" y="150" width="180" height="58" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="710" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#a32d2c">표본 B · 고비용 100명</text>
+  <text x="710" y="190" text-anchor="middle" font-size="11.5" fill="#0b0b0b">≫ 모집단 평균 (고비용 편향)</text>
+  <text x="710" y="204" text-anchor="middle" font-size="11" fill="#a32d2c" font-weight="700">→ 보험 리스크 과대추정</text>
+
+  <!-- bias brackets on axis -->
+  <path d="M 286 348 Q 393 366 500 348" fill="none" stroke="#c98500" stroke-width="1.5"/>
+  <path d="M 286 348 Q 498 392 710 348" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+
+  <!-- caption -->
+  <text x="450" y="416" text-anchor="middle" font-size="13" fill="#0b0b0b">편향된 표본의 평균은 <tspan font-weight="700">정밀해 보여도 틀린 방향</tspan>을 가리킨다 — n을 늘려도 안 사라진다</text>
+</svg>

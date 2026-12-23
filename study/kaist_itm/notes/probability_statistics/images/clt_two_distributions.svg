@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="900" height="400" fill="#fcfcfb"/>
+
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">CLT는 데이터를 바꾸지 않는다 — 새로운 통계량 'x̄'의 분포를 바꾼다</text>
+  <text x="450" y="54" text-anchor="middle" font-size="13" fill="#52514e">가장 흔한 오해: "표본이 크면 데이터 자체가 정규분포가 된다"</text>
+
+  <!-- Left box: misconception -->
+  <rect x="40" y="78" width="380" height="290" rx="10" fill="#faf1ef" stroke="#d9b3ac" stroke-width="1.5"/>
+  <text x="230" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#a23b2d">✗ 오해</text>
+  <text x="230" y="130" text-anchor="middle" font-size="13" fill="#52514e">n을 키우면 데이터(의료비)가 정규분포가 된다</text>
+
+  <line x1="70" y1="300" x2="390" y2="300" stroke="#c9c7c1" stroke-width="1"/>
+  <!-- skewed data stays skewed -->
+  <path d="M78,298 C 108,298 128,175 150,163 C 172,178 196,255 230,290 C 262,300 300,296 340,297" fill="#eccdc6" stroke="#a23b2d" stroke-width="2.5"/>
+  <text x="230" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">'데이터'의 분포 = 여전히 오른쪽 꼬리</text>
+  <text x="230" y="346" text-anchor="middle" font-size="12" fill="#52514e">n이 아무리 커도 원본 데이터 모양은 그대로다</text>
+
+  <text x="450" y="230" text-anchor="middle" font-size="26" fill="#898781">≠</text>
+
+  <!-- Right box: truth -->
+  <rect x="480" y="78" width="380" height="290" rx="10" fill="#eef4f0" stroke="#a9cbb7" stroke-width="1.5"/>
+  <text x="670" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#2f7d52">✓ CLT가 말하는 것</text>
+  <text x="670" y="130" text-anchor="middle" font-size="13" fill="#52514e">표본평균 x̄를 여러 번 구하면 그 분포가 정규분포</text>
+
+  <line x1="510" y1="300" x2="830" y2="300" stroke="#c9c7c1" stroke-width="1"/>
+  <!-- bell -->
+  <path d="M520,298 C 590,298 600,150 670,140 C 740,150 750,298 820,298" fill="#cfe0d6" stroke="#2f7d52" stroke-width="2.5"/>
+  <line x1="670" y1="140" x2="670" y2="300" stroke="#a23b2d" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="670" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a23b2d">μ</text>
+  <text x="670" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">'표본평균'의 분포 = 표본분포 → 정규</text>
+  <text x="670" y="346" text-anchor="middle" font-size="12" fill="#52514e">이것이 Z·t로 추론이 가능한 수학적 근거다</text>
+</svg>

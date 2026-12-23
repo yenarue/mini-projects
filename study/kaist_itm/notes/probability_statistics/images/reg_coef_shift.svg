@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="470" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">통제변수를 넣을수록 계수가 어떻게 움직이는가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">AI 활용 → 업무 프로세스 개선 인식 · 위계적 회귀 M1~M4 (n = 12,203)</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">세로 막대는 95% 신뢰구간 · 개별 프로젝트 실제 결과</text>
+<rect x="637" y="107" width="176" height="266" fill="#a23b2d" opacity="0.055"/>
+<line x1="110" y1="347.6" x2="800" y2="347.6" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="351.5806451612903" text-anchor="end" font-size="11" fill="#898781">-0.05</text>
+<line x1="110" y1="310.5" x2="800" y2="310.5" stroke="#b9b6ae" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="98" y="314.48387096774195" text-anchor="end" font-size="11" fill="#898781"> 0.00</text>
+<line x1="110" y1="273.4" x2="800" y2="273.4" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="277.38709677419354" text-anchor="end" font-size="11" fill="#898781">+0.05</text>
+<line x1="110" y1="236.3" x2="800" y2="236.3" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="240.29032258064518" text-anchor="end" font-size="11" fill="#898781">+0.10</text>
+<line x1="110" y1="199.2" x2="800" y2="199.2" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="203.1935483870968" text-anchor="end" font-size="11" fill="#898781">+0.15</text>
+<line x1="110" y1="162.1" x2="800" y2="162.1" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="166.09677419354838" text-anchor="end" font-size="11" fill="#898781">+0.20</text>
+<line x1="110" y1="125.0" x2="800" y2="125.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="98" y="129.0" text-anchor="end" font-size="11" fill="#898781">+0.25</text>
+<text x="808" y="314.48387096774195" text-anchor="start" font-size="11" fill="#898781">효과 없음</text>
+<line x1="200" y1="183.6" x2="200" y2="143.5" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="193" y1="183.6" x2="207" y2="183.6" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="193" y1="143.5" x2="207" y2="143.5" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="375" y1="245.9" x2="375" y2="203.6" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="368" y1="245.9" x2="382" y2="245.9" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="368" y1="203.6" x2="382" y2="203.6" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="550" y1="250.4" x2="550" y2="208.1" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="543" y1="250.4" x2="557" y2="250.4" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="543" y1="208.1" x2="557" y2="208.1" stroke="#184f95" stroke-width="2.4" opacity="0.5"/>
+<line x1="725" y1="343.1" x2="725" y2="294.2" stroke="#898781" stroke-width="2.4" opacity="0.5"/>
+<line x1="718" y1="343.1" x2="732" y2="343.1" stroke="#898781" stroke-width="2.4" opacity="0.5"/>
+<line x1="718" y1="294.2" x2="732" y2="294.2" stroke="#898781" stroke-width="2.4" opacity="0.5"/>
+<polyline points="200.0,163.6 375.0,225.2 550.0,229.6 725.0,318.6" fill="none" stroke="#2a78d6" stroke-width="2" opacity="0.45"/>
+<circle cx="200" cy="163.6" r="7" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="200" y="132.54838709677418" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">+0.198</text>
+<circle cx="375" cy="225.2" r="7" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="375" y="192.6451612903226" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">+0.115</text>
+<circle cx="550" cy="229.6" r="7" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="550" y="197.09677419354836" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">+0.109</text>
+<circle cx="725" cy="318.6" r="7" fill="#898781" stroke="#fcfcfb" stroke-width="2"/>
+<text x="725" y="283.16129032258067" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">-0.011</text>
+<text x="200" y="388" text-anchor="middle" font-size="14" fill="#0b0b0b" font-weight="700">M1</text>
+<text x="200" y="407" text-anchor="middle" font-size="11.5" fill="#52514e">AI 활용만</text>
+<text x="375" y="388" text-anchor="middle" font-size="14" fill="#0b0b0b" font-weight="700">M2</text>
+<text x="375" y="407" text-anchor="middle" font-size="11.5" fill="#52514e">+ 규모·업종·투자비중</text>
+<text x="550" y="388" text-anchor="middle" font-size="14" fill="#0b0b0b" font-weight="700">M3</text>
+<text x="550" y="407" text-anchor="middle" font-size="11.5" fill="#52514e">+ 전담인력</text>
+<text x="725" y="388" text-anchor="middle" font-size="14" fill="#0b0b0b" font-weight="700">M4</text>
+<text x="725" y="407" text-anchor="middle" font-size="11.5" fill="#52514e">+ 디지털 성숙도</text>
+<text x="725" y="426" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">p = .509 — 유의성 상실</text>
+<text x="450" y="452" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">VIF는 모두 1.62 이하 — 다중공선성이 아니다. 빠뜨렸던 디지털 성숙도가 AI 계수에 흘러들어가 있던 것(누락변수편향).</text>
+</svg>

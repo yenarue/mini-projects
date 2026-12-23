@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="900" height="430" fill="#fcfcfb"/>
+
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">삐뚤어진 모집단에서도, 표본평균을 모으면 종모양으로 수렴한다</text>
+  <text x="450" y="54" text-anchor="middle" font-size="13" fill="#52514e">n이 커질수록 표본평균 x̄의 분포는 좁아지고(SE=σ/√n) 정규분포에 가까워진다 — 원래 데이터가 왜곡돼 있어도</text>
+
+  <!-- baseline -->
+  <line x1="30" y1="350" x2="872" y2="350" stroke="#c9c7c1" stroke-width="1"/>
+
+  <!-- Panel 1: population (right-skewed) -->
+  <g>
+    <path d="M42,348 C 62,348 82,180 102,168 C 120,182 138,258 162,300 C 188,332 212,344 228,346" fill="#d8e2f0" stroke="#1c5cab" stroke-width="2.5"/>
+    <line x1="128" y1="168" x2="128" y2="350" stroke="#a23b2d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="128" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b2d">μ</text>
+    <text x="135" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">모집단 (원본 데이터)</text>
+    <text x="135" y="396" text-anchor="middle" font-size="12" fill="#52514e">강한 오른쪽 왜도</text>
+  </g>
+
+  <text x="240" y="255" text-anchor="middle" font-size="22" fill="#898781">→</text>
+
+  <!-- Panel 2: n=5 sampling dist (still slightly skewed, wide) -->
+  <g>
+    <path d="M262,348 C 292,348 300,215 345,200 C 380,212 392,300 428,340 C 435,346 440,347 445,347" fill="#d8e2f0" stroke="#1c5cab" stroke-width="2.5"/>
+    <line x1="345" y1="200" x2="345" y2="350" stroke="#a23b2d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="345" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b2d">μ</text>
+    <text x="352" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">x̄ 분포 · n = 5</text>
+    <text x="352" y="396" text-anchor="middle" font-size="12" fill="#52514e">왜도 감소 시작</text>
+  </g>
+
+  <text x="452" y="255" text-anchor="middle" font-size="22" fill="#898781">→</text>
+
+  <!-- Panel 3: n=30 (symmetric, narrower) -->
+  <g>
+    <path d="M478,348 C 522,348 528,178 555,168 C 582,178 588,348 632,348" fill="#cfe0d6" stroke="#2f7d52" stroke-width="2.5"/>
+    <line x1="555" y1="168" x2="555" y2="350" stroke="#a23b2d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="555" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b2d">μ</text>
+    <text x="555" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">x̄ 분포 · n = 30</text>
+    <text x="555" y="396" text-anchor="middle" font-size="12" fill="#52514e">정규분포와 유사</text>
+  </g>
+
+  <text x="652" y="255" text-anchor="middle" font-size="22" fill="#898781">→</text>
+
+  <!-- Panel 4: n=100 (tall, very narrow) -->
+  <g>
+    <path d="M712,348 C 748,348 752,150 765,142 C 778,150 782,348 818,348" fill="#cfe0d6" stroke="#2f7d52" stroke-width="2.5"/>
+    <line x1="765" y1="142" x2="765" y2="350" stroke="#a23b2d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="765" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#a23b2d">μ</text>
+    <text x="765" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">x̄ 분포 · n = 100</text>
+    <text x="765" y="396" text-anchor="middle" font-size="12" fill="#52514e">매우 좁고 정규에 근사</text>
+  </g>
+
+  <text x="450" y="422" text-anchor="middle" font-size="12.5" fill="#52514e">모든 x̄ 분포의 중심은 μ에 그대로 있고(불편성), 퍼짐만 √n에 반비례해 좁아진다</text>
+</svg>

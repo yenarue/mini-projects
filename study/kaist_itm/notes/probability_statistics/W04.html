@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="관계의 정량화 개념 정리 4개">
+  <title>W04 · 관계의 정량화 — 확률및통계학</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active" aria-current="page">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01<span class="weeknav-t"> 탐색·확률</span></a><a href="W02.html">W02<span class="weeknav-t"> 분포·표본</span></a><a href="W03.html">W03<span class="weeknav-t"> 검정·비교</span></a><a href="W04.html" class="active" aria-current="page">W04<span class="weeknav-t"> 관계</span></a><a href="W05.html">W05<span class="weeknav-t"> 회귀·분류</span></a><a href="W06.html">W06<span class="weeknav-t"> 설명·예측</span></a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W04 · 7/24–7/25 · 개념 4개</div>
+  <h1>관계의 정량화</h1>
+  
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c1" class="is-open">
+      <a href="#c1" data-concept="c1" class="active">
+        <span class="side-no">1</span>
+        <span class="side-title">카이제곱 검정</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c1-def" class="side-sub-sec" data-anchor="c1-def">정의</a></li>
+        <li><a href="#c1-h1" class="side-sub-h" data-anchor="c1-h1">먼저 범주형 변수를 알아본다</a></li>
+        <li><a href="#c1-h2" class="side-sub-h" data-anchor="c1-h2">관측빈도와 기대빈도</a></li>
+        <li><a href="#c1-h3" class="side-sub-h" data-anchor="c1-h3">관련성의 세기 — Cramér's V</a></li>
+        <li><a href="#c1-intuition" class="side-sub-sec" data-anchor="c1-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c1-h4" class="side-sub-h" data-anchor="c1-h4">오해 ① &quot;비율 차이가 크면 유의하다&quot;</a></li>
+        <li><a href="#c1-h5" class="side-sub-h" data-anchor="c1-h5">오해 ② &quot;p가 작으니 광고 A가 구매를 증가시켰다&quot;</a></li>
+        <li><a href="#c1-h6" class="side-sub-h" data-anchor="c1-h6">오해 ③ &quot;유의하면 분석이 끝났다&quot;</a></li>
+        <li><a href="#c1-h7" class="side-sub-h" data-anchor="c1-h7">오해 ④ &quot;표만 있으면 언제나 카이제곱을 쓸 수 있다&quot;</a></li>
+        <li><a href="#c1-h8" class="side-sub-h" data-anchor="c1-h8">오해 ⑤ &quot;V가 작으면 실무적으로도 의미가 없다&quot;</a></li>
+        <li><a href="#c1-h9" class="side-sub-h" data-anchor="c1-h9">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c2">
+      <a href="#c2" data-concept="c2">
+        <span class="side-no">2</span>
+        <span class="side-title">상관분석</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c2-def" class="side-sub-sec" data-anchor="c2-def">정의</a></li>
+        <li><a href="#c2-h1" class="side-sub-h" data-anchor="c2-h1">상관계수보다 산점도가 먼저다</a></li>
+        <li><a href="#c2-intuition" class="side-sub-sec" data-anchor="c2-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c2-h2" class="side-sub-h" data-anchor="c2-h2">오해 ① &quot;r ≈ 0이면 두 변수는 아무 관계가 없다&quot;</a></li>
+        <li><a href="#c2-h3" class="side-sub-h" data-anchor="c2-h3">오해 ② &quot;r = 0.5면 절반쯤 설명한다&quot;</a></li>
+        <li><a href="#c2-h4" class="side-sub-h" data-anchor="c2-h4">오해 ③ &quot;유의하면 강한 관계다&quot;</a></li>
+        <li><a href="#c2-h5" class="side-sub-h" data-anchor="c2-h5">오해 ④ &quot;상관계수는 항상 피어슨이다&quot;</a></li>
+        <li><a href="#c2-h6" class="side-sub-h" data-anchor="c2-h6">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c3">
+      <a href="#c3" data-concept="c3">
+        <span class="side-no">3</span>
+        <span class="side-title">상관관계와 인과관계</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c3-def" class="side-sub-sec" data-anchor="c3-def">정의</a></li>
+        <li><a href="#c3-h1" class="side-sub-h" data-anchor="c3-h1">강의자료의 네 사례</a></li>
+        <li><a href="#c3-intuition" class="side-sub-sec" data-anchor="c3-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c3-h2" class="side-sub-h" data-anchor="c3-h2">오해 ① &quot;r이 이렇게 높은데 우연일 리 없다&quot;</a></li>
+        <li><a href="#c3-h3" class="side-sub-h" data-anchor="c3-h3">오해 ② &quot;통제했으니 인과다&quot;</a></li>
+        <li><a href="#c3-h4" class="side-sub-h" data-anchor="c3-h4">오해 ③ &quot;시간 순서가 맞으니 인과다&quot;</a></li>
+        <li><a href="#c3-h5" class="side-sub-h" data-anchor="c3-h5">오해 ④ &quot;데이터를 더 모으면 해결된다&quot;</a></li>
+        <li><a href="#c3-h6" class="side-sub-h" data-anchor="c3-h6">인과를 말하려면 — 설계의 사다리</a></li>
+        <li><a href="#c3-h7" class="side-sub-h" data-anchor="c3-h7">이 개념을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c4">
+      <a href="#c4" data-concept="c4">
+        <span class="side-no">4</span>
+        <span class="side-title">단순 선형 회귀와 R²</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c4-def" class="side-sub-sec" data-anchor="c4-def">정의</a></li>
+        <li><a href="#c4-h1" class="side-sub-h" data-anchor="c4-h1">기울기가 해석의 중심이다</a></li>
+        <li><a href="#c4-h2" class="side-sub-h" data-anchor="c4-h2">R² — 설명된 변동의 비율</a></li>
+        <li><a href="#c4-intuition" class="side-sub-sec" data-anchor="c4-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c4-h3" class="side-sub-h" data-anchor="c4-h3">오해 ① &quot;R²가 낮으면 쓸모없는 모델이다&quot;</a></li>
+        <li><a href="#c4-h4" class="side-sub-h" data-anchor="c4-h4">오해 ② &quot;R²가 높으면 좋은 모델이다&quot;</a></li>
+        <li><a href="#c4-h5" class="side-sub-h" data-anchor="c4-h5">오해 ③ &quot;예측값을 데이터 범위 밖에도 쓸 수 있다&quot;</a></li>
+        <li><a href="#c4-h6" class="side-sub-h" data-anchor="c4-h6">오해 ④ &quot;회귀는 그냥 돌리면 된다&quot;</a></li>
+        <li><a href="#c4-h7" class="side-sub-h" data-anchor="c4-h7">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">관계의 정량화</h1>
+      <p class="week-meta">W04 · 7/24–7/25 · 개념 4개</p>
+      
+    </div>
+    
+<section class="concept" id="c1">
+  <h2 class="concept-title">카이제곱 검정</h2>
+  <p class="concept-en">Chi-square Test of Independence</p>
+  <p class="concept-q">범주형 변수 간 관련성은 어떻게 검정하는가?</p>
+  <div class="concept-meta">
+    <span>W04 · 개념 1</span><span>출처 W04-2 「범주형 데이터 관계 분석과 회귀분석」 Part 02~03 (p.9~18)</span>
+    <button type="button" class="focus-btn" data-focus-target="c1" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c1-oneliner"><h4>한 줄 정의</h4><p>카이제곱 검정은 두 범주형 변수가 서로 독립인지를 검정한다.</p></div>
+  <div class="sec sec-def" id="c1-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>가설</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>H₀</strong></td>
+<td>두 범주형 변수는 서로 <strong>독립</strong>이다</td>
+</tr>
+<tr>
+<td><strong>H₁</strong></td>
+<td>두 범주형 변수는 서로 <strong>관련이 있다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>&#39;독립&#39;은 한 변수가 어느 범주인지가 다른 변수의 분포와 상관없다는 뜻이다.</strong> 광고 유형과 구매 여부가 독립이라면, 광고 A를 봤든 B를 봤든 구매율은 비슷해야 한다. <a href="W02.html#c1">베이즈 정리 문서의 「독립과 종속」</a>에서 본 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B) = P(A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span>가 그대로 귀무가설이 된다.</p>
+<h3 id="c1-h1">먼저 범주형 변수를 알아본다</h3>
+<p><strong>숫자로 적혀 있어도 범주형일 수 있다.</strong> 재입원 여부를 0/1로 코딩했다고 연속형이 되는 건 아니다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>설명</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>명목형</strong></td>
+<td>순서가 없는 범주</td>
+<td>성별, 혈액형, 광고 유형, 진료과</td>
+</tr>
+<tr>
+<td><strong>순서형</strong></td>
+<td>순서가 있는 범주</td>
+<td>고객 등급, 만족도 등급, 위험 등급</td>
+</tr>
+<tr>
+<td><strong>이진형</strong></td>
+<td>두 개의 범주</td>
+<td>구매 여부, 질병 여부, 이탈 여부, 부도 여부</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>이진형은 특히 자주 나온다.</strong> 실무에서 결정하는 결과가 대부분 예/아니오이기 때문이다. 이진형 변수를 <strong>설명하는 쪽</strong>에 두면 카이제곱을, <strong>결과변수</strong>로 두면 <a href="W05.html#c2">로지스틱 회귀</a>를 쓴다.</p>
+<h3 id="c1-h2">관측빈도와 기대빈도</h3>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac><mspace width="2em"/><mi>O</mi><mo>:</mo><mtext>관측빈도</mtext><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><mo>:</mo><mtext>기대빈도</mtext></mrow><annotation encoding="application/x-tex">\chi^2 = \sum \frac{(O - E)^2}{E} \qquad O:\text{관측빈도},\ E:\text{기대빈도}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord hangul_fallback">관측빈도</span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">기대빈도</span></span></span></span></span></span></div>
+<p><strong>기대빈도 E는 &quot;두 변수가 아무 관련이 없다면 각 칸에 몇 개가 있어야 하는가&quot;다.</strong> 계산은 간단하다. <strong>행 합계 × 열 합계 ÷ 전체.</strong></p>
+<figure class="concept-diagram"><img src="images/chisq_observed_expected.svg" alt="관측빈도와 기대빈도의 차이를 칸마다 누적하면 χ² = 33.33이 된다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">관측빈도와 기대빈도의 차이를 칸마다 누적하면 χ² = 33.33이 된다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>χ²</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>작다</td>
+<td>관측빈도와 기대빈도가 비슷하다 — 독립 가정과 잘 맞는다</td>
+</tr>
+<tr>
+<td>크다</td>
+<td>관측과 기대의 차이가 크다 — 독립이라는 가정을 의심한다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>결국 카이제곱 검정은 실제 표가 &#39;두 변수가 상관없을 때의 표&#39;와 얼마나 다른지를 잰다.</strong></p>
+<h3 id="c1-h3">관련성의 세기 — Cramér&#39;s V</h3>
+<p>χ²은 표본이 커지면 같이 커져서 관련이 얼마나 강한지는 알려 주지 못한다. 그래서 <a href="W03.html#c4">효과크기</a>로 <strong>Cramér&#39;s V</strong>를 함께 본다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><msqrt><mfrac><msup><mi>χ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>×</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">V = \sqrt{\frac{\chi^2}{n \times \min(r-1,\ c-1)}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.04em;vertical-align:-1.1656em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8744em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4171em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.8344em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.08em" viewBox="0 0 400000 3240" preserveAspectRatio="xMinYMin slice"><path d="M473,2793
+c339.3,-1799.3,509.3,-2700,510,-2702 l0 -0
+c3.3,-7.3,9.3,-11,18,-11 H400000v40H1017.7
+s-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200
+c0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26
+s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,
+606zM1001 80h400000v40H1017.7z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1656em;"><span></span></span></span></span></span></span></span></span></span></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>통상적 해석</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>~ 0.1</td>
+<td>약함</td>
+</tr>
+<tr>
+<td>~ 0.3</td>
+<td>중간</td>
+</tr>
+<tr>
+<td>~ 0.5 이상</td>
+<td>강함</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>사회과학이나 행동 데이터에서는 V가 0.3만 넘어도 꽤 강한 관련으로 본다.</strong> 사람의 행동은 수많은 요인이 얽혀서 정해지기 때문이다.</p>
+</div>
+<div class="sec sec-intuition" id="c1-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c1-h4">오해 ① &quot;비율 차이가 크면 유의하다&quot;</h3>
+<p><strong>표본 크기에 따라서도 달라진다.</strong> 강의자료(p.12)의 두 표는 구매율이 똑같은데(광고 A 80%, B 40%) 결론이 다르다.</p>
+<figure class="concept-diagram"><img src="images/chisq_samplesize_v.svg" alt="같은 비율·같은 Cramér's V인데 표본 크기 때문에 p가 &lt;0.001과 0.068로 갈린다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">같은 비율·같은 Cramér's V인데 표본 크기 때문에 p가 &lt;0.001과 0.068로 갈린다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>표 A</th>
+<th>표 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n</td>
+<td>200</td>
+<td>20</td>
+</tr>
+<tr>
+<td>χ²</td>
+<td>33.33</td>
+<td>3.33</td>
+</tr>
+<tr>
+<td>p</td>
+<td><strong>&lt; 0.001</strong></td>
+<td><strong>0.068</strong></td>
+</tr>
+<tr>
+<td><strong>Cramér&#39;s V</strong></td>
+<td><strong>0.408</strong></td>
+<td><strong>0.408</strong></td>
+</tr>
+<tr>
+<td>판정</td>
+<td>유의</td>
+<td>유의하지 않음</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>관련의 세기는 완전히 같다(V = 0.408).</strong> 달라진 건 p-value뿐이다. 그래서 교차표에서는 <strong>빈도·비율·표본 크기를 함께</strong> 봐야 한다.</p>
+<h3 id="c1-h5">오해 ② &quot;p가 작으니 광고 A가 구매를 증가시켰다&quot;</h3>
+<p><strong>이렇게 말하면 안 된다</strong> (강의자료 p.17). 무작위 실험이 아닌 관찰 자료라면, <strong>광고 A를 본 고객과 B를 본 고객이 원래부터 다를 수 있다.</strong></p>
+<p><strong>p-value가 작다는 건 관련이 있다는 통계적 근거일 뿐, 한 변수가 다른 변수의 원인이라는 뜻은 아니다.</strong> → <a href="W04.html#c3">상관관계와 인과관계</a></p>
+<p>올바르게 말하면 이렇다. &quot;광고 유형과 구매 여부가 독립이라는 가정 하에서는 이런 구매 분포 차이가 나타날 가능성이 매우 낮다. 따라서 두 변수 사이에 통계적으로 유의한 관련성이 있다고 볼 수 있다.&quot;</p>
+<h3 id="c1-h6">오해 ③ &quot;유의하면 분석이 끝났다&quot;</h3>
+<p><strong>검정 결과가 나왔다고 판단이 끝난 건 아니다.</strong> 강의자료(p.18)는 유의하게 나와도 다음 다섯 가지를 확인하라고 한다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>어느 범주에서 차이가 큰가? 방향은?</strong></td>
+<td>χ²은 하나의 숫자로 뭉뚱그린다. 칸별 기여도나 표준화 잔차를 본다</td>
+</tr>
+<tr>
+<td><strong>비율 차이가 실무적으로 의미 있는가?</strong></td>
+<td>유의성은 실행의 근거가 아니다</td>
+</tr>
+<tr>
+<td><strong>표본이 너무 커서 작은 차이도 유의해진 것은 아닌가?</strong></td>
+<td>V를 함께 본다</td>
+</tr>
+<tr>
+<td><strong>특정 셀의 기대빈도가 너무 작지 않은가?</strong></td>
+<td>아래 오해 ④</td>
+</tr>
+<tr>
+<td><strong>인과로 해석해도 되는 설계인가?</strong></td>
+<td>오해 ②</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>χ²이 유의하다는 건 &quot;어딘가 다르다&quot;까지다.</strong> <a href="W03.html#c7">ANOVA가 &quot;적어도 하나는 다르다&quot;까지만 알려 주는 것</a>과 같아서, &quot;어느 칸인지&quot;는 따로 봐야 한다.</p>
+<h3 id="c1-h7">오해 ④ &quot;표만 있으면 언제나 카이제곱을 쓸 수 있다&quot;</h3>
+<p><strong>기대빈도가 작으면 카이제곱 근사가 맞지 않는다.</strong> 보통 이 기준을 쓴다.</p>
+<ul>
+<li><strong>모든 칸의 기대빈도가 5 이상</strong>이어야 안전하다</li>
+<li>2×2 표에서 기대빈도가 5 미만인 칸이 있으면 → <strong>Fisher의 정확검정(Fisher&#39;s exact test)</strong></li>
+<li>큰 표에서 기대빈도 5 미만인 칸이 20%를 넘으면 → 범주를 합치거나 정확검정</li>
+</ul>
+<p>위 표 B가 바로 이 경우다. 가장 작은 기대빈도가 <strong>4</strong>라서 카이제곱 근사를 믿기 어렵고, Fisher 정확검정을 쓰면 p = 0.170이 나온다.</p>
+<p><strong>관측값의 독립성도 전제다.</strong> 같은 사람을 두 번 센 표라면 카이제곱이 아니라 <strong>McNemar 검정</strong>을 쓴다. <a href="W03.html#c5">대응표본 t-test</a>를 범주형 데이터에 쓰는 셈이다.</p>
+<h3 id="c1-h8">오해 ⑤ &quot;V가 작으면 실무적으로도 의미가 없다&quot;</h3>
+<p><strong>꼭 그렇지 않다.</strong> V는 표 전체의 관련을 숫자 하나로 요약하기 때문에, <strong>특정 범주끼리 차이가 아무리 커도 묽어진다.</strong></p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#team" title="프로젝트 소개 보기">팀 발표 · 생성형 AI 이용 행태</a></p><p><strong>팀 프로젝트 실제 사례</strong> — <span class="link-plain">생성형 AI 이용 행태 분석</span>에서 이용 유형(요금제 × 목적)과 인구통계 변수를 교차한 <strong>6개 조합 모두 귀무가설이 기각</strong>됐다. 하지만 관련의 세기는 크게 달랐다. 가장 강한 것이 <strong>소득 × 업무 목적 V = 0.311</strong>, 가장 약한 것이 소득 × 유료 여부 V = 0.088이었다.</p>
+<p>여기서 눈여겨볼 건 <strong>교육수준 × 유료 여부(V = 0.149)</strong>다. V로는 &#39;약~중&#39; 수준인데, 실제 결제율은 <strong>고졸 4.3%, 대졸 이상 15.0%로 3배 넘게</strong> 차이 난다. <span class="link-plain">Q&amp;A 노트</span> B4의 답변이 정확하다. <strong>&quot;정책 판단은 V가 아니라 이 비율 차이를 보고 하는 것이 맞습니다.&quot;</strong></p>
+<p>하나 더 있다. <strong>V를 서로 비교한 것 자체가 발견이 됐다.</strong> 소득은 업무 활용과 강하게(0.311), 결제와는 거의 무관하게(0.088) 연결됐다. 그래서 &quot;결제와 업무 활용은 별개의 문턱이며, &#39;심화 활용&#39;이라는 한 지표로 묶으면 이 차이가 통째로 사라진다&quot;는 결론이 나왔다.</p>
+<p><strong>실무 교훈</strong> — V는 <strong>여러 관계가 얼마나 강한지 서로 비교할 때</strong> 가장 쓸모 있다. 하지만 <strong>결정은 원래 단위의 비율 차이를 보고</strong> 한다. 교차표의 실제 비율을 꼭 함께 보여 줘라.</p>
+</blockquote>
+<h3 id="c1-h9">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>카이제곱 검정이 적합한 질문</strong></p>
+<ul>
+<li><strong>두 변수가 모두 범주형</strong>이고, 서로 관련이 있는지 알고 싶을 때</li>
+<li>데이터가 <strong>빈도(개수)</strong> 형태로 정리될 수 있을 때</li>
+<li>각 관측값이 서로 <strong>독립</strong>이고, 한 사람이 한 칸에만 들어갈 때</li>
+<li>모든 칸의 <strong>기대빈도가 5 이상</strong>일 때</li>
+</ul>
+<p><strong>카이제곱 검정이 적합하지 않은 질문</strong></p>
+<ul>
+<li>한쪽이 <strong>연속형</strong>일 때 → 집단 비교면 <a href="W03.html#c5">t-test</a>·<a href="W03.html#c7">ANOVA</a>, 둘 다 연속형이면 <a href="W04.html#c2">상관분석</a></li>
+<li><strong>기대빈도가 작을 때</strong> → Fisher 정확검정</li>
+<li><strong>같은 대상을 두 번 측정</strong>한 표일 때 → McNemar 검정</li>
+<li><strong>다른 변수를 통제</strong>한 관련성을 보고 싶을 때 → <a href="W05.html#c2">로지스틱 회귀</a>. 카이제곱은 두 변수만 본다</li>
+<li><strong>예측</strong>이 목적일 때 → 로지스틱 회귀. 카이제곱은 관계 확인용이지 예측 모형이 아니다</li>
+<li><strong>인과</strong>를 주장하려 할 때 → 기법이 아니라 연구 설계로 따질 문제다</li>
+</ul>
+<p><strong>변수 유형이 방법을 정한다</strong> (강의 p.7)</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>X</th>
+<th>Y</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>범주형</td>
+<td>범주형</td>
+<td><strong>교차표 · 카이제곱</strong></td>
+</tr>
+<tr>
+<td>범주형</td>
+<td>연속형</td>
+<td><a href="W03.html#c5">t-test</a> · <a href="W03.html#c7">ANOVA</a></td>
+</tr>
+<tr>
+<td>연속형</td>
+<td>연속형</td>
+<td><a href="W04.html#c2">상관분석</a> · <a href="W04.html#c4">회귀</a></td>
+</tr>
+<tr>
+<td>연속형·범주형 혼합</td>
+<td>이진형</td>
+<td><a href="W05.html#c2">로지스틱 회귀</a></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<details class="sec sec-fold" id="c1-apply" data-sec="c1-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>두 변수</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>치료법과 치료 반응</td>
+<td>치료 A/B × 반응 유무</td>
+<td>치료법 선택이 환자 상태와 관련됐을 수 있음(적응증 편향)</td>
+</tr>
+<tr>
+<td>흡연과 질병 발생</td>
+<td>흡연 여부 × 질병 유무</td>
+<td>관찰 자료 — 나이·직업 등 제3변수</td>
+</tr>
+<tr>
+<td>고객 등급과 이탈</td>
+<td>등급 × 이탈 여부</td>
+<td>등급이 원인인지, 이탈 성향이 등급을 만든 것인지</td>
+</tr>
+<tr>
+<td>공정 라인과 불량</td>
+<td>라인 × 불량 여부</td>
+<td>라인별 생산 품목이 다르지 않은지</td>
+</tr>
+<tr>
+<td>병원 규모와 재입원</td>
+<td>규모 × 재입원 여부</td>
+<td>중증도 보정 필요 → 로지스틱 회귀로</td>
+</tr>
+<tr>
+<td>지역과 백신 접종 여부</td>
+<td>지역 × 접종 여부</td>
+<td>셀이 많아지면 기대빈도 확인</td>
+</tr>
+<tr>
+<td>A/B 테스트의 전환 여부</td>
+<td>버전 × 전환 여부</td>
+<td><strong>무작위 배정이면 인과 해석 가능</strong> — 설계가 다르다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>마지막 행을 눈여겨보자.</strong> 같은 카이제곱 검정이라도 <strong>무작위 실험이면 인과를 말할 수 있고, 관찰 자료면 말할 수 없다.</strong> 차이를 만드는 건 통계 기법이 아니라 데이터를 어떻게 모았느냐다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c1-script" data-sec="c1-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;광고 A를 본 사람의 구매율이 80%, B는 40%였습니다. 차이가 커 보이죠. 그런데 <strong>이게 진짜 차이인지 우연인지</strong>를 어떻게 알까요?</p>
+<p>방법은 이렇습니다. <strong>&#39;광고와 구매가 아무 상관 없다면 이 표가 어떻게 생겼어야 하나&#39;를 먼저 계산합니다.</strong> 전체 구매율이 60%였으니, 상관없다면 A에서도 B에서도 60%가 나왔어야겠죠. 그게 &#39;기대되는 표&#39;입니다.</p>
+<p>그다음 <strong>실제 표가 그 기대 표와 얼마나 다른지</strong>를 숫자 하나로 잽니다. 이게 카이제곱입니다. 멀수록 &#39;상관없다&#39;는 가정을 의심하게 되고요.</p>
+<p>두 가지만 조심하면 됩니다. 첫째, <strong>표본이 크면 작은 차이도 유의하게 나옵니다.</strong> 그래서 비율 차이를 꼭 같이 봅니다. 둘째, <strong>관련이 있다는 것과 원인이라는 건 다릅니다.</strong> 광고 A를 본 사람들이 원래 구매력이 높은 집단이었을 수도 있으니까요.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c1-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>카이제곱 검정의 H₀는 &quot;두 범주형 변수는 독립이다&quot;이다.</strong> 실제 표가 &#39;독립이라면 이랬어야 할 표&#39;와 얼마나 다른지 잰다.</li>
+<li><strong>기대빈도 E = 행 합계 × 열 합계 ÷ 전체.</strong> χ² = Σ(O−E)²/E로 칸마다 어긋난 정도를 더한다.</li>
+<li><strong>비율이 같아도 표본 크기에 따라 결론이 갈린다.</strong> 강의 사례에서 V = 0.408로 동일한 두 표의 p가 &lt;0.001과 0.068로 갈렸다.</li>
+<li><strong>χ²으로는 관련이 얼마나 강한지 알 수 없다.</strong> Cramér&#39;s V를 함께 보되, <strong>결정은 V가 아니라 원래 단위의 비율 차이를 보고</strong> 한다. V = 0.149인 관계에서도 결제율이 3배 차이 날 수 있다.</li>
+<li><strong>기대빈도가 5 미만인 칸이 있으면 Fisher 정확검정</strong>, 같은 대상을 두 번 잰 표라면 McNemar를 쓴다.</li>
+<li><strong>유의하다는 건 관련이 있다는 근거일 뿐 인과의 증명이 아니다.</strong> 인과를 말할 수 있느냐는 검정이 아니라 데이터를 어떻게 모았느냐(무작위 배정 여부)에 달려 있다.</li>
+<li><strong>의사결정 활용</strong> — 교차표 결과를 받으면 p-value보다 <strong>&quot;어느 칸에서 비율이 얼마나 벌어졌나&quot;</strong>를 먼저 보자. 실제로 손쓸 수 있는 건 표 전체가 아니라 특정 집단이다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c1-related" data-sec="c1-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W02.html#c1">조건부확률과 베이즈 정리</a> — 「독립과 종속」 절의 P(A|B) = P(A)가 그대로 이 검정의 귀무가설이다</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — 카이제곱의 효과크기가 Cramér&#39;s V. 표본이 크면 p는 반드시 작아진다</li>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — &quot;관련 있다 ≠ 원인이다&quot;의 근거</li>
+<li><a href="W04.html#c2">상관분석</a> — 두 변수가 모두 연속형일 때의 짝</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 이진형 결과를 다른 변수들을 통제해가며 설명·예측할 때. 카이제곱의 확장판</li>
+<li><a href="W03.html#c7">ANOVA와 F검정</a> — &quot;어딘가 다르다&quot;까지만 말하고 어디인지는 따로 봐야 하는 구조가 같다</li>
+<li><a href="W03.html#c5">t-test의 세 가지 유형</a> — 결과변수가 연속형일 때의 집단 비교</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W02.html#c1">조건부확률과 베이즈 정리</a> · <a href="W03.html#c4">효과크기와 실무적 중요성</a> · <a href="W04.html#c3">상관관계와 인과관계</a> · <a href="W05.html#c2">로지스틱 회귀</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c2">
+  <h2 class="concept-title">상관분석</h2>
+  <p class="concept-en">Correlation Analysis (Pearson's r)</p>
+  <p class="concept-q">두 연속형 변수가 함께 움직이는 방향과 강도를 어떻게 요약하는가? 왜 숫자보다 산점도가 먼저인가?</p>
+  <div class="concept-meta">
+    <span>W04 · 개념 2</span><span>출처 W04-2 「범주형 데이터 관계 분석과 회귀분석」 Part 04 (p.19~24)</span>
+    <button type="button" class="focus-btn" data-focus-target="c2" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c2-oneliner"><h4>한 줄 정의</h4><p>상관계수는 두 수치형 변수가 어느 방향으로, 얼마나 단단하게 함께 움직이는지를 숫자 하나로 나타낸 것이다.</p></div>
+  <div class="sec sec-def" id="c2-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>보통 <strong>피어슨 상관계수 r</strong>을 쓰고, 값은 항상 −1과 1 사이다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mtext>Cov</mtext><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>s</mi><mi>X</mi></msub><mo>×</mo><msub><mi>s</mi><mi>Y</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mtext> </mtext><msqrt><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{\text{Cov}(X, Y)}{s_X \times s_Y} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2}\ \sqrt{\sum (y_i - \bar{y})^2}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07847em;">X</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.22222em;">Y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Cov</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.557em;vertical-align:-1.13em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.175em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span><span class="mspace"> </span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose">)</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.13em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong>분자를 보면 원리가 보인다.</strong> 두 변수가 각자의 평균에서 <strong>같은 방향으로 벗어나는지</strong>를 잰다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>평균과 비교한 움직임</th>
+<th>편차의 곱</th>
+<th>r에 미치는 영향</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X와 Y가 모두 평균보다 큼</td>
+<td>양수</td>
+<td>양의 방향</td>
+</tr>
+<tr>
+<td>X와 Y가 모두 평균보다 작음</td>
+<td>양수</td>
+<td>양의 방향</td>
+</tr>
+<tr>
+<td>하나는 크고 하나는 작음</td>
+<td>음수</td>
+<td>음의 방향</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>계산은 네 단계다</strong> (강의자료 p.22). ① 각 값에서 평균을 뺀다 → ② X와 Y의 편차를 곱한다 → ③ 모두 더해 같이 움직이는 방향을 본다 → ④ 각 변수가 흩어진 정도로 나눠 −1~1 사이 값으로 맞춘다.</p>
+<p><strong>분모(표준편차의 곱)도 중요한 일을 한다.</strong> 이걸로 나누면 <strong>단위가 없어진다.</strong> 광고비를 원으로 재든 만원으로 재든 r은 같다. <a href="W03.html#c4">Cohen&#39;s d</a>가 표준편차로 나눠 단위를 없애는 것과 같은 원리다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>r 값</th>
+<th>해석</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>r &gt; 0</td>
+<td>양의 선형 관계</td>
+<td>광고비↑ 매출↑, 입원일수↑ 의료비↑</td>
+</tr>
+<tr>
+<td>r &lt; 0</td>
+<td>음의 선형 관계</td>
+<td>대기시간↑ 만족도↓, 가격↑ 수요량↓</td>
+</tr>
+<tr>
+<td>r ≈ 0</td>
+<td><strong>선형</strong> 관계가 약함</td>
+<td>U자형 등 비선형 관계는 r로 드러나지 않는다</td>
+</tr>
+<tr>
+<td>r = ±1</td>
+<td>완전한 선형 관계</td>
+<td>모든 점이 정확히 한 직선 위</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="c2-h1">상관계수보다 산점도가 먼저다</h3>
+<p><strong>숫자 하나로는 관계가 어떤 모양인지 알 수 없다.</strong> 강의자료(p.20)는 산점도로 네 가지를 확인하라고 한다. 관계가 있는가, 방향은 어느 쪽인가, <strong>직선에 가까운가 곡선에 가까운가</strong>, 이상치나 따로 떨어진 집단이 보이는가.</p>
+<p>왜 그래야 하는지는 유명한 예 하나만 보면 안다.</p>
+<figure class="concept-diagram"><img src="images/corr_anscombe.svg" alt="Anscombe의 4분할 — 평균·분산·상관계수·회귀식이 모두 같은데 모양은 전부 다르다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">Anscombe의 4분할 — 평균·분산·상관계수·회귀식이 모두 같은데 모양은 전부 다르다</figcaption></figure><p><strong>네 묶음 모두 x평균 9.0, y평균 7.50, r = 0.816, 회귀식 y = 3.00 + 0.500x로 완전히 동일하다.</strong> 그런데 r을 그대로 믿어도 되는 건 ①뿐이다. ②는 곡선이고, ③④는 점 하나 때문에 숫자가 그렇게 나온 것이다.</p>
+<p><em>(이 그림은 <a href="W01.html#c2">데이터 탐색과 분포</a>에서 다루는 W01-2 p.31~32의 Anscombe 사례와 같은 것이다.)</em></p>
+</div>
+<div class="sec sec-intuition" id="c2-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c2-h2">오해 ① &quot;r ≈ 0이면 두 변수는 아무 관계가 없다&quot;</h3>
+<p><strong>&quot;관계가 없다&quot;가 아니라 &quot;직선 관계가 약하다&quot;는 뜻이다.</strong> 완벽한 U자 곡선이어도 r은 0에 가깝게 나온다.</p>
+<figure class="concept-diagram"><img src="images/corr_traps.svg" alt="이상치 하나, 비선형 관계, 집단 섞임 — r이 거짓말하는 세 가지 방식" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">이상치 하나, 비선형 관계, 집단 섞임 — r이 거짓말하는 세 가지 방식</figcaption></figure><p>강의자료(p.24)에 나온 <strong>다섯 가지 함정</strong>을 그림의 세 사례와 함께 보자.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>함정</th>
+<th>무슨 일이 벌어지는가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 선형 관계만 요약한다</strong></td>
+<td>완벽한 U자 곡선에서 r = 0.014. 관계가 없는 게 아니라 직선이 아닐 뿐</td>
+</tr>
+<tr>
+<td><strong>② 이상치 하나가 r을 크게 바꾼다</strong></td>
+<td>점 40개의 r = 0.006인데, 극단값 하나를 더하니 <strong>0.680</strong></td>
+</tr>
+<tr>
+<td><strong>③ 상관은 인과가 아니다</strong></td>
+<td>→ <a href="W04.html#c3">상관관계와 인과관계</a></td>
+</tr>
+<tr>
+<td><strong>④ 표본이 크면 작은 r도 유의해진다</strong></td>
+<td>아래 오해 ③</td>
+</tr>
+<tr>
+<td><strong>⑤ 도메인 지식 없이 숫자만 보면 위험하다</strong></td>
+<td>집단 내 r이 −0.82인데 뭉치면 <strong>+0.83</strong>으로 부호가 뒤집힌다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>⑤가 특히 위험하다.</strong> 성격이 다른 집단을 나누지 않고 한데 섞으면 관계의 <strong>방향까지</strong> 뒤집힐 수 있다. 어느 쪽이 맞는지는 통계가 아니라, <strong>그 집단들을 나눠 보는 게 맞는지</strong> 현장 지식으로 판단한다.</p>
+<h3 id="c2-h3">오해 ② &quot;r = 0.5면 절반쯤 설명한다&quot;</h3>
+<p><strong>그렇지 않다.</strong> r을 설명력으로 읽으려면 <strong>제곱</strong>해야 한다. r = 0.5면 R² = 0.25로, <strong>전체 변동의 25%</strong>만 설명한다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>r</th>
+<th>R² (설명하는 변동 비율)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.3</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>49%</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>81%</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>r이 0.7은 돼야 겨우 절반쯤 설명한다.</strong> 이 관계는 <a href="W04.html#c4">단순 선형 회귀와 R²</a>에서 이어진다.</p>
+<p>또 <strong>r은 눈금 간격이 고르지 않다.</strong> r이 0.2에서 0.4로 오른 것과 0.7에서 0.9로 오른 것은 같은 크기의 변화가 아니다(R²로 보면 4%→16%, 49%→81%).</p>
+<h3 id="c2-h4">오해 ③ &quot;유의하면 강한 관계다&quot;</h3>
+<p>r도 유의한지 검정할 수 있다 (강의자료 p.24). <strong>H₀: ρ = 0, H₁: ρ ≠ 0</strong>이다(ρ는 모집단 상관계수).</p>
+<p>그런데 <strong>표본이 크면 아주 작은 r도 유의하게 나온다.</strong> n = 10,000이면 r = 0.02도 p &lt; 0.05다. R²로 치면 0.04%로, 사실상 아무것도 설명하지 못하는 관계다.</p>
+<p><strong>&quot;유의한가&quot;와 &quot;강한가&quot;는 다른 질문이다.</strong> 앞은 p로, 뒤는 r과 R²로 답한다. <a href="W03.html#c4">효과크기와 실무적 중요성</a>에서 본 것과 똑같다.</p>
+<h3 id="c2-h5">오해 ④ &quot;상관계수는 항상 피어슨이다&quot;</h3>
+<p>피어슨 r은 <strong>직선 관계</strong>만 재고 <strong>이상치에 쉽게 흔들린다.</strong> 상황에 따라 다른 방법이 더 맞을 수 있다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>무엇을 재는가</th>
+<th>언제</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>피어슨 r</strong></td>
+<td>선형 관계의 강도</td>
+<td>두 변수 모두 연속형, 분포가 극단적이지 않을 때</td>
+</tr>
+<tr>
+<td><strong>스피어만 ρ</strong></td>
+<td><strong>순위</strong>의 일치도 (단조 관계)</td>
+<td>이상치가 있거나, 순서형 변수이거나, 관계가 곡선이지만 단조일 때</td>
+</tr>
+<tr>
+<td><strong>켄달 τ</strong></td>
+<td>순위 쌍의 일치도</td>
+<td>표본이 작을 때, 동점이 많을 때</td>
+</tr>
+<tr>
+<td><a href="W04.html#c1"><strong>Cramér&#39;s V</strong></a></td>
+<td>범주형 변수 간 관련성</td>
+<td>두 변수 모두 범주형</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>순서형 척도(5점 만족도 등)에는 스피어만을 쓰는 편이 안전하다.</strong> 개별 프로젝트에서 순서형 종속변수에 <a href="W03.html#c5">Mann–Whitney U를 병행</a>한 것과 같은 판단이다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서는 상관계수를 <strong>결론이 아니라 원인을 찾는 도구</strong>로 썼다.</p>
+<p>통제하자 AI 활용 계수가 사라진 이유를 찾을 때, 디지털 성숙도(DMI)가 <strong>AI 활용과 r = 0.566, 정보화 효과와 r = 0.235</strong>로 <strong>양쪽 모두와 얽혀 있다</strong>는 게 근거가 됐다. &quot;빠뜨린 변수 때문에 계수가 부풀려졌다&quot;는 <a href="W05.html#c1">누락변수편향</a> 진단의 결정적인 증거가 바로 이 두 상관계수였다.</p>
+<p>상관행렬은 VIF와 함께 <strong><a href="W05.html#c1">다중공선성</a>을 점검</strong>하는 데도 썼다. 설명변수끼리 상관이 너무 높으면 각 변수의 몫을 나눌 수 없기 때문이다.</p>
+<p><strong>실무 교훈</strong> — 상관계수는 &quot;X와 Y가 관련 있다&quot;고 말할 때보다, <strong>어떤 변수가 어떤 변수와 얽혀 있는지 지도처럼 훑어보고 다음 분석을 설계할 때</strong> 더 쓸모 있다. r 하나로 결론을 내리면 위험하지만, 여러 r을 한꺼번에 보면 많은 걸 알 수 있다.</p>
+</blockquote>
+<h3 id="c2-h6">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>상관분석이 적합한 질문</strong></p>
+<ul>
+<li><strong>두 변수가 모두 연속형</strong>이고, 함께 움직이는 <strong>방향과 강도</strong>를 알고 싶을 때</li>
+<li>여러 변수 사이의 관계를 <strong>한눈에 훑어 다음 분석을 설계</strong>할 때 (상관행렬)</li>
+<li><strong>단위가 서로 다른 관계들을 비교</strong>할 때 — r에는 단위가 없다</li>
+<li>회귀에 넣기 전 <strong>설명변수끼리 얼마나 겹치는지</strong> 점검할 때 → <a href="W05.html#c1">다중공선성</a></li>
+</ul>
+<p><strong>상관분석이 적합하지 않은 질문</strong></p>
+<ul>
+<li><strong>&quot;얼마나 변하는가&quot;를 원래 단위로</strong> 알고 싶을 때 → <a href="W04.html#c4">단순 선형 회귀</a>. r은 &quot;광고비 1억을 더 쓰면 매출이 얼마 오르는가&quot;에 답하지 못한다</li>
+<li><strong>예측</strong>이 목적일 때 → 회귀. r은 예측식을 주지 않는다</li>
+<li><strong>한쪽이 범주형</strong>일 때 → <a href="W03.html#c5">t-test·ANOVA</a>, 둘 다 범주형이면 <a href="W04.html#c1">카이제곱</a></li>
+<li><strong>제3의 변수를 통제하고</strong> 두 변수 관계만 따로 보고 싶을 때 → <a href="W05.html#c1">다중 회귀</a> 또는 편상관</li>
+<li><strong>인과</strong>를 주장하려 할 때 → <a href="W04.html#c3">상관관계와 인과관계</a></li>
+<li><strong>관계가 비선형</strong>이거나 이상치가 많을 때 → 스피어만 ρ, 또는 변환 후 재계산</li>
+</ul>
+<p><strong>이 순서를 지킨다.</strong> ① <strong>산점도부터</strong> 그린다 → ② 모양·이상치·집단을 확인한다 → ③ 맞는 상관계수를 고른다 → ④ r과 R²를 함께 보고한다 → ⑤ 인과로 해석하지 않는다.</p>
+</div>
+<details class="sec sec-fold" id="c2-apply" data-sec="c2-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>두 변수</th>
+<th>r을 볼 때 주의할 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>광고비와 매출</td>
+<td>광고비 × 매출액</td>
+<td>성수기가 둘 다 끌어올린다 — 제3변수</td>
+</tr>
+<tr>
+<td>대기시간과 만족도</td>
+<td>대기시간 × 만족도 점수</td>
+<td>음의 r 예상. 일정 시간 넘으면 급락하는 비선형일 수 있음</td>
+</tr>
+<tr>
+<td>입원일수와 의료비</td>
+<td>입원일수 × 총 진료비</td>
+<td>r이 매우 높아 회귀에 함께 넣으면 다중공선성</td>
+</tr>
+<tr>
+<td>근속연수와 연봉</td>
+<td>근속 × 연봉</td>
+<td>직급이 뒤에 있다 — 집단을 나눠 보면 달라질 수 있음</td>
+</tr>
+<tr>
+<td>검사 수치와 중증도</td>
+<td>바이오마커 × 중증도 등급</td>
+<td>등급은 순서형 → <strong>스피어만</strong></td>
+</tr>
+<tr>
+<td>앱 사용시간과 구매액</td>
+<td>사용시간 × 구매액</td>
+<td>극소수 헤비유저가 r을 만들 수 있음 — 이상치 확인</td>
+</tr>
+<tr>
+<td>지역 소득과 흡연율</td>
+<td>지역 평균소득 × 흡연율</td>
+<td><strong>생태학적 오류</strong> — 지역 단위 관계를 개인에게 적용 금지</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>마지막 행을 눈여겨보자.</strong> 지역·부서·병원처럼 묶어서 계산한 상관은 대개 개인 단위보다 훨씬 크게 나온다. 집단 안에서 사람마다 다른 부분이 평균에 묻히기 때문이다. <strong>묶은 데이터로 구한 r을 개인 이야기로 옮겨 말하지 않는다.</strong></p>
+</div>
+</details>
+<details class="sec sec-fold" id="c2-script" data-sec="c2-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;광고비와 매출이 얼마나 같이 움직이는지 보고 싶다면 <strong>상관계수</strong>를 씁니다. −1에서 1 사이 값이고, 1에 가까울수록 &#39;광고비가 많은 달은 매출도 많았다&#39;는 뜻이죠.</p>
+<p>그런데 이 숫자 하나만 보면 크게 헷갈릴 수 있습니다. <strong>평균도 같고 상관계수도 똑같은데 실제 데이터 모양은 전혀 다른 경우</strong>가 있거든요. 어떤 건 진짜 직선 관계고, 어떤 건 이상한 점 하나가 숫자를 만들어낸 거고요. <strong>그래서 계산하기 전에 산점도부터 그립니다.</strong></p>
+<p>두 가지만 더 기억하시면 됩니다. <strong>상관계수 0.5는 &#39;절반&#39;이 아니라 &#39;25%&#39;입니다.</strong> 제곱해야 설명력이 나오거든요. 그리고 <strong>같이 움직인다는 것과 원인이라는 건 전혀 다른 얘기</strong>입니다.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c2-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>r은 두 연속형 변수의 직선 관계를 −1~1로 요약한다.</strong> 표준편차로 나눠서 단위가 없어지니, 척도가 다른 관계끼리도 비교할 수 있다.</li>
+<li><strong>계산하기 전에 산점도부터 그린다.</strong> Anscombe의 4분할은 평균·분산·r·회귀식이 다 같은데 모양은 완전히 다르다.</li>
+<li><strong>r ≈ 0은 &quot;관계 없음&quot;이 아니라 &quot;직선 관계가 약함&quot;이다.</strong> 완벽한 U자 곡선이어도 r은 0에 가깝다.</li>
+<li><strong>r은 이상치에 쉽게 흔들리고, 집단을 섞으면 부호까지 뒤집힐 수 있다.</strong> 점 하나로 0.006이 0.680이 되고, 집단마다 −0.82였던 관계가 합치면 +0.83이 된다.</li>
+<li><strong>r = 0.5는 25%를 설명한다는 뜻이다.</strong> 설명력으로 읽으려면 제곱한다. 표본이 크면 r = 0.02도 유의하게 나오니 p와 r을 따로 본다.</li>
+<li><strong>의사결정 활용</strong> — 상관계수만 보고 &quot;두 변수가 관련 있다&quot;로 보고를 끝내지 말자. 상관계수는 <strong>어떤 변수가 어떤 변수와 얽혀 있는지 훑어보는 용도</strong>로 쓰고, 그걸 보고 다음 분석(회귀, 통제, 집단 나누기)을 설계하자. &quot;얼마나 투입하면 얼마가 오르나&quot;는 회귀로 답한다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c2-related" data-sec="c2-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — 함께 움직인다는 것과 원인이라는 것의 차이. 이 문서의 다섯 함정 중 세 번째를 통째로 다룬다</li>
+<li><a href="W04.html#c4">단순 선형 회귀와 R²</a> — r을 제곱하면 R²가 된다. &quot;얼마나 변하는가&quot;에 답하는 다음 단계</li>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — 상관행렬은 설명변수 간 중복을 점검하는 도구. 제3변수를 통제한 관계를 보려면 여기로</li>
+<li><a href="W04.html#c1">카이제곱 검정</a> — 두 변수가 모두 범주형일 때의 짝. Cramér&#39;s V가 r에 대응한다</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — &quot;유의한가&quot;와 &quot;강한가&quot;를 구분하는 논리가 여기서도 그대로 적용된다</li>
+<li><a href="W02.html#c4">왜도와 첨도</a> — 분포가 치우쳤거나 이상치가 있으면 피어슨 r이 왜곡된다</li>
+<li><a href="W01.html#c2">데이터 탐색과 분포</a> — Anscombe의 4분할이 처음 등장하는 곳</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W04.html#c3">상관관계와 인과관계</a> · <a href="W04.html#c4">단순 선형 회귀와 R²</a> · <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W03.html#c4">효과크기와 실무적 중요성</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c3">
+  <h2 class="concept-title">상관관계와 인과관계</h2>
+  <p class="concept-en">Correlation vs Causation</p>
+  <p class="concept-q">함께 움직인다는 것과 원인이라는 것은 어떻게 다른가?</p>
+  <div class="concept-meta">
+    <span>W04 · 개념 3</span><span>출처 W04-2 「범주형 데이터 관계 분석과 회귀분석」 Part 05 (p.25~28)</span>
+    <button type="button" class="focus-btn" data-focus-target="c3" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c3-oneliner"><h4>한 줄 정의</h4><p>상관관계는 두 변수가 함께 움직인다는 뜻이다. 한 변수가 다른 변수를 변화시킨다는 뜻이 아니다.</p></div>
+  <div class="sec sec-def" id="c3-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>강의자료(p.26)는 상관이 있어도 인과라고 할 수 없는 대표적인 이유 네 가지를 든다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>이유</th>
+<th>핵심</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 제3의 변수</strong></td>
+<td>숨은 변수 Z가 X와 Y 모두에 영향을 줄 수 있다</td>
+</tr>
+<tr>
+<td><strong>② 역인과</strong></td>
+<td>X → Y가 아니라 Y → X일 수 있다</td>
+</tr>
+<tr>
+<td><strong>③ 선택편향</strong></td>
+<td>관찰된 데이터 자체가 특정 집단에 치우쳐 있을 수 있다</td>
+</tr>
+<tr>
+<td><strong>④ 시간 순서의 부재</strong></td>
+<td>원인은 결과보다 먼저 발생해야 한다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>상관계수가 같아도 그 뒤에 숨은 구조는 전혀 다를 수 있고, 데이터만 봐서는 어느 쪽인지 구별하기 어려운 경우가 많다.</strong></p>
+<figure class="concept-diagram"><img src="images/causal_four_structures.svg" alt="X와 Y의 상관 하나로는 네 구조 중 무엇인지 구별할 수 없다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">X와 Y의 상관 하나로는 네 구조 중 무엇인지 구별할 수 없다</figcaption></figure><h3 id="c3-h1">강의자료의 네 사례</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>구조</th>
+<th>사례</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>제3의 변수</strong></td>
+<td>병원 방문 횟수와 의료비가 양의 상관 → 실제로는 <strong>건강 상태 악화</strong>가 둘 다 증가시켰을 수 있다</td>
+</tr>
+<tr>
+<td><strong>역인과</strong></td>
+<td>광고비와 매출이 양의 상관 → 광고가 매출을 높였을 수도, <strong>매출 높은 제품에 광고비를 더 배정</strong>했을 수도</td>
+</tr>
+<tr>
+<td><strong>선택편향</strong></td>
+<td>온라인 강의를 끝까지 들은 학생의 만족도가 높다 → 완주한 학생은 <strong>원래 동기가 강했고, 중도 탈락자는 데이터에 없다</strong></td>
+</tr>
+<tr>
+<td><strong>시간 순서</strong></td>
+<td>&quot;AI 도입이 생산성을 높였다&quot;고 하려면 <strong>도입 시점이 향상보다 먼저</strong>였는지 확인해야 한다. 같은 해에 둘 다 높다는 사실만으로는 부족하다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>인과관계를 말하려면 시간 순서, 제3의 변수, 선택편향, 연구 설계, 현장 지식을 함께 따져 봐야 한다</strong> (강의자료 p.28).</p>
+</div>
+<div class="sec sec-intuition" id="c3-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c3-h2">오해 ① &quot;r이 이렇게 높은데 우연일 리 없다&quot;</h3>
+<p><strong>우연이 아니라고 해서 인과인 건 아니다.</strong> 제3의 변수 하나가 아주 강한 상관을 만들어 내기도 한다.</p>
+<p>X와 Y 사이에 <strong>직접적인 인과가 전혀 없는</strong> 데이터를 만들어 보면 확인할 수 있다. 숨은 등급 Z가 X와 Y를 각각 끌어올리게만 하고, X가 Y에 영향을 주는 경로는 넣지 않았다.</p>
+<figure class="concept-diagram"><img src="images/causal_confounding.svg" alt="직접 인과가 없는데 전체 r = 0.905, Z 등급별로 나누면 r ≈ 0" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">직접 인과가 없는데 전체 r = 0.905, Z 등급별로 나누면 r ≈ 0</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>r</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>전부 뭉쳐서 보면</td>
+<td><strong>0.905</strong></td>
+</tr>
+<tr>
+<td>Z = 0등급 안에서</td>
+<td>+0.068</td>
+</tr>
+<tr>
+<td>Z = 1등급 안에서</td>
+<td>+0.007</td>
+</tr>
+<tr>
+<td>Z = 2등급 안에서</td>
+<td>+0.167</td>
+</tr>
+<tr>
+<td>Z = 3등급 안에서</td>
+<td>−0.070</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>r = 0.905는 X와 Y가 서로 관련 있어서가 아니라 둘 다 Z를 따라 움직여서 나온 값이었다.</strong> Z로 집단을 나눠 보거나 회귀에서 Z를 통제하면 관계가 사라진다.</p>
+<p><strong>문제는 Z를 알고 있느냐다.</strong> 측정하지 못한 Z는 통제할 수도 없다. 관찰 자료만으로는 인과를 말할 수 없는 근본적인 이유가 이것이다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용 분석</span>가 바로 이 경우였다. AI 활용과 업무 프로세스 개선 인식의 단순 차이는 <strong>+0.198(p &lt; .001)</strong> 로 뚜렷했지만, <strong>디지털 성숙도(DMI)를 통제하자 −0.011(p = .509)로 사라졌다.</strong></p>
+<p>DMI는 AI 활용과 <strong>r = 0.566</strong>, 정보화 효과와 <strong>r = 0.235</strong>로 양쪽에 걸쳐 있었다. 위 시뮬레이션의 Z와 같은 역할을 한 것이다.</p>
+<p><strong>&quot;AI를 쓰는 기업이 효과를 본다&quot;가 아니라 &quot;디지털 기반이 넓은 기업이 AI도 쓰고 효과도 높게 느낀다&quot;</strong>는 것이었다. → <a href="W05.html#c1">다중 회귀와 다중공선성</a>의 누락변수편향 절 참조.</p>
+</blockquote>
+<h3 id="c3-h3">오해 ② &quot;통제했으니 인과다&quot;</h3>
+<p><strong>통제로 덜어 낼 수 있는 건 측정한 변수의 영향뿐이다.</strong> 측정하지 못한 변수, 거꾸로 된 인과, 선택편향은 그대로 남는다.</p>
+<p>위 프로젝트에서 DMI를 통제해 &quot;AI 활용의 효과가 없다&quot;까지는 말할 수 있어도, <strong>&quot;디지털 성숙도가 성과를 높인다&quot;는 인과는 여전히 말할 수 없다.</strong> DMI가 높은 기업은 애초에 자금·인력·경영진 관심이 다를 수 있기 때문이다.</p>
+<p><strong>통제 변수를 늘린다고 이 문제가 완전히 사라지지는 않는다.</strong> 잘못 통제하면 오히려 더 나빠지기도 한다. 원인과 결과 사이에 끼어 있는 변수(예: 성별 → 직급 → 급여에서 직급)를 통제하면 진짜 효과까지 지워 버린다.</p>
+<h3 id="c3-h4">오해 ③ &quot;시간 순서가 맞으니 인과다&quot;</h3>
+<p><strong>원인이 먼저 일어나야 하는 건 맞지만, 그것만으로는 부족하다.</strong> 원인이 결과보다 먼저였더라도 그사이에 다른 일이 함께 일어났을 수 있다.</p>
+<p><a href="W03.html#c6">전후 비교의 함정</a>에서 본 분해가 그대로 적용된다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>관찰된 변화</mtext><mo>=</mo><mtext>개입효과</mtext><mo>+</mo><mtext>시간의 영향</mtext><mo>+</mo><mtext>외부요인의 영향</mtext><mo>+</mo><mtext>우연한 변동</mtext></mrow><annotation encoding="application/x-tex">\text{관찰된 변화} = \text{개입효과} + \text{시간의 영향} + \text{외부요인의 영향} + \text{우연한 변동}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">관찰된</span><span class="mord"> </span><span class="mord hangul_fallback">변화</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord hangul_fallback">개입효과</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord hangul_fallback">시간의</span><span class="mord"> </span><span class="mord hangul_fallback">영향</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord hangul_fallback">외부요인의</span><span class="mord"> </span><span class="mord hangul_fallback">영향</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">우연한</span><span class="mord"> </span><span class="mord hangul_fallback">변동</span></span></span></span></span></span></div>
+<p><strong>전후 비교는 &quot;원인이 먼저&quot;라는 조건 하나만 갖췄을 뿐, 나머지 조건은 여전히 따져 봐야 한다.</strong></p>
+<h3 id="c3-h5">오해 ④ &quot;데이터를 더 모으면 해결된다&quot;</h3>
+<p><strong>표본을 아무리 늘려도 구조적인 문제는 해결되지 않는다.</strong> n을 100배로 늘리면 r은 더 정밀하게 추정되지만, 그 r이 제3의 변수 때문에 생긴 거라면 <strong>틀린 값을 더 정밀하게</strong> 얻을 뿐이다.</p>
+<p>오히려 표본이 크면 <a href="W04.html#c2">작은 상관도 유의하게 나와서</a> 인과로 잘못 읽고 싶어진다.</p>
+<p><strong>답은 데이터의 양이 아니라 데이터를 어떻게 모았느냐에 있다.</strong></p>
+<h3 id="c3-h6">인과를 말하려면 — 설계의 사다리</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>수준</th>
+<th>방법</th>
+<th>무엇을 해결하는가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>가장 강함</strong></td>
+<td><strong>무작위 대조 실험(RCT) · A/B 테스트</strong></td>
+<td>배정이 무작위면 제3의 변수가 두 집단에 균등히 섞여 <strong>관측하지 못한 것까지</strong> 통제된다</td>
+</tr>
+<tr>
+<td>강함</td>
+<td><strong>자연실험 · 이중차분(DiD)</strong></td>
+<td>외부 충격으로 처치가 갈린 상황을 이용. → <a href="W03.html#c6">전후 비교</a></td>
+</tr>
+<tr>
+<td>중간</td>
+<td><strong>패널 데이터 · 시차 분석</strong></td>
+<td>시간 순서를 확보하고, 개인의 고정된 특성을 걷어낸다</td>
+</tr>
+<tr>
+<td>약함</td>
+<td><strong>다중 회귀로 통제</strong></td>
+<td><strong>관측한</strong> 변수만. → <a href="W05.html#c1">다중 회귀</a></td>
+</tr>
+<tr>
+<td>가장 약함</td>
+<td><strong>단순 상관 · 교차표</strong></td>
+<td>관련성만 확인. → <a href="W04.html#c2">상관분석</a> · <a href="W04.html#c1">카이제곱</a></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>무작위 배정이 특별한 건 &quot;우리가 모르는 변수까지&quot; 고르게 섞어 주기 때문이다.</strong> 통제 변수를 아무리 많이 넣어도 이건 따라 할 수 없다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#team" title="프로젝트 소개 보기">팀 발표 · 생성형 AI 이용 행태</a></p><p><strong>팀 프로젝트 실제 사례</strong> — <span class="link-plain">생성형 AI 이용 행태 분석</span>의 Q&amp;A에 이 논리가 두 번 나온다.</p>
+<p><strong>A1 — 인과라고 말하지 않겠다고 분명히 밝혔다.</strong> &quot;교육수준이 높은 사람이 결제를 더 한다는 관측이지, 교육이 결제를 유발한다는 근거는 아닙니다.&quot; 근거는 <strong>교육 × 연령 V = 0.455, 소득 × 연령 V = 0.408</strong>이었다. 세 요인이 서로 강하게 얽혀 있어서 하나씩 떼어 효과를 볼 수 없다는 것이다.</p>
+<p><strong>A2 — 집단을 나눠 제3의 변수를 덜어 내고, 그 결과를 있는 그대로 보고했다.</strong> 취업 여부 × 소득의 V가 <strong>0.859</strong>로 사실상 같은 변수라는 걸 확인하고, <strong>모두 일하고 있는 취업자 940명 안에서만 다시 검정</strong>했다. 소득과 업무 목적의 관련은 <strong>V가 0.311에서 0.146으로 약해졌지만 사라지지는 않았다.</strong></p>
+<p><strong>실무 교훈</strong> — 집단을 나누거나 통제한 뒤에도 <strong>관계가 남는지, 얼마나 줄어드는지</strong>를 보고해야 정직한 분석이다. &quot;약해졌지만 남았다&quot;는 &quot;인과다&quot;도 &quot;가짜였다&quot;도 아니고, 데이터로 말할 수 있는 딱 그만큼이다.</p>
+</blockquote>
+<h3 id="c3-h7">이 개념을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>인과를 주장해도 되는 때</strong></p>
+<ul>
+<li><strong>무작위 배정</strong>이 있었을 때 — A/B 테스트, RCT. 이때는 같은 <a href="W04.html#c1">카이제곱</a>·<a href="W03.html#c5">t-test</a> 결과라도 인과로 읽을 수 있다</li>
+<li>자연실험·이중차분처럼 <strong>처치 배정이 결과와 무관한 이유로</strong> 정해졌을 때</li>
+<li>메커니즘이 확립되어 있고, 시간 순서·용량 반응 관계 등 <strong>여러 종류의 증거가 한 방향을 가리킬</strong> 때</li>
+</ul>
+<p><strong>인과를 주장하면 안 되는 때 (사실상 대부분의 관찰 자료)</strong></p>
+<ul>
+<li>참가자가 <strong>스스로 선택</strong>했을 때 (도입한 기업, 수강한 학생, 가입한 고객)</li>
+<li>결과가 좋은 쪽에 <strong>자원이 더 들어갔을</strong> 가능성이 있을 때 → 거꾸로 된 인과</li>
+<li>두 번째 측정에서 <strong>누가 빠졌는지</strong> 확인하지 못했을 때 → <a href="W02.html#c5">선택편향</a></li>
+<li>통제 변수를 넣었지만 <strong>측정하지 못한 요인</strong>이 남아 있을 때 (늘 그렇다)</li>
+</ul>
+<p><strong>보고서에 쓸 표현을 미리 정해 두면 실수를 줄일 수 있다</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>쓰지 말 것</th>
+<th>대신 쓸 것</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A가 B를 <strong>높였다 / 개선했다</strong></td>
+<td>A와 B 사이에 <strong>관련이 있다 / 함께 나타난다</strong></td>
+</tr>
+<tr>
+<td>A의 <strong>효과</strong>는</td>
+<td>A와 연결된 <strong>차이</strong>는</td>
+</tr>
+<tr>
+<td>A를 도입하면 B가 <strong>오른다</strong></td>
+<td>A를 도입한 곳에서 B가 <strong>더 높게 관찰된다</strong></td>
+</tr>
+<tr>
+<td><strong>때문에</strong></td>
+<td><strong>와 함께</strong>, <strong>인 집단에서</strong></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<details class="sec sec-fold" id="c3-apply" data-sec="c3-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>관찰된 상관</th>
+<th>가장 의심스러운 구조</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>병원 방문 횟수 ↑ 의료비 ↑</td>
+<td>제3의 변수 — 건강 상태</td>
+<td>중증도를 층화하거나 통제</td>
+</tr>
+<tr>
+<td>광고비 ↑ 매출 ↑</td>
+<td>역인과 — 잘 팔리는 제품에 예산 배정</td>
+<td>광고비 결정 시점과 방식 확인, A/B 테스트</td>
+</tr>
+<tr>
+<td>강의 완주자의 만족도 ↑</td>
+<td>선택편향 — 중도 탈락자가 없다</td>
+<td>탈락자 포함 분석(ITT)</td>
+</tr>
+<tr>
+<td>AI 도입 기업의 생산성 ↑</td>
+<td>제3의 변수 + 역인과</td>
+<td>도입 <strong>시점</strong> 확인, 도입 전 추세 비교</td>
+</tr>
+<tr>
+<td>헬스케어 앱 사용자의 건강 지표 ↑</td>
+<td>자기선택 — 건강한 사람이 앱을 쓴다</td>
+<td>대기자 명단 대조군</td>
+</tr>
+<tr>
+<td>아이스크림 판매 ↑ 익사 사고 ↑</td>
+<td>제3의 변수 — 기온</td>
+<td>계절을 층화</td>
+</tr>
+<tr>
+<td>재입원율 높은 병원의 평가 ↓</td>
+<td>제3의 변수 — 환자 중증도(case mix)</td>
+<td>중증도 보정 후 비교</td>
+</tr>
+<tr>
+<td>상관 높은 두 시계열</td>
+<td>공통 추세 — 둘 다 시간에 따라 증가</td>
+<td>차분 후 재계산, 허위 상관 점검</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</details>
+<details class="sec sec-fold" id="c3-script" data-sec="c3-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;병원에 자주 가는 사람일수록 의료비가 많이 나옵니다. 그럼 <strong>병원에 덜 가면 의료비가 줄어들까요?</strong> 아니죠. 애초에 몸이 아프니까 자주 가고 돈도 많이 드는 겁니다. <strong>&#39;건강 악화&#39;라는 숨은 원인이 둘 다 만들어낸</strong> 거예요.</p>
+<p>이게 상관과 인과의 차이입니다. 두 숫자가 같이 움직인다는 사실 하나로는 <strong>네 가지 가능성</strong>이 남습니다. 진짜 A가 B를 만들었거나, 숨은 제3의 요인이 둘 다 만들었거나, 방향이 반대거나, 데이터에 남은 사람들이 애초에 특이하거나.</p>
+<p><strong>이 넷은 데이터만 봐서는 구별이 안 됩니다.</strong> 구별하려면 통계 기법이 아니라 <strong>데이터를 어떻게 모았는지</strong>를 봐야 해요. 무작위로 나눠서 실험했다면 인과를 말할 수 있고, 그냥 관찰한 자료라면 &#39;관련이 있다&#39;까지가 정직한 표현입니다.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c3-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>같은 상관계수가 나오는 경우는 적어도 넷이다.</strong> 직접 인과, 제3의 변수, 거꾸로 된 인과, 선택편향. 데이터만으로는 구별되지 않는다.</li>
+<li><strong>제3의 변수 하나가 아주 강한 상관을 만들기도 한다.</strong> 직접 인과가 전혀 없는 시뮬레이션에서 전체 r = 0.905였는데, Z로 집단을 나누니 r ≈ 0이었다.</li>
+<li><strong>통제로 덜어 낼 수 있는 건 측정한 변수뿐이다.</strong> 측정하지 못한 Z는 통제할 수 없고, 잘못 통제하면 진짜 효과까지 지워진다.</li>
+<li><strong>원인이 먼저 일어났다는 것만으로는 부족하다.</strong> 전후 비교는 네 조건 중 하나만 갖춘 상태다.</li>
+<li><strong>표본을 늘려도 구조적인 문제는 해결되지 않는다.</strong> 틀린 값을 더 정밀하게 얻을 뿐이다. 답은 데이터의 양이 아니라 <strong>데이터를 어떻게 모았느냐</strong>에 있다.</li>
+<li><strong>무작위 배정이 특별한 건 &quot;우리가 모르는 변수까지&quot; 고르게 섞어 주기 때문이다.</strong> 통제 변수를 아무리 넣어도 이건 따라 할 수 없다.</li>
+<li><strong>의사결정 활용</strong> — &quot;A를 하면 B가 좋아진다&quot;는 보고를 받으면 세 가지를 물어보자. <strong>&quot;누구에게 A를 했는지 어떻게 정했습니까? 좋아진 쪽에 원래 다른 장점이 있지는 않았습니까? 안 한 쪽은 같은 기간에 어떻게 됐습니까?&quot;</strong> 답이 없다면 아직은 실행 근거가 아니라 가설이다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c3-related" data-sec="c3-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W04.html#c2">상관분석</a> — 다섯 함정 중 세 번째를 이 문서가 통째로 이어받는다</li>
+<li><a href="W03.html#c6">전후 비교의 함정과 개입효과</a> — 시간 순서 조건만 충족한 상태. 대조군과 이중차분이 나머지를 채운다</li>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — &quot;통제 ≠ 인과 증명&quot;의 본거지. 누락변수편향의 실사례가 여기 있다</li>
+<li><a href="W02.html#c5">표본추출과 표본편향</a> — 선택편향의 뿌리. 누가 데이터에 남았는가</li>
+<li><a href="W04.html#c1">카이제곱 검정</a> — 관련성의 근거이지 인과의 증명이 아니라는 경고가 그대로 적용된다</li>
+<li><a href="W04.html#c4">단순 선형 회귀와 R²</a> — 회귀식의 기울기도 인과가 아니다</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 오즈비 역시 관련성의 표현이다</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W04.html#c2">상관분석</a> · <a href="W03.html#c6">전후 비교의 함정과 개입효과</a> · <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W02.html#c5">표본추출과 표본편향</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c4">
+  <h2 class="concept-title">단순 선형 회귀와 R²</h2>
+  <p class="concept-en">Simple Linear Regression and R-squared</p>
+  <p class="concept-q">한 변수로 다른 변수를 얼마나 설명·예측할 수 있는가? R²가 낮으면 실패인가?</p>
+  <div class="concept-meta">
+    <span>W04 · 개념 4</span><span>출처 W04-2 「범주형 데이터 관계 분석과 회귀분석」 Part 06~07 · 실습④ (p.29~36, 42~43)</span>
+    <button type="button" class="focus-btn" data-focus-target="c4" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c4-oneliner"><h4>한 줄 정의</h4><p>단순 선형 회귀는 X가 1단위 늘 때 Y가 평균적으로 얼마나 변하는지를 직선 하나로 나타낸다.</p></div>
+  <div class="sec sec-def" id="c4-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p><a href="W04.html#c2">상관분석</a>이 관계를 숫자 하나로 요약했다면, 회귀는 그 관계의 크기를 식으로 보여 준다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>X</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">Y = \beta_0 + \beta_1 X + \varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기호</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Y</strong></td>
+<td>결과변수 (종속변수)</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>설명변수 (독립변수)</td>
+</tr>
+<tr>
+<td><strong>β₀</strong></td>
+<td>절편 — X가 0일 때의 Y 예측값</td>
+</tr>
+<tr>
+<td><strong>β₁</strong></td>
+<td>회귀계수(기울기) — <strong>X 1단위 증가 시 Y의 평균 변화</strong></td>
+</tr>
+<tr>
+<td><strong>ε</strong></td>
+<td>오차 — 모델이 설명하지 못하는 부분</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>회귀는 이 질문에 답한다. &quot;X가 1단위 늘면 Y는 평균적으로 얼마나 변하는가?&quot;</strong></p>
+<ul>
+<li>광고비가 1백만원 증가할 때 매출은 평균 얼마나 증가하는가?</li>
+<li>대기시간이 1분 증가할 때 만족도는 평균 얼마나 변하는가?</li>
+<li>입원일수가 1일 증가할 때 의료비는 평균 얼마나 증가하는가?</li>
+</ul>
+<p><strong>오차 ε가 있다고 분석이 실패한 건 아니다.</strong> 매출은 광고비만으로 정해지지 않는다. 제품 품질, 브랜드, 경기, 경쟁사, 계절도 다 영향을 준다. 회귀는 설명하지 못한 부분을 숨기지 않고 ε로 남겨 둔다.</p>
+<figure class="concept-diagram"><img src="images/reg_simple_anatomy.svg" alt="회귀선에서 β₀·β₁·ε를 각각 어떻게 읽는가" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">회귀선에서 β₀·β₁·ε를 각각 어떻게 읽는가</figcaption></figure><h3 id="c4-h1">기울기가 해석의 중심이다</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>회귀식 (강의자료 예시)</th>
+<th>해석</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>매출 = 50 + 3 × 광고비 (백만원)</td>
+<td>광고비 1백만원 증가 시 매출 평균 3백만원 증가 경향</td>
+</tr>
+<tr>
+<td>만족도 = 4.8 − 0.03 × 대기시간 (분)</td>
+<td>대기 1분 증가 시 만족도 평균 0.03점 하락 — <strong>10분이면 0.3점</strong></td>
+</tr>
+<tr>
+<td>의료비 = 120 + 35 × 입원일수 (만원)</td>
+<td>입원 1일 증가 시 의료비 평균 35만원 증가 경향</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>실무에서는 1단위보다 10분, 10일처럼 와닿는 단위로 바꿔 읽는 게 낫다</strong> (강의자료 p.32).</p>
+<p><strong>절편은 조심해서 읽는다.</strong> X = 0이 현실에서 말이 될 때만 해석한다. &quot;혈압 = 65 + 0.8 × 나이&quot;에서 절편 65는 <strong>0세의 혈압</strong>인데, 성인만 조사한 데이터라면 범위 밖이니 <strong>해석하지 않는다.</strong></p>
+<p><strong>계수가 유의한지 검정하기</strong> — H₀: β₁ = 0 (직선 관계 없음), H₁: β₁ ≠ 0. p가 작으면 직선 관계가 있다고 볼 근거가 된다. <strong>하지만 관찰 자료라면 &quot;X가 Y의 원인이다&quot;라고 말할 수는 없다.</strong> → <a href="W04.html#c3">상관관계와 인과관계</a></p>
+<h3 id="c4-h2">R² — 설명된 변동의 비율</h3>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mfrac><mtext>회귀모형이 설명한 변동</mtext><mrow><mi>Y</mi><mtext>의 전체 변동</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">R^2 = \frac{\text{회귀모형이 설명한 변동}}{Y\text{의 전체 변동}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord text"><span class="mord hangul_fallback">의</span><span class="mord"> </span><span class="mord hangul_fallback">전체</span><span class="mord"> </span><span class="mord hangul_fallback">변동</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord hangul_fallback">회귀모형이</span><span class="mord"> </span><span class="mord hangul_fallback">설명한</span><span class="mord"> </span><span class="mord hangul_fallback">변동</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong><a href="W04.html#c2">상관계수 r을 제곱한 값</a>과 같다</strong> (단순회귀에서). r = −0.638이면 R² = 0.407이다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례 (강의자료)</th>
+<th>R²</th>
+<th>해석</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>광고비와 매출</td>
+<td>0.72</td>
+<td>매출 변동의 72%를 설명 — 여전히 28%는 설명되지 않음</td>
+</tr>
+<tr>
+<td>대기시간과 만족도</td>
+<td>0.18</td>
+<td>낮아 보이지만, 만족도는 친절도·진료 결과·환경 등의 영향을 받으므로 <strong>하나의 변수로 18%면 실무적으로 의미 있을 수 있다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>R²가 낮다고 무조건 쓸모없는 분석은 아니다.</strong> 사람의 행동, 치료 결과, 고객 만족도처럼 여러 요인이 얽힌 현상은 변수 하나로 R²를 높게 얻기 어렵다.</p>
+</div>
+<div class="sec sec-intuition" id="c4-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c4-h3">오해 ① &quot;R²가 낮으면 쓸모없는 모델이다&quot;</h3>
+<p><strong>R²는 기울기가 얼마나 큰지가 아니라, 점들이 회귀선 주위에 얼마나 모여 있는지를 잰다.</strong> 기울기는 거의 같은데 R²만 크게 다를 수 있다.</p>
+<figure class="concept-diagram"><img src="images/reg_r2_meaning.svg" alt="기울기는 사실상 같은데 R²가 0.674 · 0.447 · 0.170으로 갈리는 세 데이터" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">기울기는 사실상 같은데 R²가 0.674 · 0.447 · 0.170으로 갈리는 세 데이터</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>R²</th>
+<th>기울기</th>
+<th>10분당</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>설명력 높음</td>
+<td>0.674</td>
+<td>−0.0394</td>
+<td>−0.39점</td>
+</tr>
+<tr>
+<td>강의 실습 수준</td>
+<td>0.447</td>
+<td>−0.0452</td>
+<td>−0.45점</td>
+</tr>
+<tr>
+<td>설명력 낮음</td>
+<td>0.170</td>
+<td>−0.0363</td>
+<td>−0.36점</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>세 경우 모두 &quot;대기시간을 10분 줄이면 만족도가 0.4점쯤 오른다&quot;는 같은 실행 근거를 준다.</strong> 다른 건 <strong>한 사람 한 사람을 얼마나 정확히 예측하느냐</strong>다.</p>
+<p><strong>그러니 목적을 보고 판단한다.</strong> 결정에 필요한 게 <strong>기울기</strong>라면 R²가 낮아도 쓸 수 있고, <strong>한 사람씩 예측</strong>하는 게 목적이라면 R²가 아주 중요하다. 이 구분은 W06 「<a href="W06.html#c1">설명과 예측</a>」에서 본격적으로 다룬다.</p>
+<h3 id="c4-h4">오해 ② &quot;R²가 높으면 좋은 모델이다&quot;</h3>
+<p>강의자료(p.36)에 나온 네 가지 오해를 그대로 옮기면 이렇다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>흔한 오해</th>
+<th>올바른 이해</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R²가 높으면 무조건 좋은 모델</td>
+<td><strong>이상치 하나로 높아질 수 있고</strong>, 비선형 관계를 억지로 맞췄을 수도 있다</td>
+</tr>
+<tr>
+<td>R²가 낮으면 쓸모없는 모델</td>
+<td>방향성과 크기가 의사결정에 중요하면 낮은 R²도 의미 있다</td>
+</tr>
+<tr>
+<td>R²는 인과관계를 의미한다</td>
+<td>X가 Y를 잘 <strong>설명</strong>한다는 뜻이지 <strong>원인</strong>이라는 뜻이 아니다</td>
+</tr>
+<tr>
+<td>R²는 예측 정확도를 보장한다</td>
+<td>설명 목적과 예측 목적은 다르다 — 예측에는 <strong>새 데이터</strong> 성능이 중요</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>첫 줄은 <a href="W04.html#c2">Anscombe의 4분할</a>과 같은 이야기다.</strong> 네 데이터의 R²까지 똑같았지만, 그중 셋은 회귀선을 믿으면 안 되는 데이터였다.</p>
+<h3 id="c4-h5">오해 ③ &quot;예측값을 데이터 범위 밖에도 쓸 수 있다&quot;</h3>
+<p><strong>데이터 범위 밖으로 넓혀 예측하면(외삽, extrapolation) 위험하다.</strong> 회귀식은 <strong>관측한 X 범위 안에서만</strong> 확인된 관계다.</p>
+<p>대기시간이 2~40분인 데이터로 만든 &quot;만족도 = 5.04 − 0.0424 × 대기시간&quot;에 대기시간 150분을 넣으면 만족도 −1.3점이 나온다. <strong>5점 척도에는 있을 수 없는 값이다.</strong></p>
+<ul>
+<li>관계가 그 범위 밖에서도 <strong>선형</strong>이라는 보장이 없다</li>
+<li>절편을 조심해서 읽으라는 것도 같은 이유다. X = 0이 데이터 범위 밖이면 그 예측값은 근거가 없다</li>
+</ul>
+<h3 id="c4-h6">오해 ④ &quot;회귀는 그냥 돌리면 된다&quot;</h3>
+<p>회귀에도 전제가 있고, 전제가 맞지 않으면 계수나 p-value가 틀어진다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>가정</th>
+<th>확인 방법</th>
+<th>어길 때</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>선형성</strong></td>
+<td>산점도, 잔차 그림</td>
+<td>곡선인데 직선을 그으면 기울기가 무의미</td>
+</tr>
+<tr>
+<td><strong>잔차의 독립성</strong></td>
+<td>시계열이면 순서대로 잔차 확인</td>
+<td>시계열·군집 데이터에서 p-value가 과대</td>
+</tr>
+<tr>
+<td><strong>등분산성</strong></td>
+<td>잔차 vs 예측값 그림 (깔때기 모양?)</td>
+<td>표준오차가 틀려 신뢰구간이 어긋남</td>
+</tr>
+<tr>
+<td><strong>잔차의 정규성</strong></td>
+<td>Q-Q plot</td>
+<td>표본이 크면 <a href="W02.html#c7">CLT</a>로 완화</td>
+</tr>
+<tr>
+<td><strong>영향점 없음</strong></td>
+<td>산점도, Cook&#39;s distance</td>
+<td>점 하나가 기울기를 바꾼다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>가장 쓸모 있는 습관은 회귀를 돌린 뒤 잔차를 그려 보는 것이다.</strong> 잔차에 어떤 무늬가 보이면 모형이 뭔가를 놓쳤다는 뜻이다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서는 <strong>단순회귀에서 다중회귀로 넘어가는 과정에서 결론이 나왔다.</strong></p>
+<p>단순 비교(AI 활용 → 정보화 효과)에서 계수는 <strong>+0.198, p &lt; .001</strong> 로 뚜렷했다. 여기서 멈췄다면 &quot;AI가 성과를 높인다&quot;가 결론이었을 것이다. 하지만 기업 규모·업종·투자비중·전담인력·디지털 성숙도를 차례로 넣자 계수가 <strong>−0.011(p = .509)로 사라졌다.</strong></p>
+<p><strong>단순회귀의 기울기에는 다른 요인들의 영향이 전부 섞여 있다.</strong> 그래서 <a href="W05.html#c1">다중회귀</a>로 넘어가야 하고, 다중회귀 계수에는 &quot;다른 조건이 같을 때&quot;라는 말이 붙는다.</p>
+<p><strong>실무 교훈</strong> — 단순회귀의 계수를 보고 &quot;이 변수에 투자하자&quot;고 결정하기 전에, <strong>그 변수와 같이 움직이는 다른 요인이 무엇인지</strong> 먼저 적어 보라. 그 목록을 다음 모형에 통제변수로 넣는다.</p>
+</blockquote>
+<h3 id="c4-h7">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>단순 선형 회귀가 적합한 질문</strong></p>
+<ul>
+<li><strong>결과변수가 연속형</strong>이고, 설명변수 하나와의 관계를 <strong>원래 단위로 나타내고</strong> 싶을 때</li>
+<li>&quot;X를 1단위(또는 10단위) 바꾸면 Y가 얼마나 달라지는가&quot;라는 <strong>실행 가능한 문장</strong>이 필요할 때</li>
+<li>관계의 <strong>방향·크기·설명력</strong>을 한 번에 보고해야 할 때</li>
+<li>데이터 범위 안에서 <strong>예측값</strong>을 구하고 싶을 때</li>
+</ul>
+<p><strong>단순 선형 회귀가 적합하지 않은 질문</strong></p>
+<ul>
+<li><strong>다른 요인을 통제하고</strong> 관계만 따로 보고 싶을 때 → <a href="W05.html#c1">다중 회귀</a>. 단순회귀 계수에는 다른 요인의 영향이 섞여 있다</li>
+<li><strong>결과변수가 0/1 이진형</strong>일 때 → <a href="W05.html#c2">로지스틱 회귀</a></li>
+<li><strong>관계의 존재와 강도만</strong> 알면 될 때 → <a href="W04.html#c2">상관분석</a></li>
+<li><strong>집단 간 평균 차이</strong>가 궁금할 때 → <a href="W03.html#c5">t-test</a>·<a href="W03.html#c7">ANOVA</a></li>
+<li>관계가 <strong>곡선</strong>이거나 이상치 몇 개에 좌우될 때 → 로그 등으로 변환한 뒤 다시 적합하거나 비선형 모형을 쓴다</li>
+<li><strong>인과</strong>를 주장하려 할 때 → 기울기는 인과의 크기가 아니다</li>
+<li><strong>예측 성능</strong>을 평가해야 할 때 → R²가 아니라 새 데이터에서의 <a href="W05.html#c4">RMSE·MAE</a></li>
+</ul>
+<p><strong>분석 순서</strong> (강의자료 p.30) — <strong>산점도 → 전체 방향 확인 → 가장 잘 지나가는 직선 → 기울기·절편 해석 → 설명력 평가.</strong> 늘 산점도부터다.</p>
+</div>
+<details class="sec sec-fold" id="c4-apply" data-sec="c4-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>회귀식이 답하는 것</th>
+<th>주의점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>광고비와 매출</td>
+<td>광고비 1백만원당 매출 증가액</td>
+<td>성수기·프로모션이 섞여 있다 → 다중회귀로</td>
+</tr>
+<tr>
+<td>대기시간과 만족도</td>
+<td>대기 10분 단축의 만족도 효과</td>
+<td>R²가 낮아도 운영 개선 근거로는 충분할 수 있음</td>
+</tr>
+<tr>
+<td>입원일수와 의료비</td>
+<td>재원 1일당 비용</td>
+<td>중증도가 둘 다 끌어올린다</td>
+</tr>
+<tr>
+<td>기온과 전력 사용량</td>
+<td>1℃당 사용량 증가</td>
+<td>냉난방 때문에 <strong>U자형</strong> — 선형 가정 위반</td>
+</tr>
+<tr>
+<td>근속연수와 연봉</td>
+<td>1년당 연봉 상승분</td>
+<td>직급 승진이 계단식이라 비선형일 수 있음</td>
+</tr>
+<tr>
+<td>페이지 로딩 시간과 이탈률</td>
+<td>1초당 이탈률 증가</td>
+<td>임계값 효과 — 3초 넘으면 급증</td>
+</tr>
+<tr>
+<td>투입 예산과 지원 건수</td>
+<td>예산 1억당 처리 건수</td>
+<td>관측 범위 밖 외삽 금지</td>
+</tr>
+</tbody></table>
+</div>
+<p>회귀가 실무에서 쓸모 있는 건 <strong>바로 결정에 쓸 수 있는 문장</strong>을 만들어 주기 때문이다. &quot;대기시간을 10분 줄이면 만족도가 0.42점 오른다&quot;는 예산 회의에서 바로 쓸 수 있지만, &quot;r = −0.64&quot;로는 할 수 있는 게 없다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c4-script" data-sec="c4-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;상관계수는 &#39;대기시간과 만족도가 반대로 움직인다&#39;까지만 알려줍니다. 그런데 회의에서 필요한 건 그게 아니죠. <strong>&#39;그래서 대기시간을 얼마나 줄이면 만족도가 얼마나 오르나&#39;</strong>입니다.</p>
+<p>회귀분석이 그 답을 줍니다. 점들 사이로 가장 잘 지나가는 직선을 긋고, <strong>그 직선의 기울기</strong>를 읽는 거예요. 우리 데이터에서는 <strong>대기 1분당 0.042점</strong>, 그러니까 <strong>10분 줄이면 약 0.4점</strong> 오릅니다. 이건 바로 예산에 붙일 수 있는 숫자죠.</p>
+<p>두 가지만 조심하면 됩니다. 첫째, <strong>R²가 40%라는 건 나머지 60%는 다른 이유라는 뜻</strong>입니다. 대기시간만 고치면 만족도가 다 해결된다는 게 아니에요. 둘째, <strong>관찰한 자료라서 &#39;대기시간 때문에 만족도가 낮다&#39;고 단정할 수는 없습니다.</strong> 바쁜 시간대에 대기도 길고 서비스도 정신없었을 수 있으니까요.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c4-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>회귀는 상관보다 한 걸음 더 나아가 &#39;얼마나&#39;에 답한다.</strong> Y = β₀ + β₁X + ε에서 <strong>β₁을 중심으로 해석</strong>하고, 1단위보다 10분·10일처럼 와닿는 단위로 바꿔 읽는다.</li>
+<li><strong>절편은 X = 0이 현실에서 말이 될 때만 해석한다.</strong> 데이터 범위 밖을 예측하는 것(외삽)도 웬만하면 하지 않는다.</li>
+<li><strong>R² = 설명된 변동 ÷ 전체 변동</strong>이고, 단순회귀에서는 <strong>r을 제곱한 값</strong>이다.</li>
+<li><strong>R²는 기울기가 아니라 점들이 회귀선 주위에 얼마나 모여 있는지를 잰다.</strong> 기울기가 같아도 R²는 0.17에서 0.67까지 달라질 수 있다.</li>
+<li><strong>R²가 낮아도 쓸모 있을 수 있다.</strong> 결정에 필요한 게 기울기라면 R²가 낮아도 근거가 되고, 한 사람씩 예측하는 게 목적이라면 R²가 아주 중요하다.</li>
+<li><strong>단순회귀 계수에는 다른 요인이 섞여 있다.</strong> 개별 프로젝트에서 +0.198이던 계수가 통제 후 −0.011로 사라진 것이 그 증거다.</li>
+<li><strong>의사결정 활용</strong> — 회귀 결과를 받으면 계수를 <strong>회의에서 바로 쓸 수 있는 한 문장</strong>으로 바꾸자. &quot;대기시간을 10분 줄이면 만족도가 0.42점 오른다&quot;처럼. 그다음엔 이 변수와 같이 움직이는 다른 요인을 적어 보자. 그 목록이 다음 모형에 넣을 통제변수다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c4-related" data-sec="c4-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W04.html#c2">상관분석</a> — r을 제곱하면 R². 관계의 존재에서 크기로 넘어가는 지점</li>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — 설명변수를 여럿 넣어 &quot;다른 조건이 같을 때&quot;를 만드는 다음 단계</li>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — 회귀식의 기울기도 인과계수가 아니다</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 결과변수가 이진형일 때의 대응 기법</li>
+<li><a href="W05.html#c4">회귀·예측 성능 지표</a> — 예측이 목적이면 R²가 아니라 RMSE·MAE로 평가한다</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — 계수가 유의해도 크기가 작으면 실행 근거가 되지 않는다</li>
+<li><a href="W02.html#c4">왜도와 첨도</a> — 로그변환이 필요한지 판단하는 근거</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W04.html#c2">상관분석</a> · <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W04.html#c3">상관관계와 인과관계</a> · <a href="W05.html#c4">회귀·예측 성능 지표</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

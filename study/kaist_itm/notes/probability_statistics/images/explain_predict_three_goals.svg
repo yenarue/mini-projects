@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 582" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="582" fill="#fcfcfb"/>
+<text x="450.0" y="32.0" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">목적이 다르면 거의 모든 것이 달라진다</text>
+<text x="450.0" y="54.0" text-anchor="middle" font-size="13" fill="#52514e">Galit Shmueli, To Explain or to Predict? (2010) — 같은 데이터·같은 기법이라도 목적이 갈리면 선택이 갈린다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">분석을 시작하기 전에 "내 목적은 셋 중 무엇인가"를 먼저 정한다</text>
+<rect x="148" y="92.0" width="744" height="34" rx="7" fill="#f0efec" opacity="0.5"/>
+<text x="272.0" y="110.0" text-anchor="middle" font-size="13.5" fill="#184f95" font-weight="700">설명 (Explanatory)</text>
+<text x="272.0" y="126.0" text-anchor="middle" font-size="11" fill="#52514e">"왜 그런가"</text>
+<text x="520.0" y="110.0" text-anchor="middle" font-size="13.5" fill="#a23b2d" font-weight="700">예측 (Predictive)</text>
+<text x="520.0" y="126.0" text-anchor="middle" font-size="11" fill="#52514e">"무엇이 일어날까"</text>
+<text x="768.0" y="110.0" text-anchor="middle" font-size="13.5" fill="#2f7d52" font-weight="700">기술 (Descriptive)</text>
+<text x="768.0" y="126.0" text-anchor="middle" font-size="11" fill="#52514e">"지금 어떤 상태인가"</text>
+<rect x="148" y="136.0" width="744" height="78" fill="#f0efec" opacity="0.38"/>
+<text x="134" y="170.0" text-anchor="end" font-size="12" fill="#0b0b0b" font-weight="700">무엇을 묻는가</text>
+<text x="162" y="162.0" text-anchor="start" font-size="11" fill="#184f95" font-weight="600">이론·가설이 데이터와 맞는가</text>
+<text x="162" y="181.0" text-anchor="start" font-size="11" fill="#52514e">· X가 Y에 영향을 주는가</text>
+<text x="410" y="162.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="600">새 관측의 Y를 맞힐 수 있는가</text>
+<text x="410" y="181.0" text-anchor="start" font-size="11" fill="#52514e">· 누가 그럴 것인가</text>
+<text x="658" y="162.0" text-anchor="start" font-size="11" fill="#2f7d52" font-weight="600">데이터가 어떻게 생겼는가</text>
+<text x="658" y="181.0" text-anchor="start" font-size="11" fill="#52514e">· 현황을 요약·표현한다</text>
+<line x1="148" y1="214.0" x2="892" y2="214.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="134" y="254.0" text-anchor="end" font-size="12" fill="#0b0b0b" font-weight="700">변수를 고르는 기준</text>
+<text x="162" y="246.0" text-anchor="start" font-size="11" fill="#184f95" font-weight="600">인과적 역할 — 이론이 지목한 변수</text>
+<text x="162" y="265.0" text-anchor="start" font-size="11" fill="#52514e">· 교란변수는 반드시 통제</text>
+<text x="410" y="246.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="600">예측 시점에 구할 수 있는가</text>
+<text x="410" y="265.0" text-anchor="start" font-size="11" fill="#52514e">· 상관만 있어도 쓴다</text>
+<text x="658" y="246.0" text-anchor="start" font-size="11" fill="#2f7d52" font-weight="600">관심 있는 속성</text>
+<text x="658" y="265.0" text-anchor="start" font-size="11" fill="#52514e">· 해석 가능한 요약 축</text>
+<line x1="148" y1="298.0" x2="892" y2="298.0" stroke="#e6e4df" stroke-width="1"/>
+<rect x="148" y="304.0" width="744" height="78" fill="#f0efec" opacity="0.38"/>
+<text x="134" y="338.0" text-anchor="end" font-size="12" fill="#0b0b0b" font-weight="700">모형을 고르는 기준</text>
+<text x="162" y="330.0" text-anchor="start" font-size="11" fill="#184f95" font-weight="600">계수를 해석할 수 있는가</text>
+<text x="162" y="349.0" text-anchor="start" font-size="11" fill="#52514e">· 단순·투명한 구조</text>
+<text x="410" y="330.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="600">검증 성능이 좋은가</text>
+<text x="410" y="349.0" text-anchor="start" font-size="11" fill="#52514e">· 블랙박스도 허용</text>
+<text x="658" y="330.0" text-anchor="start" font-size="11" fill="#2f7d52" font-weight="600">구조를 잘 드러내는가</text>
+<text x="658" y="349.0" text-anchor="start" font-size="11" fill="#52514e">· 시각화 친화적</text>
+<line x1="148" y1="382.0" x2="892" y2="382.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="134" y="422.0" text-anchor="end" font-size="12" fill="#0b0b0b" font-weight="700">무엇으로 평가하는가</text>
+<text x="162" y="414.0" text-anchor="start" font-size="11" fill="#184f95" font-weight="600">계수·신뢰구간·p-value</text>
+<text x="162" y="433.0" text-anchor="start" font-size="11" fill="#52514e">· R²·수정 R²·잔차 진단</text>
+<text x="410" y="414.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="600">검증 RMSE·MAE·AUC</text>
+<text x="410" y="433.0" text-anchor="start" font-size="11" fill="#52514e">· 기준선 대비 개선폭</text>
+<text x="658" y="414.0" text-anchor="start" font-size="11" fill="#2f7d52" font-weight="600">기술통계·분포·교차표</text>
+<text x="658" y="433.0" text-anchor="start" font-size="11" fill="#52514e">· 신뢰구간(추정 정밀도)</text>
+<line x1="148" y1="466.0" x2="892" y2="466.0" stroke="#e6e4df" stroke-width="1"/>
+<rect x="148" y="472.0" width="744" height="78" fill="#f0efec" opacity="0.38"/>
+<text x="134" y="506.0" text-anchor="end" font-size="12" fill="#0b0b0b" font-weight="700">과적합을 대하는 태도</text>
+<text x="162" y="498.0" text-anchor="start" font-size="11" fill="#184f95" font-weight="600">이론에 없는 변수는 넣지 않는다</text>
+<text x="162" y="517.0" text-anchor="start" font-size="11" fill="#52514e">· 단순성이 미덕</text>
+<text x="410" y="498.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="600">학습/검증 분리로 잡아낸다</text>
+<text x="410" y="517.0" text-anchor="start" font-size="11" fill="#52514e">· 복잡해도 성능이 답</text>
+<text x="658" y="498.0" text-anchor="start" font-size="11" fill="#2f7d52" font-weight="600">해당 없음 — 추론 대상이 아님</text>
+<text x="658" y="517.0" text-anchor="start" font-size="11" fill="#52514e">· 표본 대표성이 관건</text>
+<line x1="148" y1="550.0" x2="892" y2="550.0" stroke="#e6e4df" stroke-width="1"/>
+<line x1="396" y1="92.0" x2="396" y2="550.0" stroke="#e6e4df" stroke-width="1"/>
+<line x1="644" y1="92.0" x2="644" y2="550.0" stroke="#e6e4df" stroke-width="1"/>
+<rect x="60" y="566.0" width="780" height="52" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="588.0" text-anchor="middle" font-size="12.5" fill="#0b0b0b" font-weight="700">"같은 모델이라도 어떤 질문을 던지느냐에 따라 통계적 도구가 되기도 하고 AI/ML 도구가 되기도 한다"</text>
+<text x="450" y="607.0" text-anchor="middle" font-size="11" fill="#898781">— 강의자료 W05-2 p.46</text>
+</svg>

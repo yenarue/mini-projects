@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="900" height="320" fill="#fcfcfb"/>
+
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">전통적 신뢰구간 vs Bootstrap — 어디서 다시 뽑는가</text>
+  <text x="450" y="54" text-anchor="middle" font-size="13" fill="#52514e">전통: 공식으로 계산(정규 가정) · Bootstrap: 재표집으로 시뮬레이션(가정 불필요)</text>
+
+  <!-- Row 1: traditional -->
+  <g>
+    <text x="60" y="118" font-size="14" font-weight="700" fill="#1c5cab">전통적 CI</text>
+    <text x="60" y="136" font-size="11" fill="#898781">t-분포 기반</text>
+
+    <rect x="160" y="92" width="140" height="52" rx="8" fill="#e7eefa" stroke="#1c5cab" stroke-width="1.4"/>
+    <text x="230" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">모집단</text>
+    <text x="230" y="133" text-anchor="middle" font-size="10.5" fill="#52514e">직접 관찰 불가</text>
+
+    <text x="322" y="123" text-anchor="middle" font-size="20" fill="#898781">→</text>
+    <text x="322" y="140" text-anchor="middle" font-size="10" fill="#52514e">추출 1회</text>
+
+    <rect x="346" y="92" width="120" height="52" rx="8" fill="#ffffff" stroke="#d7d5cf" stroke-width="1.4"/>
+    <text x="406" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">표본</text>
+    <text x="406" y="133" text-anchor="middle" font-size="10.5" fill="#52514e">x̄, s</text>
+
+    <text x="488" y="123" text-anchor="middle" font-size="20" fill="#898781">→</text>
+    <text x="488" y="140" text-anchor="middle" font-size="10" fill="#52514e">공식</text>
+
+    <rect x="512" y="92" width="180" height="52" rx="8" fill="#eef4f0" stroke="#2f7d52" stroke-width="1.4"/>
+    <text x="602" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">x̄ ± t*·SE</text>
+    <text x="602" y="132" text-anchor="middle" font-size="10.5" fill="#52514e">평균 CI (정규 가정)</text>
+
+    <text x="790" y="123" text-anchor="middle" font-size="11" fill="#a23b2d">평균에 특화</text>
+  </g>
+
+  <line x1="60" y1="168" x2="840" y2="168" stroke="#e4e2dd" stroke-width="1"/>
+
+  <!-- Row 2: bootstrap -->
+  <g>
+    <text x="60" y="234" font-size="14" font-weight="700" fill="#2f7d52">Bootstrap</text>
+    <text x="60" y="252" font-size="11" fill="#898781">재표집 기반</text>
+
+    <rect x="160" y="208" width="140" height="52" rx="8" fill="#ffffff" stroke="#d7d5cf" stroke-width="1.4"/>
+    <text x="230" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">표본</text>
+    <text x="230" y="249" text-anchor="middle" font-size="10.5" fill="#52514e">'작은 모집단'처럼</text>
+
+    <text x="322" y="239" text-anchor="middle" font-size="20" fill="#898781">→</text>
+    <text x="322" y="256" text-anchor="middle" font-size="10" fill="#a23b2d">복원추출 ×1,000</text>
+
+    <rect x="346" y="208" width="120" height="52" rx="8" fill="#e7eefa" stroke="#1c5cab" stroke-width="1.4"/>
+    <text x="406" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0b">재표본들</text>
+    <text x="406" y="249" text-anchor="middle" font-size="10.5" fill="#52514e">1,000개 통계량</text>
+
+    <text x="488" y="239" text-anchor="middle" font-size="20" fill="#898781">→</text>
+    <text x="488" y="256" text-anchor="middle" font-size="10" fill="#52514e">분위수</text>
+
+    <rect x="512" y="208" width="180" height="52" rx="8" fill="#eef4f0" stroke="#2f7d52" stroke-width="1.4"/>
+    <text x="602" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b0b0b">[2.5%, 97.5%] 분위수</text>
+    <text x="602" y="248" text-anchor="middle" font-size="10.5" fill="#52514e">어떤 통계량이든 CI</text>
+
+    <text x="790" y="239" text-anchor="middle" font-size="11" fill="#2f7d52">중앙값·비율·AUC도</text>
+  </g>
+
+  <text x="450" y="300" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">단, 표본 자체가 편향돼 있으면 Bootstrap도 똑같이 편향된다 — 재표집이 편향을 고쳐주지 않는다</text>
+</svg>

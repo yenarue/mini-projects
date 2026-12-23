@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 524" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="524" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">혼동행렬 — 세 지표는 각각 어느 칸을 보는가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">같은 표를 놓고도 정확도·정밀도·재현율은 서로 다른 칸을 분모로 삼는다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">예시: 고객 1,000명 중 실제 이탈 50명 · 모델이 '이탈'로 찍은 60명 중 30명 적중</text>
+<text x="430" y="113" text-anchor="middle" font-size="12.5" fill="#898781" font-weight="600">실제값</text>
+<text x="340.0" y="135" text-anchor="middle" font-size="12" fill="#52514e" font-weight="600">실제 1 (이탈함)</text>
+<text x="520.0" y="135" text-anchor="middle" font-size="12" fill="#52514e" font-weight="600">실제 0 (유지함)</text>
+<rect x="250" y="155" width="180" height="80" fill="#eaf3ee" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="340.0" y="182" text-anchor="middle" font-size="15" fill="#2f7d52" font-weight="700">TP</text>
+<text x="340.0" y="201" text-anchor="middle" font-size="11.5" fill="#52514e">맞게 잡음</text>
+<text x="340.0" y="222" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">30</text>
+<rect x="430" y="155" width="180" height="80" fill="#f7ecea" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="520.0" y="182" text-anchor="middle" font-size="15" fill="#a23b2d" font-weight="700">FP</text>
+<text x="520.0" y="201" text-anchor="middle" font-size="11.5" fill="#52514e">헛짚음 (거짓 경보)</text>
+<text x="520.0" y="222" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">30</text>
+<rect x="250" y="235" width="180" height="80" fill="#f7ecea" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="340.0" y="262" text-anchor="middle" font-size="15" fill="#a23b2d" font-weight="700">FN</text>
+<text x="340.0" y="281" text-anchor="middle" font-size="11.5" fill="#52514e">놓침</text>
+<text x="340.0" y="302" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">20</text>
+<rect x="430" y="235" width="180" height="80" fill="#eaf3ee" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="520.0" y="262" text-anchor="middle" font-size="15" fill="#2f7d52" font-weight="700">TN</text>
+<text x="520.0" y="281" text-anchor="middle" font-size="11.5" fill="#52514e">맞게 넘김</text>
+<text x="520.0" y="302" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">920</text>
+<text x="236" y="200.0" text-anchor="end" font-size="12" fill="#52514e" font-weight="600">예측 1 (이탈 예상)</text>
+<text x="236" y="280.0" text-anchor="end" font-size="12" fill="#52514e" font-weight="600">예측 0 (유지 예상)</text>
+<rect x="30" y="357" width="264" height="122" rx="9" fill="#f0efec" opacity="0.6"/>
+<text x="162" y="383" text-anchor="middle" font-size="14.5" fill="#a23b2d" font-weight="700">정확도 (Accuracy)</text>
+<text x="162" y="405" text-anchor="middle" font-size="12.5" fill="#52514e">(TP+TN) / 전체 네 칸</text>
+<rect x="52" y="419" width="17" height="17" fill="#a23b2d" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<rect x="52" y="436" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<rect x="69" y="419" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<rect x="69" y="436" width="17" height="17" fill="#a23b2d" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<text x="180" y="439" text-anchor="middle" font-size="17" fill="#0b0b0b" font-weight="700">95.0%</text>
+<text x="162" y="468" text-anchor="middle" font-size="11.5" fill="#52514e">전원 '유지'로 찍어도 95.0% — 무의미</text>
+<rect x="318" y="357" width="264" height="122" rx="9" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="383" text-anchor="middle" font-size="14.5" fill="#2a78d6" font-weight="700">정밀도 (Precision)</text>
+<text x="450" y="405" text-anchor="middle" font-size="12.5" fill="#52514e">TP / (TP+FP) — 윗줄</text>
+<rect x="340" y="419" width="17" height="17" fill="#2a78d6" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<rect x="340" y="436" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<rect x="357" y="419" width="17" height="17" fill="#2a78d6" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<rect x="357" y="436" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<text x="468" y="439" text-anchor="middle" font-size="17" fill="#0b0b0b" font-weight="700">50.0%</text>
+<text x="450" y="468" text-anchor="middle" font-size="11.5" fill="#52514e">이탈이라 찍은 60명 중 절반만 적중</text>
+<rect x="606" y="357" width="264" height="122" rx="9" fill="#f0efec" opacity="0.6"/>
+<text x="738" y="383" text-anchor="middle" font-size="14.5" fill="#7a5200" font-weight="700">재현율 (Recall)</text>
+<text x="738" y="405" text-anchor="middle" font-size="12.5" fill="#52514e">TP / (TP+FN) — 왼쪽 칸</text>
+<rect x="628" y="419" width="17" height="17" fill="#7a5200" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<rect x="628" y="436" width="17" height="17" fill="#7a5200" opacity="0.75" stroke="#e6e4df" stroke-width="1"/>
+<rect x="645" y="419" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<rect x="645" y="436" width="17" height="17" fill="#ffffff" opacity="1" stroke="#e6e4df" stroke-width="1"/>
+<text x="756" y="439" text-anchor="middle" font-size="17" fill="#0b0b0b" font-weight="700">60.0%</text>
+<text x="738" y="468" text-anchor="middle" font-size="11.5" fill="#52514e">실제 이탈 50명 중 30명만 잡음</text>
+<text x="450" y="504" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="600">기저율이 치우친 문제에서 정확도는 모델의 유용성을 전혀 말해주지 않는다. 정밀도·재현율을 반드시 함께 본다.</text>
+</svg>

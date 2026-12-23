@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="520" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">카이제곱은 '독립이라면 이랬어야 할 표'와의 거리다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">광고 유형 × 구매 여부 (n = 200) · 전체 구매율 120/200 = 60%</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">두 변수가 독립이라면 광고 A에서도 B에서도 구매율이 60%에 가까워야 한다</text>
+<rect x="90" y="120" width="190" height="88" rx="8" fill="#f0efec" opacity="0.55"/>
+<text x="185.0" y="140" text-anchor="middle" font-size="12" fill="#0b0b0b" font-weight="700">광고 A · 구매</text>
+<text x="140" y="163" text-anchor="end" font-size="10.5" fill="#52514e">관측 O</text>
+<rect x="148" y="154" width="97.8" height="13" rx="2" fill="#184f95" opacity="0.8"/>
+<text x="251.77777777777777" y="165" text-anchor="start" font-size="10.5" fill="#184f95" font-weight="700">80</text>
+<text x="140" y="185" text-anchor="end" font-size="10.5" fill="#52514e">기대 E</text>
+<rect x="148" y="176" width="73.3" height="13" rx="2" fill="#898781" opacity="0.8"/>
+<text x="227.33333333333331" y="187" text-anchor="start" font-size="10.5" fill="#898781" font-weight="700">60</text>
+<text x="185.0" y="200" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">(O−E)² / E  =  6.67</text>
+<rect x="296" y="120" width="190" height="88" rx="8" fill="#f0efec" opacity="0.55"/>
+<text x="391.0" y="140" text-anchor="middle" font-size="12" fill="#0b0b0b" font-weight="700">광고 A · 미구매</text>
+<text x="346" y="163" text-anchor="end" font-size="10.5" fill="#52514e">관측 O</text>
+<rect x="354" y="154" width="24.4" height="13" rx="2" fill="#184f95" opacity="0.8"/>
+<text x="384.44444444444446" y="165" text-anchor="start" font-size="10.5" fill="#184f95" font-weight="700">20</text>
+<text x="346" y="185" text-anchor="end" font-size="10.5" fill="#52514e">기대 E</text>
+<rect x="354" y="176" width="48.9" height="13" rx="2" fill="#898781" opacity="0.8"/>
+<text x="408.8888888888889" y="187" text-anchor="start" font-size="10.5" fill="#898781" font-weight="700">40</text>
+<text x="391.0" y="200" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">(O−E)² / E  =  10.00</text>
+<rect x="90" y="228" width="190" height="88" rx="8" fill="#f0efec" opacity="0.55"/>
+<text x="185.0" y="248" text-anchor="middle" font-size="12" fill="#0b0b0b" font-weight="700">광고 B · 구매</text>
+<text x="140" y="271" text-anchor="end" font-size="10.5" fill="#52514e">관측 O</text>
+<rect x="148" y="262" width="48.9" height="13" rx="2" fill="#184f95" opacity="0.8"/>
+<text x="202.88888888888889" y="273" text-anchor="start" font-size="10.5" fill="#184f95" font-weight="700">40</text>
+<text x="140" y="293" text-anchor="end" font-size="10.5" fill="#52514e">기대 E</text>
+<rect x="148" y="284" width="73.3" height="13" rx="2" fill="#898781" opacity="0.8"/>
+<text x="227.33333333333331" y="295" text-anchor="start" font-size="10.5" fill="#898781" font-weight="700">60</text>
+<text x="185.0" y="308" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">(O−E)² / E  =  6.67</text>
+<rect x="296" y="228" width="190" height="88" rx="8" fill="#f0efec" opacity="0.55"/>
+<text x="391.0" y="248" text-anchor="middle" font-size="12" fill="#0b0b0b" font-weight="700">광고 B · 미구매</text>
+<text x="346" y="271" text-anchor="end" font-size="10.5" fill="#52514e">관측 O</text>
+<rect x="354" y="262" width="73.3" height="13" rx="2" fill="#184f95" opacity="0.8"/>
+<text x="433.3333333333333" y="273" text-anchor="start" font-size="10.5" fill="#184f95" font-weight="700">60</text>
+<text x="346" y="293" text-anchor="end" font-size="10.5" fill="#52514e">기대 E</text>
+<rect x="354" y="284" width="48.9" height="13" rx="2" fill="#898781" opacity="0.8"/>
+<text x="408.8888888888889" y="295" text-anchor="start" font-size="10.5" fill="#898781" font-weight="700">40</text>
+<text x="391.0" y="308" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">(O−E)² / E  =  10.00</text>
+<rect x="526" y="120" width="220" height="196" rx="9" fill="#a23b2d" opacity="0.07"/>
+<text x="636" y="154" text-anchor="middle" font-size="12.5" fill="#52514e">네 칸을 모두 더하면</text>
+<text x="636" y="190" text-anchor="middle" font-size="22" fill="#a23b2d" font-weight="700">χ² = 33.33</text>
+<text x="636" y="218" text-anchor="middle" font-size="12.5" fill="#52514e">df = 1,  p &lt; 0.001</text>
+<text x="636" y="252" text-anchor="middle" font-size="11.5" fill="#52514e">관측과 기대가 크게 어긋났다</text>
+<text x="636" y="272" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">→ 독립이라 보기 어렵다</text>
+<text x="636" y="306" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">Cramér's V = 0.408</text>
+<text x="636" y="326" text-anchor="middle" font-size="11" fill="#898781">(관련성의 세기 — 중간 이상)</text>
+<rect x="60" y="410" width="780" height="92" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="438" text-anchor="middle" font-size="16" fill="#0b0b0b" font-weight="700">χ²  =  Σ (O − E)² / E</text>
+<text x="450" y="464" text-anchor="middle" font-size="12" fill="#52514e">기대빈도 E는 '두 변수가 아무 관련이 없다면 각 칸에 몇 개가 있어야 하는가'다 — 행 합계 × 열 합계 ÷ 전체.</text>
+<text x="450" y="488" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="600">χ²이 크다는 것은 관측된 표가 그 '독립 세계의 표'에서 멀다는 뜻이다.</text>
+</svg>

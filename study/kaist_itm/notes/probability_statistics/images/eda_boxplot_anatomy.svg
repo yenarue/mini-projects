@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="520" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">박스플롯 한 장에 다섯 숫자와 이상치 기준이 들어 있다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">의료비 900건 (교육용 가상 데이터) · 위는 히스토그램, 아래는 같은 데이터의 박스플롯</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">오른쪽 꼬리가 긴 분포에서는 평균이 중앙값보다 훨씬 오른쪽에 놓인다</text>
+<rect x="65" y="104" width="795" height="160" rx="9" fill="#f0efec" opacity="0.4"/>
+<rect x="105.1" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="115.1" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="125.2" y="200.9" width="9.4" height="49.1" fill="#184f95" opacity="0.38"/>
+<rect x="135.3" y="161.1" width="9.4" height="88.9" fill="#184f95" opacity="0.38"/>
+<rect x="145.4" y="156.4" width="9.4" height="93.6" fill="#184f95" opacity="0.38"/>
+<rect x="155.4" y="142.4" width="9.4" height="107.6" fill="#184f95" opacity="0.38"/>
+<rect x="165.5" y="163.4" width="9.4" height="86.6" fill="#184f95" opacity="0.38"/>
+<rect x="175.6" y="177.5" width="9.4" height="72.5" fill="#184f95" opacity="0.38"/>
+<rect x="185.6" y="172.8" width="9.4" height="77.2" fill="#184f95" opacity="0.38"/>
+<rect x="195.7" y="126.0" width="9.4" height="124.0" fill="#184f95" opacity="0.38"/>
+<rect x="205.8" y="156.4" width="9.4" height="93.6" fill="#184f95" opacity="0.38"/>
+<rect x="215.9" y="179.8" width="9.4" height="70.2" fill="#184f95" opacity="0.38"/>
+<rect x="225.9" y="156.4" width="9.4" height="93.6" fill="#184f95" opacity="0.38"/>
+<rect x="236.0" y="182.2" width="9.4" height="67.8" fill="#184f95" opacity="0.38"/>
+<rect x="246.1" y="177.5" width="9.4" height="72.5" fill="#184f95" opacity="0.38"/>
+<rect x="256.1" y="189.2" width="9.4" height="60.8" fill="#184f95" opacity="0.38"/>
+<rect x="266.2" y="186.8" width="9.4" height="63.2" fill="#184f95" opacity="0.38"/>
+<rect x="276.3" y="196.2" width="9.4" height="53.8" fill="#184f95" opacity="0.38"/>
+<rect x="286.4" y="177.5" width="9.4" height="72.5" fill="#184f95" opacity="0.38"/>
+<rect x="296.4" y="203.2" width="9.4" height="46.8" fill="#184f95" opacity="0.38"/>
+<rect x="306.5" y="214.9" width="9.4" height="35.1" fill="#184f95" opacity="0.38"/>
+<rect x="316.6" y="217.2" width="9.4" height="32.8" fill="#184f95" opacity="0.38"/>
+<rect x="326.6" y="196.2" width="9.4" height="53.8" fill="#184f95" opacity="0.38"/>
+<rect x="336.7" y="210.2" width="9.4" height="39.8" fill="#184f95" opacity="0.38"/>
+<rect x="346.8" y="219.6" width="9.4" height="30.4" fill="#184f95" opacity="0.38"/>
+<rect x="356.9" y="221.9" width="9.4" height="28.1" fill="#184f95" opacity="0.38"/>
+<rect x="366.9" y="217.2" width="9.4" height="32.8" fill="#184f95" opacity="0.38"/>
+<rect x="377.0" y="228.9" width="9.4" height="21.1" fill="#184f95" opacity="0.38"/>
+<rect x="387.1" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="397.1" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="407.2" y="236.0" width="9.4" height="14.0" fill="#184f95" opacity="0.38"/>
+<rect x="417.3" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="427.4" y="224.3" width="9.4" height="25.7" fill="#184f95" opacity="0.38"/>
+<rect x="437.4" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="447.5" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="457.6" y="224.3" width="9.4" height="25.7" fill="#184f95" opacity="0.38"/>
+<rect x="467.6" y="228.9" width="9.4" height="21.1" fill="#184f95" opacity="0.38"/>
+<rect x="477.7" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="487.8" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="497.9" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="507.9" y="240.6" width="9.4" height="9.4" fill="#184f95" opacity="0.38"/>
+<rect x="518.0" y="240.6" width="9.4" height="9.4" fill="#184f95" opacity="0.38"/>
+<rect x="528.1" y="231.3" width="9.4" height="18.7" fill="#184f95" opacity="0.38"/>
+<rect x="538.1" y="243.0" width="9.4" height="7.0" fill="#184f95" opacity="0.38"/>
+<rect x="548.2" y="240.6" width="9.4" height="9.4" fill="#184f95" opacity="0.38"/>
+<rect x="558.3" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="578.4" y="245.3" width="9.4" height="4.7" fill="#184f95" opacity="0.38"/>
+<rect x="588.5" y="245.3" width="9.4" height="4.7" fill="#184f95" opacity="0.38"/>
+<rect x="598.6" y="243.0" width="9.4" height="7.0" fill="#184f95" opacity="0.38"/>
+<rect x="608.6" y="243.0" width="9.4" height="7.0" fill="#184f95" opacity="0.38"/>
+<rect x="618.7" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="628.8" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="638.9" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="648.9" y="245.3" width="9.4" height="4.7" fill="#184f95" opacity="0.38"/>
+<rect x="659.0" y="238.3" width="9.4" height="11.7" fill="#184f95" opacity="0.38"/>
+<rect x="669.1" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="679.1" y="245.3" width="9.4" height="4.7" fill="#184f95" opacity="0.38"/>
+<rect x="689.2" y="240.6" width="9.4" height="9.4" fill="#184f95" opacity="0.38"/>
+<rect x="699.3" y="243.0" width="9.4" height="7.0" fill="#184f95" opacity="0.38"/>
+<rect x="729.5" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="739.6" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="749.6" y="245.3" width="9.4" height="4.7" fill="#184f95" opacity="0.38"/>
+<rect x="759.7" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<rect x="789.9" y="247.7" width="9.4" height="2.3" fill="#184f95" opacity="0.38"/>
+<line x1="244.8" y1="250" x2="244.8" y2="114" stroke="#184f95" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="238.7523938882361" y="124" text-anchor="end" font-size="11" fill="#184f95" font-weight="700">중앙값 319</text>
+<line x1="295.3" y1="250" x2="295.3" y2="114" stroke="#a23b2d" stroke-width="2"/>
+<text x="301.3492258030927" y="124" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="700">평균 426</text>
+<text x="301.3492258030927" y="140" text-anchor="start" font-size="10.5" fill="#a23b2d">← 꼬리가 평균을 끌어올린다</text>
+<rect x="65" y="272" width="795" height="150" rx="9" fill="#f0efec" opacity="0.4"/>
+<line x1="107.9" y1="353.0" x2="184.0" y2="353.0" stroke="#52514e" stroke-width="1.6"/>
+<line x1="342.9" y1="353.0" x2="580.0" y2="353.0" stroke="#52514e" stroke-width="1.6"/>
+<line x1="107.9" y1="338" x2="107.9" y2="368" stroke="#52514e" stroke-width="2"/>
+<line x1="580.0" y1="338" x2="580.0" y2="368" stroke="#52514e" stroke-width="2"/>
+<rect x="184.0" y="330" width="158.9" height="46" rx="3" fill="#184f95" opacity="0.22" stroke="#184f95" stroke-width="1.6"/>
+<line x1="244.8" y1="330" x2="244.8" y2="376" stroke="#184f95" stroke-width="3"/>
+<circle cx="703.1" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="790.9" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="736.1" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="618.8" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="609.7" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="605.1" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="663.9" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="640.9" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="657.3" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="682.4" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="757.8" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="699.3" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="664.2" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="689.9" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="606.5" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="754.8" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="697.3" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="638.0" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="592.2" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="683.8" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="650.7" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="667.1" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="745.7" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="600.0" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="608.7" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="585.6" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="595.4" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="659.9" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="764.4" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="665.5" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="610.5" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="696.3" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="672.2" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="708.8" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<circle cx="690.3" cy="353.0" r="3" fill="#a23b2d" opacity="0.5"/>
+<line x1="581.2" y1="314" x2="581.2" y2="390" stroke="#a23b2d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="107.90201126916324" y="304" text-anchor="middle" font-size="10.8" fill="#52514e" font-weight="600">최솟값  27</text>
+<text x="184.01775442134053" y="402" text-anchor="middle" font-size="10.8" fill="#52514e" font-weight="600">Q1  하위 25%  189</text>
+<text x="244.7523938882361" y="304" text-anchor="middle" font-size="10.8" fill="#52514e" font-weight="600">중앙값  319</text>
+<text x="342.89529465954223" y="402" text-anchor="middle" font-size="10.8" fill="#52514e" font-weight="600">Q3  상위 25%  527</text>
+<text x="580.006126211769" y="304" text-anchor="middle" font-size="10.8" fill="#52514e" font-weight="600">수염 끝  1032</text>
+<text x="581.2116050168448" y="420" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">이상치 경계  Q3 + 1.5×IQR = 1034</text>
+<text x="700" y="304" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="700">이상치 53명 (5.9%) · 최대 3410</text>
+<line x1="184.0" y1="322" x2="342.9" y2="322" stroke="#7a5200" stroke-width="2"/>
+<text x="263.45652454044136" y="316" text-anchor="middle" font-size="10.8" fill="#7a5200" font-weight="700">IQR = 338  (가운데 50%)</text>
+<text x="95.0" y="444" text-anchor="middle" font-size="10" fill="#898781">0</text>
+<text x="236.0" y="444" text-anchor="middle" font-size="10" fill="#898781">300</text>
+<text x="377.0" y="444" text-anchor="middle" font-size="10" fill="#898781">600</text>
+<text x="518.0" y="444" text-anchor="middle" font-size="10" fill="#898781">900</text>
+<text x="659.0" y="444" text-anchor="middle" font-size="10" fill="#898781">1200</text>
+<text x="800.0" y="444" text-anchor="middle" font-size="10" fill="#898781">1500만원</text>
+<rect x="60" y="452" width="780" height="54" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="476" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">IQR 방법은 "가운데 50%의 폭보다 1.5배 넘게 벗어난 값"을 이상치 후보로 표시한다.</text>
+<text x="450" y="498" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">표시된 값을 지우라는 뜻이 아니다 — 이상치는 제거 대상이 아니라 조사 대상이다.</text>
+</svg>

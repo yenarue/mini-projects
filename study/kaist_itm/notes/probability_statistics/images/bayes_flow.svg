@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#898781"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="340" fill="#fcfcfb"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">베이즈 정리 흐름도</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#52514e">사전확률 → 가능도 → 사후확률 (증거가 판단을 업데이트한다)</text>
+
+  <!-- Box A: 사전확률 -->
+  <rect x="30" y="110" width="230" height="120" rx="14" fill="#cde2fb" stroke="#2a78d6" stroke-width="2"/>
+  <text x="145" y="142" text-anchor="middle" font-size="13" fill="#52514e">사전확률 (Prior)</text>
+  <text x="145" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="#0b0b0b">P(A)</text>
+  <text x="145" y="200" text-anchor="middle" font-size="12" fill="#52514e">예: 유병률 1%</text>
+  <text x="145" y="218" text-anchor="middle" font-size="12" fill="#898781">증거를 보기 전 믿음</text>
+
+  <!-- Arrow 1 -->
+  <line x1="262" y1="170" x2="332" y2="170" stroke="#898781" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="297" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">× 가능도</text>
+  <text x="297" y="196" text-anchor="middle" font-size="12" fill="#52514e">P(B|A)</text>
+
+  <!-- Box B: 결합확률 -->
+  <rect x="335" y="110" width="230" height="120" rx="14" fill="#f0efec" stroke="#898781" stroke-width="2"/>
+  <text x="450" y="142" text-anchor="middle" font-size="13" fill="#52514e">결합확률</text>
+  <text x="450" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#0b0b0b">P(B|A) × P(A)</text>
+  <text x="450" y="200" text-anchor="middle" font-size="12" fill="#52514e">A이면서 B도 일어날 확률</text>
+
+  <!-- Arrow 2 -->
+  <line x1="567" y1="170" x2="637" y2="170" stroke="#898781" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="602" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="#0b0b0b">÷ P(B)</text>
+  <text x="602" y="196" text-anchor="middle" font-size="12" fill="#52514e">정규화</text>
+
+  <!-- Box C: 사후확률 (강조) -->
+  <rect x="640" y="100" width="230" height="140" rx="14" fill="#fdf1ea" stroke="#eb6834" stroke-width="3"/>
+  <text x="755" y="136" text-anchor="middle" font-size="13" fill="#52514e">사후확률 (Posterior)</text>
+  <text x="755" y="170" text-anchor="middle" font-size="26" font-weight="700" fill="#c94f1c">P(A|B)</text>
+  <text x="755" y="198" text-anchor="middle" font-size="12" fill="#52514e">예: 질병 16.7%</text>
+  <text x="755" y="218" text-anchor="middle" font-size="12" fill="#898781">업데이트된 최종 판단</text>
+
+  <!-- Bottom caption -->
+  <rect x="60" y="272" width="780" height="46" rx="10" fill="#f0efec"/>
+  <text x="450" y="300" text-anchor="middle" font-size="13" fill="#0b0b0b">사전 (먼저 믿었던 것) → 우도 (데이터가 말해주는 것) → 사후 (둘을 합친 최종 결론)</text>
+</svg>

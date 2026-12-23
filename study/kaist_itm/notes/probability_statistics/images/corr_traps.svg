@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="540" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">r이 거짓말하는 세 가지 방식</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">상관계수는 '선형' 관계만 요약한다 — 그 밖의 모든 것은 숫자에서 사라진다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">각 그림의 r을 보고 데이터를 상상해보면, 얼마나 어긋나는지 알 수 있다</text>
+<rect x="45" y="140" width="250" height="210" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="170.0" y="116" text-anchor="middle" font-size="13.5" fill="#a23b2d" font-weight="700">① 이상치 하나</text>
+<text x="170.0" y="133" text-anchor="middle" font-size="11" fill="#52514e">점 40개 + 극단값 1개</text>
+<line x1="119.5" y1="154" x2="119.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="172.0" y1="154" x2="172.0" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="224.5" y1="154" x2="224.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="67" y1="284.5" x2="277" y2="284.5" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="67" y1="243.0" x2="277" y2="243.0" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="67" y1="201.5" x2="277" y2="201.5" stroke="#e6e4df" stroke-width="0.8"/>
+<circle cx="142.6" cy="287.2" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="73.7" cy="282.1" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="118.3" cy="295.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="103.5" cy="303.2" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="105.2" cy="290.1" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="108.8" cy="291.1" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="81.7" cy="273.8" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="108.5" cy="281.6" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="99.0" cy="288.1" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="161.8" cy="277.2" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="115.4" cy="292.9" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="106.7" cy="301.4" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="107.8" cy="283.5" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="102.0" cy="283.5" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="96.2" cy="293.0" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="106.1" cy="299.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="119.2" cy="287.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="108.4" cy="320.0" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="126.4" cy="282.2" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="109.0" cy="284.6" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="112.4" cy="309.9" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="135.2" cy="289.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="120.2" cy="301.9" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="104.4" cy="281.5" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="109.3" cy="314.5" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="120.1" cy="301.3" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="141.0" cy="282.0" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="108.0" cy="276.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="108.3" cy="316.0" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="127.0" cy="296.3" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="98.7" cy="286.5" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="107.6" cy="297.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="125.2" cy="271.6" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="120.7" cy="304.6" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="113.4" cy="286.2" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="122.1" cy="302.9" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="69.6" cy="273.8" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="127.3" cy="290.7" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="97.6" cy="294.8" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="87.0" cy="310.8" r="3.2" fill="#898781" opacity="0.7"/>
+<circle cx="262.0" cy="171.9" r="6.5" fill="#a23b2d" opacity="0.7"/>
+<text x="170.0" y="372" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">r = 0.006  →  0.680</text>
+<text x="170.0" y="392" text-anchor="middle" font-size="11" fill="#52514e">그 한 점을 빼면 관계가 사라진다</text>
+<rect x="325" y="140" width="250" height="210" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="450.0" y="116" text-anchor="middle" font-size="13.5" fill="#7a5200" font-weight="700">② 비선형 관계</text>
+<text x="450.0" y="133" text-anchor="middle" font-size="11" fill="#52514e">완벽한 U자 곡선</text>
+<line x1="399.5" y1="154" x2="399.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="452.0" y1="154" x2="452.0" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="504.5" y1="154" x2="504.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="347" y1="284.5" x2="557" y2="284.5" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="347" y1="243.0" x2="557" y2="243.0" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="347" y1="201.5" x2="557" y2="201.5" stroke="#e6e4df" stroke-width="0.8"/>
+<circle cx="359.4" cy="166.8" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="363.1" cy="184.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="366.9" cy="194.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="370.7" cy="199.9" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="374.5" cy="215.2" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="378.3" cy="231.7" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="382.0" cy="240.9" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="385.8" cy="248.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="389.6" cy="237.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="393.4" cy="267.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="397.2" cy="266.6" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="400.9" cy="270.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="404.7" cy="271.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="408.5" cy="273.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="412.3" cy="292.8" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="416.1" cy="300.9" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="419.9" cy="290.3" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="423.6" cy="283.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="427.4" cy="290.2" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="431.2" cy="297.2" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="435.0" cy="303.7" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="438.8" cy="300.3" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="442.5" cy="306.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="446.3" cy="298.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="450.1" cy="311.8" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="453.9" cy="304.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="457.7" cy="305.7" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="461.5" cy="299.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="465.2" cy="300.8" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="469.0" cy="279.9" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="472.8" cy="286.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="476.6" cy="284.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="480.4" cy="310.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="484.1" cy="293.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="487.9" cy="291.6" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="491.7" cy="278.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="495.5" cy="296.7" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="499.3" cy="263.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="503.1" cy="258.6" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="506.8" cy="272.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="510.6" cy="263.5" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="514.4" cy="255.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="518.2" cy="241.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="522.0" cy="228.9" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="525.7" cy="209.4" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="529.5" cy="219.7" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="533.3" cy="203.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="537.1" cy="199.0" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="540.9" cy="176.1" r="3.2" fill="#7a5200" opacity="0.7"/>
+<circle cx="544.6" cy="174.6" r="3.2" fill="#7a5200" opacity="0.7"/>
+<text x="450.0" y="372" text-anchor="middle" font-size="14" fill="#7a5200" font-weight="700">r = 0.014</text>
+<text x="450.0" y="392" text-anchor="middle" font-size="11" fill="#52514e">'관계 없음'이 아니라 '직선 관계 없음'</text>
+<rect x="605" y="140" width="250" height="210" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="730.0" y="116" text-anchor="middle" font-size="13.5" fill="#2f7d52" font-weight="700">③ 두 집단이 섞임</text>
+<text x="730.0" y="133" text-anchor="middle" font-size="11" fill="#52514e">집단 내 r = −0.82 / −0.84</text>
+<line x1="679.5" y1="154" x2="679.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="732.0" y1="154" x2="732.0" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="784.5" y1="154" x2="784.5" y2="326" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="627" y1="284.5" x2="837" y2="284.5" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="627" y1="243.0" x2="837" y2="243.0" stroke="#e6e4df" stroke-width="0.8"/>
+<line x1="627" y1="201.5" x2="837" y2="201.5" stroke="#e6e4df" stroke-width="0.8"/>
+<circle cx="703.4" cy="265.7" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="660.6" cy="239.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="676.1" cy="248.4" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="665.3" cy="247.7" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="705.8" cy="262.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="691.0" cy="265.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="674.2" cy="254.8" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="671.6" cy="247.3" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="688.0" cy="265.5" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="667.2" cy="236.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="663.2" cy="241.0" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="687.9" cy="248.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="722.6" cy="282.4" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="675.2" cy="257.0" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="669.8" cy="250.3" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="659.0" cy="240.4" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="656.1" cy="247.2" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="688.7" cy="260.0" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="694.4" cy="265.8" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="679.7" cy="246.8" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="685.3" cy="264.7" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="681.5" cy="251.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="681.9" cy="262.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="652.8" cy="247.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="671.5" cy="256.9" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="681.5" cy="265.8" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="665.8" cy="248.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="671.2" cy="245.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="665.2" cy="247.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="673.7" cy="249.7" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="694.4" cy="255.3" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="672.4" cy="251.2" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="676.8" cy="254.2" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="693.7" cy="267.1" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="690.8" cy="273.9" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="709.2" cy="269.5" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="642.9" cy="246.9" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="694.5" cy="261.6" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="671.1" cy="252.2" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="681.9" cy="251.2" r="3.2" fill="#184f95" opacity="0.7"/>
+<circle cx="765.8" cy="176.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="752.6" cy="172.3" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="773.3" cy="169.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="757.2" cy="178.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="763.8" cy="173.8" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="767.7" cy="179.8" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="764.6" cy="175.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="763.7" cy="186.0" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="752.4" cy="160.6" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="763.7" cy="179.3" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="729.6" cy="158.4" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="764.2" cy="184.8" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="746.0" cy="172.9" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="786.6" cy="188.3" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="789.2" cy="187.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="732.9" cy="155.7" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="769.5" cy="174.2" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="764.8" cy="174.6" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="748.7" cy="169.6" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="776.3" cy="180.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="758.9" cy="171.9" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="736.1" cy="163.0" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="762.3" cy="173.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="764.4" cy="170.7" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="768.9" cy="180.0" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="745.5" cy="170.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="777.8" cy="182.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="779.9" cy="175.8" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="746.9" cy="170.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="755.5" cy="174.3" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="765.6" cy="180.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="757.1" cy="166.8" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="797.5" cy="210.0" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="770.6" cy="180.2" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="749.3" cy="162.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="753.2" cy="177.6" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="766.0" cy="170.3" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="807.2" cy="200.5" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="763.9" cy="182.1" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<circle cx="769.2" cy="180.4" r="3.2" fill="#2f7d52" opacity="0.7"/>
+<text x="730.0" y="372" text-anchor="middle" font-size="14" fill="#2f7d52" font-weight="700">합치면 r = +0.83</text>
+<text x="730.0" y="392" text-anchor="middle" font-size="11" fill="#52514e">부호가 통째로 뒤집힌다</text>
+<rect x="60" y="412" width="780" height="118" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="440" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">① 이상치 하나가 상관계수를 크게 바꿀 수 있다 — 산점도 없이는 알 수 없다</text>
+<text x="450" y="466" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">② r ≈ 0은 '관계가 없다'가 아니라 '선형 관계가 약하다'는 뜻이다</text>
+<text x="450" y="492" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">③ 하위집단을 뭉치면 관계의 방향까지 뒤집힌다 — 도메인 지식이 필요한 지점</text>
+</svg>

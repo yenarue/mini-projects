@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="520" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">MAE는 같은데 RMSE는 세 배 — 어떤 오차를 미워할 것인가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">두 모델 모두 10건을 예측했고, 오차의 평균 크기(MAE)는 정확히 2.00으로 같다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">다른 것은 오차가 고르게 퍼졌는가, 한 건에 몰렸는가다</text>
+<rect x="50" y="115" width="380" height="190" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="240.0" y="107" text-anchor="middle" font-size="13.5" fill="#2f7d52" font-weight="700">① 열 건을 고르게 2씩 틀림</text>
+<rect x="78" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="88" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="111" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="121" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="144" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="154" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="177" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="187" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="210" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="220" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="243" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="253" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="276" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="286" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="309" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="319" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="342" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="352" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<rect x="375" y="262.0" width="20" height="13.0" rx="2" fill="#2f7d52" opacity="0.75"/>
+<text x="385" y="256.0" text-anchor="middle" font-size="10" fill="#2f7d52" font-weight="700">2</text>
+<line x1="70" y1="275" x2="410" y2="275" stroke="#b9b6ae" stroke-width="1.2"/>
+<text x="240.0" y="295" text-anchor="middle" font-size="11" fill="#898781">건별 절대오차</text>
+<text x="240.0" y="329" text-anchor="middle" font-size="11.5" fill="#52514e">꾸준히 조금씩 빗나간다</text>
+<text x="200.0" y="355" text-anchor="end" font-size="12" fill="#898781">MAE</text>
+<text x="212.0" y="355" text-anchor="start" font-size="13" fill="#52514e" font-weight="700">2.00</text>
+<text x="200.0" y="377" text-anchor="end" font-size="12" fill="#898781">MSE</text>
+<text x="212.0" y="377" text-anchor="start" font-size="13" fill="#52514e" font-weight="700">4.00</text>
+<text x="200.0" y="399" text-anchor="end" font-size="12" fill="#898781">RMSE</text>
+<text x="212.0" y="399" text-anchor="start" font-size="13" fill="#2f7d52" font-weight="700">2.00</text>
+<rect x="470" y="115" width="380" height="190" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="660.0" y="107" text-anchor="middle" font-size="13.5" fill="#a23b2d" font-weight="700">② 아홉 건은 정확, 한 건이 20 틀림</text>
+<rect x="498" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="531" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="564" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="597" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="630" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="663" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="696" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="729" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="762" y="275.0" width="20" height="1.5" rx="2" fill="#a23b2d" opacity="0.75"/>
+<rect x="795" y="145.0" width="20" height="130.0" rx="2" fill="#a23b2d" opacity="0.75"/>
+<text x="805" y="139.0" text-anchor="middle" font-size="10" fill="#a23b2d" font-weight="700">20</text>
+<line x1="490" y1="275" x2="830" y2="275" stroke="#b9b6ae" stroke-width="1.2"/>
+<text x="660.0" y="295" text-anchor="middle" font-size="11" fill="#898781">건별 절대오차</text>
+<text x="660.0" y="329" text-anchor="middle" font-size="11.5" fill="#52514e">대부분 맞지만 한 건이 크게 어긋난다</text>
+<text x="620.0" y="355" text-anchor="end" font-size="12" fill="#898781">MAE</text>
+<text x="632.0" y="355" text-anchor="start" font-size="13" fill="#52514e" font-weight="700">2.00</text>
+<text x="620.0" y="377" text-anchor="end" font-size="12" fill="#898781">MSE</text>
+<text x="632.0" y="377" text-anchor="start" font-size="13" fill="#52514e" font-weight="700">40.00</text>
+<text x="620.0" y="399" text-anchor="end" font-size="12" fill="#898781">RMSE</text>
+<text x="632.0" y="399" text-anchor="start" font-size="13" fill="#a23b2d" font-weight="700">6.32</text>
+<rect x="60" y="430" width="780" height="74" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="456" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">MSE·RMSE는 오차를 제곱하므로 큰 오차에 훨씬 무거운 벌점을 준다. MAE는 모든 오차를 똑같이 센다.</text>
+<text x="450" y="482" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">큰 실수 한 번이 치명적인 업무라면 RMSE, 평균적으로 얼마나 빗나가는지가 궁금하면 MAE를 본다.</text>
+</svg>

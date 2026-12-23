@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="CC.50011 확률및통계학 주차별 개념 정리, 검정 방법 선택 도우미, 시뮬레이터, 개념 지도">
+  <title>확률및통계학 개념 정리</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-index">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html" class="active" aria-current="page">학기 지도</a>
+    <a href="W01.html">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+<main class="index-main" id="top">
+  <header class="index-hero">
+    <h1>학기 지도</h1>
+    <p class="hero-meta">CC.50011 확률및통계학 · KAIST 2026 여름학기 · 개념 31개</p>
+    <p class="index-lede">
+      경영 의사결정을 위한 통계 수업의 개념을 정리했다. 모든 개념은
+      <strong>정의 → 왜 헷갈리는가 → 실생활 적용 → 30초로 말하기 → 요약</strong> 순서로 읽고,
+      마지막 줄은 언제나 "그래서 무엇을 결정할 수 있는가"로 끝난다.
+    </p>
+  </header>
+
+  <section class="ps-tools" aria-label="도구">
+    <a class="tool-card" href="guide.html">
+      <span class="tool-title">검정 방법 선택</span>
+      <span class="tool-desc">목적 → Y 유형 → X 유형 순으로 답하면 쓸 기법과 보고할 숫자를 알려준다.</span>
+    </a>
+    <a class="tool-card" href="lab.html">
+      <span class="tool-title">시뮬레이터</span>
+      <span class="tool-desc">표본평균은 왜 정규분포가 되나 · 95% 신뢰구간 100개 · α·β·검정력 · 양성 판정의 진짜 의미</span>
+    </a>
+    <a class="tool-card" href="map.html">
+      <span class="tool-title">개념 지도</span>
+      <span class="tool-desc">개념 31개가 서로 어떻게 이어지는지 — 주차를 넘는 연결을 따라간다.</span>
+    </a>
+  </section>
+
+  <h2 class="section-title">과목의 흐름</h2>
+  <p class="section-lede">강의 순서는 그대로 분석의 순서다. 데이터를 보고, 불확실성을 재고, 판단하고, 관계를 재서 예측한다.</p>
+  <div class="frame-flow">
+    <div class="frame-col">
+      <h3>데이터를 본다</h3>
+      <p class="frame-note">W01 — 분포·중심·퍼짐, 확률과 기댓값</p>
+      <ul><li><a href="W01.html#c1">통계적 사고</a></li><li><a href="W01.html#c2">데이터 탐색과 분포</a></li><li><a href="W01.html#c3">확률 기초</a></li><li><a href="W01.html#c4">기댓값 기반 의사결정</a></li></ul>
+    </div><svg class="ico frame-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="frame-col">
+      <h3>불확실성을 잰다</h3>
+      <p class="frame-note">W02 — 분포, 표본, 표준오차, 신뢰구간</p>
+      <ul><li><a href="W02.html#c1">조건부확률과 베이즈 정리</a></li><li><a href="W02.html#c2">확률분포 기초 (베르누이·이항·포아송)</a></li><li><a href="W02.html#c3">정규분포와 Z-점수</a></li><li><a href="W02.html#c4">왜도와 첨도</a></li><li><a href="W02.html#c5">표본추출과 표본편향</a></li><li><a href="W02.html#c6">표본오차와 표준오차</a></li><li><a href="W02.html#c7">표본분포와 중심극한정리</a></li><li><a href="W02.html#c8">신뢰구간</a></li><li><a href="W02.html#c9">Bootstrap</a></li></ul>
+    </div><svg class="ico frame-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="frame-col">
+      <h3>판단한다</h3>
+      <p class="frame-note">W03 — 가설검정, 오류와 검정력, 집단 비교</p>
+      <ul><li><a href="W03.html#c1">가설검정의 논리</a></li><li><a href="W03.html#c2">p-value와 유의수준 α</a></li><li><a href="W03.html#c3">1종 오류·2종 오류와 검정력</a></li><li><a href="W03.html#c4">효과크기와 실무적 중요성</a></li><li><a href="W03.html#c5">t-test의 세 가지 유형</a></li><li><a href="W03.html#c6">전후 비교의 함정과 개입효과</a></li><li><a href="W03.html#c7">ANOVA와 F검정</a></li><li><a href="W03.html#c8">사후분석 — Tukey HSD</a></li></ul>
+    </div><svg class="ico frame-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="frame-col">
+      <h3>관계를 재고 예측한다</h3>
+      <p class="frame-note">W04 · W05 · W06 — 상관·회귀·분류, 설명과 예측</p>
+      <ul><li><a href="W04.html#c1">카이제곱 검정</a></li><li><a href="W04.html#c2">상관분석</a></li><li><a href="W04.html#c3">상관관계와 인과관계</a></li><li><a href="W04.html#c4">단순 선형 회귀와 R²</a></li><li><a href="W05.html#c1">다중 회귀와 다중공선성</a></li><li><a href="W05.html#c2">로지스틱 회귀</a></li><li><a href="W05.html#c3">분류 성능 지표</a></li><li><a href="W05.html#c4">회귀·예측 성능 지표</a></li><li><a href="W06.html#c1">설명·예측·기술의 구분</a></li></ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">주차별 개념</h2>
+  <div class="ps-week-grid">
+    
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W01.html"><span class="wc-id">W01</span> <span class="wc-topic">통계적 사고, 데이터 탐색, 확률 기초</span></a>
+    <span class="wc-count">7/3–7/4 · 개념 4개</span>
+  </header>
+  
+  
+      <div class="wc-session">
+        
+        <ul class="wc-concepts">
+          <li><a href="W01.html#c1"><span class="wc-c-title">통계적 사고</span><span class="wc-c-q">통계는 왜 '요약 기술'이 아니라 '판단 방법'인가?</span></a></li>
+          <li><a href="W01.html#c2"><span class="wc-c-title">데이터 탐색과 분포</span><span class="wc-c-q">데이터의 중심과 퍼짐을 어떻게 읽는가? 평균이 같아도 데이터가 전혀 다를 수 있는 이유는?</span></a></li>
+          <li><a href="W01.html#c3"><span class="wc-c-title">확률 기초</span><span class="wc-c-q">불확실성을 숫자로 어떻게 표현하는가?</span></a></li>
+          <li><a href="W01.html#c4"><span class="wc-c-title">기댓값 기반 의사결정</span><span class="wc-c-q">어떤 선택지가 '평균적으로' 더 나은가? 기댓값만 보면 안 되는 때는?</span></a></li>
+        </ul>
+      </div>
+</article>
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W02.html"><span class="wc-id">W02</span> <span class="wc-topic">확률분포와 표본추출, 신뢰의 측정</span></a>
+    <span class="wc-count">7/10, 7/11 · 개념 9개</span>
+  </header>
+  
+  
+      <div class="wc-session">
+        <span class="wc-session-id">W02-1 · 조건부확률·베이즈 정리, 확률분포</span>
+        <ul class="wc-concepts">
+          <li><a href="W02.html#c1"><span class="wc-c-title">조건부확률과 베이즈 정리</span><span class="wc-c-q">양성 판정이 나왔을 때 정말 병일 확률은? 증거로 판단을 어떻게 업데이트하는가?</span></a></li>
+          <li><a href="W02.html#c2"><span class="wc-c-title">확률분포 기초 (베르누이·이항·포아송)</span><span class="wc-c-q">데이터 생성 구조에 맞는 분포를 어떻게 고르는가?</span></a></li>
+          <li><a href="W02.html#c3"><span class="wc-c-title">정규분포와 Z-점수</span><span class="wc-c-q">왜 모든 게 정규분포처럼 보이고, 실제로는 아닌가?</span></a></li>
+          <li><a href="W02.html#c4"><span class="wc-c-title">왜도와 첨도</span><span class="wc-c-q">평균 너머 분포의 '성격'을 어떻게 읽는가?</span></a></li>
+        </ul>
+      </div>
+      <div class="wc-session">
+        <span class="wc-session-id">W02-2 · 표본추출과 신뢰의 측정</span>
+        <ul class="wc-concepts">
+          <li><a href="W02.html#c5"><span class="wc-c-title">표본추출과 표본편향</span><span class="wc-c-q">일부를 보고 전체를 말해도 되는 근거는? 큰 데이터가 왜 틀리는가?</span></a></li>
+          <li><a href="W02.html#c6"><span class="wc-c-title">표본오차와 표준오차</span><span class="wc-c-q">표본은 얼마나 흔들리는가? 표본을 얼마나 모아야 하는가?</span></a></li>
+          <li><a href="W02.html#c7"><span class="wc-c-title">표본분포와 중심극한정리</span><span class="wc-c-q">표본 평균은 왜 정규분포에 가까워지는가?</span></a></li>
+          <li><a href="W02.html#c8"><span class="wc-c-title">신뢰구간</span><span class="wc-c-q">&quot;95% 신뢰구간&quot;은 정확히 무엇을 의미하는가?</span></a></li>
+          <li><a href="W02.html#c9"><span class="wc-c-title">Bootstrap</span><span class="wc-c-q">수식이 없어도 불확실성을 어떻게 추정하는가?</span></a></li>
+        </ul>
+      </div>
+</article>
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W03.html"><span class="wc-id">W03</span> <span class="wc-topic">가설검정과 집단 비교</span></a>
+    <span class="wc-count">7/17, 7/18 · 개념 8개</span>
+  </header>
+  
+  
+      <div class="wc-session">
+        <span class="wc-session-id">W03-1 · 가설검정의 논리와 의사결정</span>
+        <ul class="wc-concepts">
+          <li><a href="W03.html#c1"><span class="wc-c-title">가설검정의 논리</span><span class="wc-c-q">왜 &quot;차이가 없다&quot;는 가정에서 출발하는가?</span></a></li>
+          <li><a href="W03.html#c2"><span class="wc-c-title">p-value와 유의수준 α</span><span class="wc-c-q">p-value는 무엇이고, 무엇이 아닌가?</span></a></li>
+          <li><a href="W03.html#c3"><span class="wc-c-title">1종 오류·2종 오류와 검정력</span><span class="wc-c-q">거짓 경보와 놓침 중 어느 쪽이 더 비싼가? &quot;유의하지 않다&quot;가 왜 &quot;효과가 없다&quot;가 아닌가?</span></a></li>
+          <li><a href="W03.html#c4"><span class="wc-c-title">효과크기와 실무적 중요성</span><span class="wc-c-q">&quot;유의하다&quot;는 결과가 왜 &quot;실행하자&quot;는 뜻이 아닌가?</span></a></li>
+        </ul>
+      </div>
+      <div class="wc-session">
+        <span class="wc-session-id">W03-2 · 두 집단 및 다집단 비교</span>
+        <ul class="wc-concepts">
+          <li><a href="W03.html#c5"><span class="wc-c-title">t-test의 세 가지 유형</span><span class="wc-c-q">두 평균을 비교할 때 어떤 t-test를 골라야 하는가?</span></a></li>
+          <li><a href="W03.html#c6"><span class="wc-c-title">전후 비교의 함정과 개입효과</span><span class="wc-c-q">전후에 변화가 있었다면, 그건 개입 때문인가?</span></a></li>
+          <li><a href="W03.html#c7"><span class="wc-c-title">ANOVA와 F검정</span><span class="wc-c-q">세 집단 이상을 왜 t-test 반복으로 비교하면 안 되는가?</span></a></li>
+          <li><a href="W03.html#c8"><span class="wc-c-title">사후분석 — Tukey HSD</span><span class="wc-c-q">ANOVA가 유의하면, 어느 집단이 다른 것인가?</span></a></li>
+        </ul>
+      </div>
+</article>
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W04.html"><span class="wc-id">W04</span> <span class="wc-topic">관계의 정량화</span></a>
+    <span class="wc-count">7/24–7/25 · 개념 4개</span>
+  </header>
+  
+  
+      <div class="wc-session">
+        
+        <ul class="wc-concepts">
+          <li><a href="W04.html#c1"><span class="wc-c-title">카이제곱 검정</span><span class="wc-c-q">범주형 변수 간 관련성은 어떻게 검정하는가?</span></a></li>
+          <li><a href="W04.html#c2"><span class="wc-c-title">상관분석</span><span class="wc-c-q">두 연속형 변수가 함께 움직이는 방향과 강도를 어떻게 요약하는가? 왜 숫자보다 산점도가 먼저인가?</span></a></li>
+          <li><a href="W04.html#c3"><span class="wc-c-title">상관관계와 인과관계</span><span class="wc-c-q">함께 움직인다는 것과 원인이라는 것은 어떻게 다른가?</span></a></li>
+          <li><a href="W04.html#c4"><span class="wc-c-title">단순 선형 회귀와 R²</span><span class="wc-c-q">한 변수로 다른 변수를 얼마나 설명·예측할 수 있는가? R²가 낮으면 실패인가?</span></a></li>
+        </ul>
+      </div>
+</article>
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W05.html"><span class="wc-id">W05</span> <span class="wc-topic">다변량 분석과 분류</span></a>
+    <span class="wc-count">7/31–8/1 · 개념 4개</span>
+  </header>
+  
+  
+      <div class="wc-session">
+        
+        <ul class="wc-concepts">
+          <li><a href="W05.html#c1"><span class="wc-c-title">다중 회귀와 다중공선성</span><span class="wc-c-q">변수가 여러 개일 때 무엇이 진짜 효과인가?</span></a></li>
+          <li><a href="W05.html#c2"><span class="wc-c-title">로지스틱 회귀</span><span class="wc-c-q">'예/아니오' 결과를 확률로 어떻게 예측하는가?</span></a></li>
+          <li><a href="W05.html#c3"><span class="wc-c-title">분류 성능 지표</span><span class="wc-c-q">정확도 95% 모델이 쓸모없을 수 있는 이유는?</span></a></li>
+          <li><a href="W05.html#c4"><span class="wc-c-title">회귀·예측 성능 지표</span><span class="wc-c-q">결과변수가 연속형인 모형은 무엇으로 평가하는가? R²만으로 부족한 이유는?</span></a></li>
+        </ul>
+      </div>
+</article>
+<article class="week-card ps-week-card">
+  <header class="wc-head">
+    <a class="wc-id-link" href="W06.html"><span class="wc-id">W06</span> <span class="wc-topic">통계와 머신러닝</span></a>
+    <span class="wc-count">8/7–8/8 · 개념 1개</span>
+  </header>
+  <p class="wc-note">자율학습 주차 — 대면 수업 없이 Shmueli(2010) 「To Explain or to Predict?」 강연·논문으로 학습했다.</p>
+  
+      <div class="wc-session">
+        
+        <ul class="wc-concepts">
+          <li><a href="W06.html#c1"><span class="wc-c-title">설명·예측·기술의 구분</span><span class="wc-c-q">내 분석의 목적은 설명인가, 예측인가, 현황 기술인가? 목적이 다르면 무엇이 달라지는가?</span></a></li>
+        </ul>
+      </div>
+</article>
+  </div>
+  <p class="section-lede">주차를 가로지르는 문서 — <a href="guide.html#doc">검정 방법 선택 가이드</a>: 이 상황에는 어떤 통계 기법을 써야 하는가?</p>
+
+  <h2 class="section-title">실제 분석에서 쓰인 개념</h2>
+  <p class="section-lede">개념 20개에 실제 분석 사례가 들어 있다. 사례는 두 프로젝트에서 왔고, 본문에서는
+    <span class="tag tag-case">개별 프로젝트 · 기업 AI 활용 분석</span> 같은 표지로 보인다. 각 프로젝트가 무엇이었는지는
+    <a href="projects.html">프로젝트 소개</a>에 있다.</p>
+  <ul class="case-list"><li><a href="W01.html#c1">통계적 사고</a></li><li><a href="W01.html#c2">데이터 탐색과 분포</a></li><li><a href="W01.html#c3">확률 기초</a></li><li><a href="W01.html#c4">기댓값 기반 의사결정</a></li><li><a href="W03.html#c1">가설검정의 논리</a></li><li><a href="W03.html#c3">1종 오류·2종 오류와 검정력</a></li><li><a href="W03.html#c4">효과크기와 실무적 중요성</a></li><li><a href="W03.html#c5">t-test의 세 가지 유형</a></li><li><a href="W03.html#c6">전후 비교의 함정과 개입효과</a></li><li><a href="W03.html#c7">ANOVA와 F검정</a></li><li><a href="W03.html#c8">사후분석 — Tukey HSD</a></li><li><a href="W04.html#c1">카이제곱 검정</a></li><li><a href="W04.html#c2">상관분석</a></li><li><a href="W04.html#c3">상관관계와 인과관계</a></li><li><a href="W04.html#c4">단순 선형 회귀와 R²</a></li><li><a href="W05.html#c1">다중 회귀와 다중공선성</a></li><li><a href="W05.html#c2">로지스틱 회귀</a></li><li><a href="W05.html#c3">분류 성능 지표</a></li><li><a href="W05.html#c4">회귀·예측 성능 지표</a></li><li><a href="W06.html#c1">설명·예측·기술의 구분</a></li></ul>
+
+  
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+</main>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

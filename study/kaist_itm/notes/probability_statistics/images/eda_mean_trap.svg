@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="530" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">평균 30분과 32분 — 어느 병원이 나은가</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">평균만 보면 A병원이 2분 낫다. 그런데 분포를 그려보면 이야기가 완전히 달라진다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#898781">강의자료 사례 (환자 600명, 교육용 가상 데이터)</text>
+<rect x="40" y="108" width="390" height="330" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="235.0" y="128" text-anchor="middle" font-size="14" fill="#2f7d52" font-weight="700">A병원 — 평균 30분</text>
+<rect x="99.7" y="314.5" width="5.6" height="15.5" fill="#2f7d52" opacity="0.5"/>
+<rect x="106.1" y="171.3" width="5.6" height="158.7" fill="#2f7d52" opacity="0.5"/>
+<rect x="112.5" y="160.0" width="5.6" height="170.0" fill="#2f7d52" opacity="0.5"/>
+<rect x="119.0" y="316.9" width="5.6" height="13.1" fill="#2f7d52" opacity="0.5"/>
+<rect x="125.4" y="329.4" width="5.6" height="0.6" fill="#2f7d52" opacity="0.5"/>
+<line x1="70" y1="330" x2="410" y2="330" stroke="#b9b6ae" stroke-width="1.2"/>
+<text x="74.0" y="346" text-anchor="middle" font-size="10" fill="#898781">0</text>
+<text x="151.0769230769231" y="346" text-anchor="middle" font-size="10" fill="#898781">60</text>
+<text x="228.15384615384616" y="346" text-anchor="middle" font-size="10" fill="#898781">120</text>
+<text x="305.2307692307692" y="346" text-anchor="middle" font-size="10" fill="#898781">180</text>
+<text x="382.3076923076923" y="346" text-anchor="middle" font-size="10" fill="#898781">240</text>
+<text x="235.0" y="364" text-anchor="middle" font-size="11" fill="#898781">대기시간 (분)</text>
+<line x1="112.5" y1="330" x2="112.5" y2="146" stroke="#a23b2d" stroke-width="2"/>
+<text x="112.53846153846155" y="140" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">평균 30</text>
+<line x1="112.8" y1="330" x2="112.8" y2="170" stroke="#184f95" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="132.76904623284662" y="164" text-anchor="start" font-size="11" fill="#184f95" font-weight="700">중앙값 30</text>
+<text x="74" y="386" text-anchor="start" font-size="11" fill="#898781">표준편차</text>
+<text x="404" y="386" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">2.9분</text>
+<text x="74" y="404" text-anchor="start" font-size="11" fill="#898781">가장 오래 기다린 환자</text>
+<text x="404" y="404" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">41분</text>
+<text x="235.0" y="428" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="600">언제 가도 30분쯤 기다린다</text>
+<rect x="470" y="108" width="390" height="330" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="665.0" y="128" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">B병원 — 평균 32분</text>
+<rect x="504.0" y="218.6" width="5.6" height="111.4" fill="#a23b2d" opacity="0.5"/>
+<rect x="510.4" y="160.0" width="5.6" height="170.0" fill="#a23b2d" opacity="0.5"/>
+<rect x="574.7" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="581.1" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="587.5" y="327.1" width="5.6" height="2.9" fill="#a23b2d" opacity="0.5"/>
+<rect x="593.9" y="327.1" width="5.6" height="2.9" fill="#a23b2d" opacity="0.5"/>
+<rect x="600.3" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="606.8" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="613.2" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="619.6" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="626.0" y="327.1" width="5.6" height="2.9" fill="#a23b2d" opacity="0.5"/>
+<rect x="632.5" y="328.2" width="5.6" height="1.8" fill="#a23b2d" opacity="0.5"/>
+<rect x="638.9" y="328.8" width="5.6" height="1.2" fill="#a23b2d" opacity="0.5"/>
+<rect x="645.3" y="328.8" width="5.6" height="1.2" fill="#a23b2d" opacity="0.5"/>
+<rect x="651.7" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="658.2" y="324.7" width="5.6" height="5.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="664.6" y="325.3" width="5.6" height="4.7" fill="#a23b2d" opacity="0.5"/>
+<rect x="671.0" y="328.2" width="5.6" height="1.8" fill="#a23b2d" opacity="0.5"/>
+<rect x="677.4" y="324.7" width="5.6" height="5.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="683.8" y="327.1" width="5.6" height="2.9" fill="#a23b2d" opacity="0.5"/>
+<rect x="690.3" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="696.7" y="325.3" width="5.6" height="4.7" fill="#a23b2d" opacity="0.5"/>
+<rect x="703.1" y="328.2" width="5.6" height="1.8" fill="#a23b2d" opacity="0.5"/>
+<rect x="735.2" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="741.7" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="748.1" y="328.8" width="5.6" height="1.2" fill="#a23b2d" opacity="0.5"/>
+<rect x="754.5" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="760.9" y="327.7" width="5.6" height="2.3" fill="#a23b2d" opacity="0.5"/>
+<rect x="767.3" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="773.8" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="780.2" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="786.6" y="328.2" width="5.6" height="1.8" fill="#a23b2d" opacity="0.5"/>
+<rect x="793.0" y="328.2" width="5.6" height="1.8" fill="#a23b2d" opacity="0.5"/>
+<rect x="799.5" y="328.8" width="5.6" height="1.2" fill="#a23b2d" opacity="0.5"/>
+<rect x="805.9" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<rect x="812.3" y="328.8" width="5.6" height="1.2" fill="#a23b2d" opacity="0.5"/>
+<rect x="818.7" y="329.4" width="5.6" height="0.6" fill="#a23b2d" opacity="0.5"/>
+<line x1="500" y1="330" x2="840" y2="330" stroke="#b9b6ae" stroke-width="1.2"/>
+<text x="504.0" y="346" text-anchor="middle" font-size="10" fill="#898781">0</text>
+<text x="581.0769230769231" y="346" text-anchor="middle" font-size="10" fill="#898781">60</text>
+<text x="658.1538461538462" y="346" text-anchor="middle" font-size="10" fill="#898781">120</text>
+<text x="735.2307692307693" y="346" text-anchor="middle" font-size="10" fill="#898781">180</text>
+<text x="812.3076923076924" y="346" text-anchor="middle" font-size="10" fill="#898781">240</text>
+<text x="665.0" y="364" text-anchor="middle" font-size="11" fill="#898781">대기시간 (분)</text>
+<line x1="545.3" y1="330" x2="545.3" y2="146" stroke="#a23b2d" stroke-width="2"/>
+<text x="545.3393446963781" y="140" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">평균 32</text>
+<line x1="512.6" y1="330" x2="512.6" y2="170" stroke="#184f95" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="532.5996768401671" y="164" text-anchor="start" font-size="11" fill="#184f95" font-weight="700">중앙값 7</text>
+<text x="504" y="386" text-anchor="start" font-size="11" fill="#898781">표준편차</text>
+<text x="834" y="386" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">57.5분</text>
+<text x="504" y="404" text-anchor="start" font-size="11" fill="#898781">가장 오래 기다린 환자</text>
+<text x="834" y="404" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">248분</text>
+<text x="665.0" y="428" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="600">대부분 금방, 그러나 20명 중 1명은 3시간 넘게</text>
+<rect x="60" y="474" width="780" height="0" fill="none"/>
+<text x="450" y="468" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">B병원은 80%가 10분 이내지만 5%는 3시간 이상 기다린다. 평균 32분은 그 어느 쪽도 설명하지 못한다.</text>
+<text x="450" y="494" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">평균이 2분 나쁘다는 이유로 B병원을 택한다면, 20명 중 1명의 경험을 통째로 놓치는 결정이다.</text>
+<text x="450" y="518" text-anchor="middle" font-size="11.5" fill="#898781">평균·중앙값·표준편차는 각각 다른 질문에 답한다. 하나만 보는 것은 코끼리 다리만 만지는 것이다.</text>
+</svg>

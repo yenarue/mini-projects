@@ -117,7 +117,8 @@ window.ITM = {
       id: '2026-summer', label: '2026 여름학기', start: '2026-06-22', current: false,
       courses: [
         { code: 'CC.50011', name: '확률및통계학', professor: '', schedule: '', color: '--term',
-          notes: { status: 'planned' }, links: [] }
+          notes: { status: 'live', url: 'notes/probability_statistics/',
+            extraLinks: [{ label: '🧭 검정 방법 선택', url: 'notes/probability_statistics/guide.html' }, { label: '🎲 시뮬레이터', url: 'notes/probability_statistics/lab.html' }] }, links: [] }
       ]
     },
     {
@@ -242,6 +243,8 @@ window.ITM = {
     { title: 'KAIST ITM 학업 대시보드', desc: '과목·일정·개념정리·프로젝트를 링크 하나로 (W03 과제1)', category: 'study', courses: ['ITM69000'], url: 'index.html', status: 'live' },
     { title: '혁신생태계론 개념정리 사이트', desc: '주차별 개념 정리와 검색, 주차를 넘나드는 개념 지도, 누적 범위 퀴즈 셀프테스트', category: 'study', courses: ['ITM60034'], url: 'notes/innovation_ecosystem/', status: 'live',
       extraLinks: [{ label: '🗺️ 개념 지도', url: 'notes/innovation_ecosystem/map.html' }, { label: '🏷️ 퀴즈', url: 'notes/innovation_ecosystem/quiz.html' }] },
+    { title: '확률및통계학 개념정리 사이트', desc: '주차별 개념 31개, 검정 방법 선택 도우미, 중심극한정리·신뢰구간·검정력·베이즈 시뮬레이터, 개념 지도', category: 'study', courses: ['CC.50011'], url: 'notes/probability_statistics/', status: 'live',
+      extraLinks: [{ label: '🧭 검정 방법 선택', url: 'notes/probability_statistics/guide.html' }, { label: '🎲 시뮬레이터', url: 'notes/probability_statistics/lab.html' }] },
     { title: '이노베이션 경영 개념 정리', desc: '기말시험 대비 핵심 개념 요약', category: 'study', courses: ['ITM50001'], url: 'notes/innovation_management_review/', status: 'live' },
     { title: '그림을 그리지 않고, 그림을 만드는 방법', desc: 'Mermaid와 생성형 AI를 활용한 다이어그램 시각화 · 모노즈쿠리 W08 미니세미나', category: 'presentation', courses: ['ITM60062'], url: 'projects/mermaid-dsm-presentation/', status: 'live', linkLabel: '발표 보기' }
   ],

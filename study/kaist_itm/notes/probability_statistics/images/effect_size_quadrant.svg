@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="500" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">p-value와 효과크기 — 네 조합, 네 가지 판단</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">좋은 분석가는 p-value만 보고 결론 내리지 않는다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">가로축 = 통계적 유의성(우연으로 설명되는가) · 세로축 = 효과크기(차이가 실무적으로 큰가)</text>
+<rect x="200" y="120" width="300" height="145" fill="#2f7d52" opacity="0.07" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="350.0" y="150" text-anchor="middle" font-size="14" fill="#2f7d52" font-weight="700">p 작고 효과도 큼</text>
+<text x="350.0" y="176" text-anchor="middle" font-size="12" fill="#52514e">강한 근거</text>
+<text x="350.0" y="202" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">실행 가능성 높음</text>
+<text x="350.0" y="232" text-anchor="middle" font-size="11" fill="#898781">바로 의사결정에 쓸 수 있는 유일한 칸</text>
+<rect x="500" y="120" width="300" height="145" fill="#7a5200" opacity="0.07" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="650.0" y="150" text-anchor="middle" font-size="14" fill="#7a5200" font-weight="700">p 크지만 효과 큼</text>
+<text x="650.0" y="176" text-anchor="middle" font-size="12" fill="#52514e">증거 부족 가능</text>
+<text x="650.0" y="202" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">표본 확대·추가 연구</text>
+<text x="650.0" y="232" text-anchor="middle" font-size="11" fill="#898781">검정력 부족을 의심 — 버릴 결과가 아니다</text>
+<rect x="200" y="265" width="300" height="145" fill="#a23b2d" opacity="0.07" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="350.0" y="295" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">p 작지만 효과 작음</text>
+<text x="350.0" y="321" text-anchor="middle" font-size="12" fill="#52514e">유의하지만 영향 작음</text>
+<text x="350.0" y="347" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">비용 대비 검토 필요</text>
+<text x="350.0" y="377" text-anchor="middle" font-size="11" fill="#898781">대규모 데이터에서 가장 흔한 함정</text>
+<rect x="500" y="265" width="300" height="145" fill="#898781" opacity="0.07" stroke="#e6e4df" stroke-width="1.5"/>
+<text x="650.0" y="295" text-anchor="middle" font-size="14" fill="#898781" font-weight="700">p 크고 효과 작음</text>
+<text x="650.0" y="321" text-anchor="middle" font-size="12" fill="#52514e">차이 근거 약함</text>
+<text x="650.0" y="347" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">실행 필요성 낮음</text>
+<text x="650.0" y="377" text-anchor="middle" font-size="11" fill="#898781">가장 깔끔한 '하지 말자'</text>
+<text x="350.0" y="104" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">p &lt; α  (유의함)</text>
+<text x="650.0" y="104" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">p ≥ α  (유의하지 않음)</text>
+<text transform="translate(178,192.5) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">효과크기 큼</text>
+<text transform="translate(178,337.5) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">효과크기 작음</text>
+<rect x="60" y="435" width="780" height="46" rx="9" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="455" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">강의 사례 — 전환율 10.00% → 10.15%(차이 0.15%p)가 p = 0.001로 나오려면, 각 군 약 100만 명이 필요하다.</text>
+<text x="450" y="474" text-anchor="middle" font-size="12" fill="#52514e">표본이 커질수록 p-value는 '차이가 있는가'만 답하고, '실행할 가치가 있는가'는 효과크기가 답한다.</text>
+</svg>

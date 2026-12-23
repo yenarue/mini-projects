@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 555" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="555" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">틀린 모형이 예측을 더 잘할 수 있다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">참 모형은 y = 1.0·x₁ + 0.30·x₂ + ε (x₁·x₂ 상관 0.75). 여기서 x₂를 일부러 빼면 계수가 편향된다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">그런데 표본이 작을 때는, 그 편향된 모형이 새 데이터를 더 잘 맞힌다</text>
+<rect x="60" y="150" width="370" height="210" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="245.0" y="142" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">① x₁ 계수의 분포 (n = 15, 6,000회 반복)</text>
+<rect x="60.0" y="320.4" width="7.8" height="9.6" fill="#184f95" opacity="0.40"/>
+<rect x="68.4" y="318.5" width="7.8" height="11.5" fill="#184f95" opacity="0.40"/>
+<rect x="76.8" y="311.3" width="7.8" height="18.7" fill="#184f95" opacity="0.40"/>
+<rect x="85.2" y="311.3" width="7.8" height="18.7" fill="#184f95" opacity="0.40"/>
+<rect x="93.6" y="304.0" width="7.8" height="26.0" fill="#184f95" opacity="0.40"/>
+<rect x="102.0" y="294.1" width="7.8" height="35.9" fill="#184f95" opacity="0.40"/>
+<rect x="110.5" y="291.8" width="7.8" height="38.2" fill="#184f95" opacity="0.40"/>
+<rect x="118.9" y="289.5" width="7.8" height="40.5" fill="#184f95" opacity="0.40"/>
+<rect x="127.3" y="269.2" width="7.8" height="60.8" fill="#184f95" opacity="0.40"/>
+<rect x="135.7" y="260.8" width="7.8" height="69.2" fill="#184f95" opacity="0.40"/>
+<rect x="144.1" y="251.7" width="7.8" height="78.3" fill="#184f95" opacity="0.40"/>
+<rect x="152.5" y="241.0" width="7.8" height="89.0" fill="#184f95" opacity="0.40"/>
+<rect x="160.9" y="236.4" width="7.8" height="93.6" fill="#184f95" opacity="0.40"/>
+<rect x="169.3" y="222.3" width="7.8" height="107.7" fill="#184f95" opacity="0.40"/>
+<rect x="177.7" y="228.0" width="7.8" height="102.0" fill="#184f95" opacity="0.40"/>
+<rect x="186.1" y="216.1" width="7.8" height="113.9" fill="#184f95" opacity="0.40"/>
+<rect x="194.5" y="210.4" width="7.8" height="119.6" fill="#184f95" opacity="0.40"/>
+<rect x="203.0" y="202.0" width="7.8" height="128.0" fill="#184f95" opacity="0.40"/>
+<rect x="211.4" y="218.0" width="7.8" height="112.0" fill="#184f95" opacity="0.40"/>
+<rect x="219.8" y="220.3" width="7.8" height="109.7" fill="#184f95" opacity="0.40"/>
+<rect x="228.2" y="233.7" width="7.8" height="96.3" fill="#184f95" opacity="0.40"/>
+<rect x="236.6" y="229.1" width="7.8" height="100.9" fill="#184f95" opacity="0.40"/>
+<rect x="245.0" y="223.0" width="7.8" height="107.0" fill="#184f95" opacity="0.40"/>
+<rect x="253.4" y="245.9" width="7.8" height="84.1" fill="#184f95" opacity="0.40"/>
+<rect x="261.8" y="255.9" width="7.8" height="74.1" fill="#184f95" opacity="0.40"/>
+<rect x="270.2" y="267.3" width="7.8" height="62.7" fill="#184f95" opacity="0.40"/>
+<rect x="278.6" y="267.0" width="7.8" height="63.0" fill="#184f95" opacity="0.40"/>
+<rect x="287.0" y="280.7" width="7.8" height="49.3" fill="#184f95" opacity="0.40"/>
+<rect x="295.5" y="288.0" width="7.8" height="42.0" fill="#184f95" opacity="0.40"/>
+<rect x="303.9" y="290.6" width="7.8" height="39.4" fill="#184f95" opacity="0.40"/>
+<rect x="312.3" y="297.9" width="7.8" height="32.1" fill="#184f95" opacity="0.40"/>
+<rect x="320.7" y="305.5" width="7.8" height="24.5" fill="#184f95" opacity="0.40"/>
+<rect x="329.1" y="312.4" width="7.8" height="17.6" fill="#184f95" opacity="0.40"/>
+<rect x="337.5" y="313.6" width="7.8" height="16.4" fill="#184f95" opacity="0.40"/>
+<rect x="345.9" y="311.7" width="7.8" height="18.3" fill="#184f95" opacity="0.40"/>
+<rect x="354.3" y="318.5" width="7.8" height="11.5" fill="#184f95" opacity="0.40"/>
+<rect x="362.7" y="323.1" width="7.8" height="6.9" fill="#184f95" opacity="0.40"/>
+<rect x="371.1" y="323.9" width="7.8" height="6.1" fill="#184f95" opacity="0.40"/>
+<rect x="379.5" y="326.2" width="7.8" height="3.8" fill="#184f95" opacity="0.40"/>
+<rect x="388.0" y="325.8" width="7.8" height="4.2" fill="#184f95" opacity="0.40"/>
+<rect x="396.4" y="326.9" width="7.8" height="3.1" fill="#184f95" opacity="0.40"/>
+<rect x="404.8" y="327.7" width="7.8" height="2.3" fill="#184f95" opacity="0.40"/>
+<rect x="413.2" y="328.9" width="7.8" height="1.1" fill="#184f95" opacity="0.40"/>
+<rect x="421.6" y="329.2" width="7.8" height="0.8" fill="#184f95" opacity="0.40"/>
+<rect x="60.0" y="330.0" width="7.8" height="0.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="68.4" y="330.0" width="7.8" height="0.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="76.8" y="330.0" width="7.8" height="0.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="85.2" y="329.7" width="7.8" height="0.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="93.6" y="328.9" width="7.8" height="1.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="102.0" y="328.9" width="7.8" height="1.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="110.5" y="328.9" width="7.8" height="1.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="118.9" y="325.2" width="7.8" height="4.8" fill="#a23b2d" opacity="0.40"/>
+<rect x="127.3" y="322.3" width="7.8" height="7.7" fill="#a23b2d" opacity="0.40"/>
+<rect x="135.7" y="320.5" width="7.8" height="9.5" fill="#a23b2d" opacity="0.40"/>
+<rect x="144.1" y="316.0" width="7.8" height="14.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="152.5" y="312.8" width="7.8" height="17.2" fill="#a23b2d" opacity="0.40"/>
+<rect x="160.9" y="301.2" width="7.8" height="28.8" fill="#a23b2d" opacity="0.40"/>
+<rect x="169.3" y="303.3" width="7.8" height="26.7" fill="#a23b2d" opacity="0.40"/>
+<rect x="177.7" y="289.3" width="7.8" height="40.7" fill="#a23b2d" opacity="0.40"/>
+<rect x="186.1" y="268.4" width="7.8" height="61.6" fill="#a23b2d" opacity="0.40"/>
+<rect x="194.5" y="254.4" width="7.8" height="75.6" fill="#a23b2d" opacity="0.40"/>
+<rect x="203.0" y="243.0" width="7.8" height="87.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="211.4" y="224.2" width="7.8" height="105.8" fill="#a23b2d" opacity="0.40"/>
+<rect x="219.8" y="208.9" width="7.8" height="121.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="228.2" y="203.9" width="7.8" height="126.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="236.6" y="207.6" width="7.8" height="122.4" fill="#a23b2d" opacity="0.40"/>
+<rect x="245.0" y="202.0" width="7.8" height="128.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="253.4" y="215.0" width="7.8" height="115.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="261.8" y="232.4" width="7.8" height="97.6" fill="#a23b2d" opacity="0.40"/>
+<rect x="270.2" y="240.3" width="7.8" height="89.7" fill="#a23b2d" opacity="0.40"/>
+<rect x="278.6" y="252.2" width="7.8" height="77.8" fill="#a23b2d" opacity="0.40"/>
+<rect x="287.0" y="266.8" width="7.8" height="63.2" fill="#a23b2d" opacity="0.40"/>
+<rect x="295.5" y="284.8" width="7.8" height="45.2" fill="#a23b2d" opacity="0.40"/>
+<rect x="303.9" y="292.2" width="7.8" height="37.8" fill="#a23b2d" opacity="0.40"/>
+<rect x="312.3" y="306.7" width="7.8" height="23.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="320.7" y="309.9" width="7.8" height="20.1" fill="#a23b2d" opacity="0.40"/>
+<rect x="329.1" y="318.4" width="7.8" height="11.6" fill="#a23b2d" opacity="0.40"/>
+<rect x="337.5" y="324.7" width="7.8" height="5.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="345.9" y="323.7" width="7.8" height="6.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="354.3" y="326.8" width="7.8" height="3.2" fill="#a23b2d" opacity="0.40"/>
+<rect x="362.7" y="326.0" width="7.8" height="4.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="371.1" y="328.1" width="7.8" height="1.9" fill="#a23b2d" opacity="0.40"/>
+<rect x="379.5" y="328.7" width="7.8" height="1.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="388.0" y="329.7" width="7.8" height="0.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="396.4" y="328.7" width="7.8" height="1.3" fill="#a23b2d" opacity="0.40"/>
+<rect x="404.8" y="330.0" width="7.8" height="0.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="413.2" y="330.0" width="7.8" height="0.0" fill="#a23b2d" opacity="0.40"/>
+<rect x="421.6" y="329.7" width="7.8" height="0.3" fill="#a23b2d" opacity="0.40"/>
+<line x1="209.4" y1="330" x2="209.4" y2="196.0" stroke="#184f95" stroke-width="2"/>
+<line x1="241.2" y1="330" x2="241.2" y2="196.0" stroke="#a23b2d" stroke-width="2"/>
+<line x1="208.0" y1="330" x2="208.0" y2="186.0" stroke="#0b0b0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="203.0" y="346" text-anchor="end" font-size="11" fill="#0b0b0b" font-weight="700">참값 β₁ = 1.0 ↓</text>
+<rect x="68" y="158" width="176" height="52" rx="6" fill="#ffffff" opacity="0.72"/>
+<rect x="78" y="167" width="12" height="12" rx="2" fill="#184f95" opacity="0.55"/>
+<text x="96" y="176" text-anchor="start" font-size="10.8" fill="#184f95" font-weight="700">올바른 모형  평균 1.01 · SD 0.46</text>
+<rect x="78" y="189" width="12" height="12" rx="2" fill="#a23b2d" opacity="0.55"/>
+<text x="96" y="198" text-anchor="start" font-size="10.8" fill="#a23b2d" font-weight="700">축약 모형 (x₁만)  평균 1.22 · SD 0.30</text>
+<text x="273.12" y="346" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">↑ 편향 +0.22</text>
+<text x="245.0" y="386" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="600">축약 모형은 중심이 어긋났지만(편향) 폭이 좁다(분산 작음)</text>
+<rect x="490" y="150" width="360" height="210" rx="9" fill="#f0efec" opacity="0.45"/>
+<text x="670.0" y="142" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">② 새 데이터에서의 예측오차 (검증 MSE)</text>
+<line x1="500" y1="360.0" x2="840" y2="360.0" stroke="#e6e4df" stroke-width="0.9"/>
+<text x="494" y="364.0" text-anchor="end" font-size="10" fill="#898781">1.0</text>
+<line x1="500" y1="307.5" x2="840" y2="307.5" stroke="#e6e4df" stroke-width="0.9"/>
+<text x="494" y="311.49999999999994" text-anchor="end" font-size="10" fill="#898781">1.1</text>
+<line x1="500" y1="255.0" x2="840" y2="255.0" stroke="#e6e4df" stroke-width="0.9"/>
+<text x="494" y="259.0" text-anchor="end" font-size="10" fill="#898781">1.2</text>
+<line x1="500" y1="202.5" x2="840" y2="202.5" stroke="#e6e4df" stroke-width="0.9"/>
+<text x="494" y="206.49999999999994" text-anchor="end" font-size="10" fill="#898781">1.3</text>
+<line x1="619.6" y1="202" x2="619.6" y2="354" stroke="#7a5200" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="490.0,172.1 526.0,219.6 562.0,265.1 598.0,287.8 634.0,299.4 670.0,318.2 706.0,326.9 742.0,335.6 778.0,343.8 814.0,349.4 850.0,352.1" fill="none" stroke="#184f95" stroke-width="2.6"/>
+<polyline points="490.0,230.5 526.0,252.2 562.0,280.6 598.0,291.9 634.0,298.8 670.0,310.7 706.0,316.9 742.0,323.5 778.0,328.2 814.0,332.1 850.0,333.8" fill="none" stroke="#a23b2d" stroke-width="2.6"/>
+<text x="490.0" y="378" text-anchor="middle" font-size="10.5" fill="#898781">12</text>
+<text x="598.0" y="378" text-anchor="middle" font-size="10.5" fill="#898781">25</text>
+<text x="706.0" y="378" text-anchor="middle" font-size="10.5" fill="#898781">50</text>
+<text x="850.0" y="378" text-anchor="middle" font-size="10.5" fill="#898781">200</text>
+<text x="619.6" y="194" text-anchor="middle" font-size="11" fill="#7a5200" font-weight="700">n ≈ 28에서 역전</text>
+<text x="497.2" y="276.0" text-anchor="start" font-size="11" fill="#a23b2d" font-weight="700">축약 모형</text>
+<text x="727.5999999999999" y="307.49999999999994" text-anchor="start" font-size="11" fill="#184f95" font-weight="700">올바른 모형</text>
+<text x="670.0" y="400" text-anchor="middle" font-size="12" fill="#52514e" font-weight="600">학습 표본 크기 n</text>
+<rect x="60" y="416" width="780" height="122" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="442" text-anchor="middle" font-size="12.5" fill="#184f95" font-weight="700">설명이 목적이라면 축약 모형은 실격이다 — x₁ 계수가 1.0이 아니라 1.22로 체계적으로 어긋난다.</text>
+<text x="450" y="468" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">예측이 목적이고 표본이 작다면 축약 모형이 낫다 — 편향은 생기지만 추정이 덜 흔들리기 때문이다.</text>
+<text x="450" y="496" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">이것이 Shmueli의 핵심 논증이다. '참인 모형'과 '잘 예측하는 모형'은 같지 않다.</text>
+<text x="450" y="520" text-anchor="middle" font-size="11.5" fill="#52514e">설명력이 높다고 예측력이 높은 것이 아니고, 그 반대도 마찬가지다.</text>
+</svg>

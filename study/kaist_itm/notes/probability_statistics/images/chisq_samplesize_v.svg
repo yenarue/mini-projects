@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="540" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">비율이 똑같아도 표본 크기가 결론을 가른다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">두 표의 구매율은 완전히 같다 — 광고 A 80%, 광고 B 40%</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">관련성의 세기(Cramér's V)도 똑같다. 달라지는 것은 p-value뿐이다</text>
+<rect x="45" y="105" width="380" height="330" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="235" y="131" text-anchor="middle" font-size="14.5" fill="#2f7d52" font-weight="700">표 A — 큰 표본</text>
+<text x="131" y="182" text-anchor="end" font-size="12" fill="#52514e" font-weight="700">광고 A</text>
+<rect x="140" y="160" width="200.0" height="30" fill="#184f95" opacity="0.82"/>
+<rect x="340.0" y="160" width="50.0" height="30" fill="#898781" opacity="0.35"/>
+<text x="240.0" y="180" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="700">80  (80%)</text>
+<text x="365.0" y="180" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="700">20</text>
+<text x="131" y="236" text-anchor="end" font-size="12" fill="#52514e" font-weight="700">광고 B</text>
+<rect x="140" y="214" width="100.0" height="30" fill="#184f95" opacity="0.82"/>
+<rect x="240.0" y="214" width="150.0" height="30" fill="#898781" opacity="0.35"/>
+<text x="190.0" y="234" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="700">40  (40%)</text>
+<text x="315.0" y="234" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="700">60</text>
+<text x="235" y="290" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">n = 200</text>
+<text x="225" y="318" text-anchor="end" font-size="11.5" fill="#898781">χ²</text>
+<text x="237" y="318" text-anchor="start" font-size="12.5" fill="#52514e" font-weight="700">33.33</text>
+<text x="225" y="342" text-anchor="end" font-size="11.5" fill="#898781">p-value</text>
+<text x="237" y="342" text-anchor="start" font-size="12.5" fill="#2f7d52" font-weight="700">&lt; 0.001</text>
+<text x="225" y="366" text-anchor="end" font-size="11.5" fill="#898781">Cramér's V</text>
+<text x="237" y="366" text-anchor="start" font-size="12.5" fill="#184f95" font-weight="700">0.408</text>
+<text x="225" y="390" text-anchor="end" font-size="11.5" fill="#898781">최소 기대빈도</text>
+<text x="237" y="390" text-anchor="start" font-size="12.5" fill="#52514e" font-weight="700">40</text>
+<text x="235" y="424" text-anchor="middle" font-size="12.5" fill="#2f7d52" font-weight="700">유의 — 관련이 있다고 볼 근거</text>
+<rect x="475" y="105" width="380" height="330" rx="10" fill="#f0efec" opacity="0.45"/>
+<text x="665" y="131" text-anchor="middle" font-size="14.5" fill="#a23b2d" font-weight="700">표 B — 같은 비율, 작은 표본</text>
+<text x="561" y="182" text-anchor="end" font-size="12" fill="#52514e" font-weight="700">광고 A</text>
+<rect x="570" y="160" width="200.0" height="30" fill="#184f95" opacity="0.82"/>
+<rect x="770.0" y="160" width="50.0" height="30" fill="#898781" opacity="0.35"/>
+<text x="670.0" y="180" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="700">8  (80%)</text>
+<text x="795.0" y="180" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="700">2</text>
+<text x="561" y="236" text-anchor="end" font-size="12" fill="#52514e" font-weight="700">광고 B</text>
+<rect x="570" y="214" width="100.0" height="30" fill="#184f95" opacity="0.82"/>
+<rect x="670.0" y="214" width="150.0" height="30" fill="#898781" opacity="0.35"/>
+<text x="620.0" y="234" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="700">4  (40%)</text>
+<text x="745.0" y="234" text-anchor="middle" font-size="11.5" fill="#52514e" font-weight="700">6</text>
+<text x="665" y="290" text-anchor="middle" font-size="13" fill="#0b0b0b" font-weight="700">n = 20</text>
+<text x="655" y="318" text-anchor="end" font-size="11.5" fill="#898781">χ²</text>
+<text x="667" y="318" text-anchor="start" font-size="12.5" fill="#52514e" font-weight="700">3.33</text>
+<text x="655" y="342" text-anchor="end" font-size="11.5" fill="#898781">p-value</text>
+<text x="667" y="342" text-anchor="start" font-size="12.5" fill="#a23b2d" font-weight="700">0.068</text>
+<text x="655" y="366" text-anchor="end" font-size="11.5" fill="#898781">Cramér's V</text>
+<text x="667" y="366" text-anchor="start" font-size="12.5" fill="#184f95" font-weight="700">0.408</text>
+<text x="655" y="390" text-anchor="end" font-size="11.5" fill="#898781">최소 기대빈도</text>
+<text x="667" y="390" text-anchor="start" font-size="12.5" fill="#a23b2d" font-weight="700">4</text>
+<text x="665" y="424" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">유의하지 않음 — 근거 부족</text>
+<rect x="60" y="452" width="780" height="72" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="478" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">같은 V = 0.408인데 p는 &lt;0.001과 0.068로 갈린다. p는 '관련이 있는가', V는 '얼마나 강한가'에 답한다.</text>
+<text x="450" y="504" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">표 B는 최소 기대빈도가 4 (&lt; 5)라서 카이제곱 근사가 불안하다 → Fisher 정확검정 권장 (p = 0.170)</text>
+</svg>

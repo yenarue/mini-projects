@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="500" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">보정하면 '유의한 쌍'이 셋에서 하나로 줄어든다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">강의 실습 데이터 — 세 치료법 A·B·C (각 40명), ANOVA F = 8.96, p = 0.0002</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">ANOVA가 유의하다고 해서 모든 쌍이 유의한 것은 아니다</text>
+<rect x="284" y="106" width="512" height="268" rx="10" fill="#f0efec" opacity="0.45"/>
+<line x1="300.0" y1="120" x2="300.0" y2="354" stroke="#e6e4df" stroke-width="1"/>
+<text x="300.0" y="372" text-anchor="middle" font-size="10.5" fill="#898781">0.00</text>
+<line x1="365.7" y1="120" x2="365.7" y2="354" stroke="#e6e4df" stroke-width="1"/>
+<text x="365.7142857142857" y="372" text-anchor="middle" font-size="10.5" fill="#898781">0.02</text>
+<line x1="464.3" y1="120" x2="464.3" y2="354" stroke="#a23b2d" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="464.2857142857143" y="372" text-anchor="middle" font-size="10.5" fill="#a23b2d" font-weight="700">0.05</text>
+<line x1="562.9" y1="120" x2="562.9" y2="354" stroke="#e6e4df" stroke-width="1"/>
+<text x="562.8571428571429" y="372" text-anchor="middle" font-size="10.5" fill="#898781">0.08</text>
+<line x1="661.4" y1="120" x2="661.4" y2="354" stroke="#e6e4df" stroke-width="1"/>
+<text x="661.4285714285714" y="372" text-anchor="middle" font-size="10.5" fill="#898781">0.11</text>
+<line x1="760.0" y1="120" x2="760.0" y2="354" stroke="#e6e4df" stroke-width="1"/>
+<text x="760.0" y="372" text-anchor="middle" font-size="10.5" fill="#898781">0.14</text>
+<text x="464.2857142857143" y="112" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">α = 0.05</text>
+<text x="288" y="169" text-anchor="end" font-size="14" fill="#0b0b0b" font-weight="700">A vs B</text>
+<text x="288" y="188" text-anchor="end" font-size="11" fill="#898781">평균차 +3.19</text>
+<line x1="441.9" y1="164" x2="646.3" y2="164" stroke="#a23b2d" stroke-width="2.2" opacity="0.5"/>
+<circle cx="441.9" cy="164" r="6" fill="#184f95" stroke="#fcfcfb" stroke-width="1.8"/>
+<circle cx="646.3" cy="164" r="6" fill="#a23b2d" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="441.9428571428571" y="150" text-anchor="middle" font-size="11" fill="#184f95" font-weight="700">0.0432</text>
+<text x="646.3142857142857" y="150" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">0.1054</text>
+<text x="804" y="169" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">유의 → 유의 아님</text>
+<text x="288" y="241" text-anchor="end" font-size="14" fill="#0b0b0b" font-weight="700">A vs C</text>
+<text x="288" y="260" text-anchor="end" font-size="11" fill="#898781">평균차 +6.60</text>
+<line x1="304.9" y1="236" x2="304.9" y2="236" stroke="#2f7d52" stroke-width="2.2" opacity="0.5"/>
+<circle cx="304.9" cy="236" r="6" fill="#2f7d52" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="304.92857142857144" y="222" text-anchor="middle" font-size="11" fill="#2f7d52" font-weight="700">0.0001  (보정해도 그대로)</text>
+<text x="804" y="241" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">유의 유지</text>
+<text x="288" y="313" text-anchor="end" font-size="14" fill="#0b0b0b" font-weight="700">B vs C</text>
+<text x="288" y="332" text-anchor="end" font-size="11" fill="#898781">평균차 +3.41</text>
+<line x1="400.2" y1="308" x2="556.0" y2="308" stroke="#a23b2d" stroke-width="2.2" opacity="0.5"/>
+<circle cx="400.2" cy="308" r="6" fill="#184f95" stroke="#fcfcfb" stroke-width="1.8"/>
+<circle cx="556.0" cy="308" r="6" fill="#a23b2d" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="400.2142857142857" y="294" text-anchor="middle" font-size="11" fill="#184f95" font-weight="700">0.0305</text>
+<text x="555.9571428571428" y="294" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">0.0779</text>
+<text x="804" y="313" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">유의 → 유의 아님</text>
+<text x="40" y="120" text-anchor="start" font-size="11.5" fill="#184f95" font-weight="700">■ 보정 없는</text>
+<text x="40" y="140" text-anchor="start" font-size="11.5" fill="#184f95" font-weight="700">   반복 t-test</text>
+<text x="40" y="170" text-anchor="start" font-size="11.5" fill="#a23b2d" font-weight="700">■ Tukey HSD</text>
+<text x="40" y="190" text-anchor="start" font-size="11.5" fill="#a23b2d" font-weight="700">   보정 후</text>
+<rect x="60" y="404" width="780" height="76" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="430" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">보정을 안 하면 세 쌍이 모두 유의해 보인다 — "A·B·C가 서로 다 다르다"는 결론이 나온다.</text>
+<text x="450" y="456" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">Tukey를 적용하면 살아남는 것은 A–C 하나뿐이다. C가 A보다 6.60 높다 — 그것이 이 데이터가 말할 수 있는 전부다.</text>
+</svg>

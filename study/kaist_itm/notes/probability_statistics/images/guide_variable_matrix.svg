@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="620" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">변수 유형이 분석 방법을 결정한다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">X(설명하려는 쪽)와 Y(설명되는 쪽)의 유형만 정하면 기법이 좁혀진다</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#898781">강의자료 W04-2 p.7 · p.47의 매트릭스를 이 위키의 문서와 연결한 것</text>
+<text x="536" y="96" text-anchor="middle" font-size="12.5" fill="#0b0b0b" font-weight="700">Y — 결과변수 (설명되는 쪽)</text>
+<text x="382.0" y="120" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">연속형</text>
+<text x="382.0" y="136" text-anchor="middle" font-size="10.5" fill="#898781">의료비·만족도·혈압·매출</text>
+<text x="690.0" y="120" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">범주형 · 이진형</text>
+<text x="690.0" y="136" text-anchor="middle" font-size="10.5" fill="#898781">구매/이탈/재입원 여부</text>
+<text transform="translate(44,236) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#0b0b0b" font-weight="700">X — 설명변수</text>
+<text x="212" y="182.0" text-anchor="end" font-size="12.5" fill="#184f95" font-weight="700">범주형</text>
+<text x="212" y="200.0" text-anchor="end" font-size="10" fill="#898781">집단 구분·치료법·광고유형</text>
+<rect x="228" y="140" width="308" height="96" fill="#2f7d52" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="382.0" y="162" text-anchor="middle" font-size="13" fill="#2f7d52" font-weight="700">t-test · ANOVA</text>
+<text x="244" y="182" text-anchor="start" font-size="10.3" fill="#52514e">· 두 집단 → t-test (Welch 기본)</text>
+<text x="244" y="199" text-anchor="start" font-size="10.3" fill="#52514e">· 셋 이상 → ANOVA → Tukey</text>
+<text x="244" y="216" text-anchor="start" font-size="10.3" fill="#52514e">· 같은 대상 전후 → 대응표본</text>
+<rect x="536" y="140" width="308" height="96" fill="#7a5200" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="690.0" y="162" text-anchor="middle" font-size="13" fill="#7a5200" font-weight="700">교차표 · 카이제곱</text>
+<text x="552" y="182" text-anchor="start" font-size="10.3" fill="#52514e">· 관측빈도 vs 기대빈도</text>
+<text x="552" y="199" text-anchor="start" font-size="10.3" fill="#52514e">· 세기는 Cramér's V</text>
+<text x="552" y="216" text-anchor="start" font-size="10.3" fill="#52514e">· 기대빈도 5 미만 → Fisher</text>
+<text x="212" y="278.0" text-anchor="end" font-size="12.5" fill="#184f95" font-weight="700">연속형</text>
+<text x="212" y="296.0" text-anchor="end" font-size="10" fill="#898781">광고비·대기시간·나이</text>
+<rect x="228" y="236" width="308" height="96" fill="#2a78d6" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="382.0" y="258" text-anchor="middle" font-size="13" fill="#2a78d6" font-weight="700">상관분석 · 단순회귀</text>
+<text x="244" y="278" text-anchor="start" font-size="10.3" fill="#52514e">· 관계의 존재·강도 → 상관 r</text>
+<text x="244" y="295" text-anchor="start" font-size="10.3" fill="#52514e">· "얼마나 변하나" → 회귀 β₁</text>
+<text x="244" y="312" text-anchor="start" font-size="10.3" fill="#52514e">· 산점도를 먼저 그린다</text>
+<rect x="536" y="236" width="308" height="96" fill="#a23b2d" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="690.0" y="258" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">로지스틱 회귀</text>
+<text x="552" y="278" text-anchor="start" font-size="10.3" fill="#52514e">· 확률을 출력한다</text>
+<text x="552" y="295" text-anchor="start" font-size="10.3" fill="#52514e">· 계수는 오즈비로 읽는다</text>
+<text x="552" y="312" text-anchor="start" font-size="10.3" fill="#52514e">· 평가는 정밀도·재현율·AUC</text>
+<text x="212" y="374.0" text-anchor="end" font-size="12.5" fill="#184f95" font-weight="700">여러 변수 혼합</text>
+<text x="212" y="392.0" text-anchor="end" font-size="10" fill="#898781">규모+업종+투자비중…</text>
+<rect x="228" y="332" width="308" height="96" fill="#2a78d6" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="382.0" y="354" text-anchor="middle" font-size="13" fill="#2a78d6" font-weight="700">다중 회귀</text>
+<text x="244" y="374" text-anchor="start" font-size="10.3" fill="#52514e">· "다른 조건이 같을 때"</text>
+<text x="244" y="391" text-anchor="start" font-size="10.3" fill="#52514e">· VIF로 다중공선성 점검</text>
+<text x="244" y="408" text-anchor="start" font-size="10.3" fill="#52514e">· 수정 R²로 과적합 확인</text>
+<rect x="536" y="332" width="308" height="96" fill="#a23b2d" opacity="0.06" stroke="#e6e4df" stroke-width="1.2"/>
+<text x="690.0" y="354" text-anchor="middle" font-size="13" fill="#a23b2d" font-weight="700">로지스틱 회귀 (다변량)</text>
+<text x="552" y="374" text-anchor="start" font-size="10.3" fill="#52514e">· 교란변수를 통제한 확률</text>
+<text x="552" y="391" text-anchor="start" font-size="10.3" fill="#52514e">· 같은 통제 논리 적용</text>
+<text x="552" y="408" text-anchor="start" font-size="10.3" fill="#52514e">· Y=1 정의를 먼저 정한다</text>
+<rect x="60" y="462" width="780" height="156" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="490" text-anchor="middle" font-size="13.5" fill="#0b0b0b" font-weight="700">표를 읽기 전에 먼저 정할 것 — 내 목적은 셋 중 무엇인가</text>
+<text x="150" y="520" text-anchor="middle" font-size="12.5" fill="#2f7d52" font-weight="700">기술 (Descriptive)</text>
+<text x="150" y="538" text-anchor="middle" font-size="11" fill="#52514e">"지금 어떤 상태인가"</text>
+<text x="150" y="556" text-anchor="middle" font-size="10.5" fill="#898781">기술통계·교차표·신뢰구간</text>
+<text x="450" y="520" text-anchor="middle" font-size="12.5" fill="#184f95" font-weight="700">설명 (Explanatory)</text>
+<text x="450" y="538" text-anchor="middle" font-size="11" fill="#52514e">"왜 그런가"</text>
+<text x="450" y="556" text-anchor="middle" font-size="10.5" fill="#898781">위 표의 기법 + 계수·효과크기</text>
+<text x="750" y="520" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">예측 (Predictive)</text>
+<text x="750" y="538" text-anchor="middle" font-size="11" fill="#52514e">"무엇이 일어날까"</text>
+<text x="750" y="556" text-anchor="middle" font-size="10.5" fill="#898781">같은 기법 + 검증 RMSE·AUC</text>
+<text x="450" y="586" text-anchor="middle" font-size="12" fill="#a23b2d" font-weight="700">목적이 다르면 같은 칸에서도 보고할 숫자가 달라진다 — 계수인가, 검증 오차인가.</text>
+</svg>

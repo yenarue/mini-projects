@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#898781"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="560" fill="#fcfcfb"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">분포 선택 의사결정 나무</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#52514e">"이 데이터가 어떻게 태어났는가"를 물으면 분포가 정해진다</text>
+
+  <!-- Q1 -->
+  <rect x="60" y="90" width="300" height="64" rx="12" fill="#f0efec" stroke="#898781" stroke-width="2"/>
+  <text x="210" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">결과가 두 가지뿐인가?</text>
+  <text x="210" y="138" text-anchor="middle" font-size="12" fill="#52514e">(성공/실패, 예/아니오)</text>
+
+  <!-- Q1 yes → Q1b -->
+  <line x1="360" y1="122" x2="440" y2="122" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="400" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#1c5cab">예</text>
+
+  <!-- Q1b -->
+  <rect x="445" y="90" width="180" height="64" rx="12" fill="#f0efec" stroke="#898781" stroke-width="2"/>
+  <text x="535" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">몇 번 시행하나?</text>
+  <text x="535" y="138" text-anchor="middle" font-size="12" fill="#52514e">(관심사가 '횟수'인가)</text>
+
+  <!-- Q1b → Bernoulli -->
+  <line x1="625" y1="106" x2="700" y2="106" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="662" y="96" text-anchor="middle" font-size="12" fill="#52514e">1번</text>
+  <rect x="705" y="84" width="160" height="46" rx="10" fill="#cde2fb" stroke="#2a78d6" stroke-width="2.5"/>
+  <text x="785" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#184f95">베르누이</text>
+  <text x="785" y="122" text-anchor="middle" font-size="11" fill="#52514e">예: 재입원 여부</text>
+
+  <!-- Q1b → Binomial -->
+  <line x1="625" y1="140" x2="700" y2="160" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="662" y="164" text-anchor="middle" font-size="12" fill="#52514e">n번 반복</text>
+  <rect x="705" y="140" width="160" height="46" rx="10" fill="#cde2fb" stroke="#2a78d6" stroke-width="2.5"/>
+  <text x="785" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#184f95">이항</text>
+  <text x="785" y="178" text-anchor="middle" font-size="11" fill="#52514e">예: 20개 중 불량 수</text>
+
+  <!-- Q1 no ↓ Q2 -->
+  <line x1="210" y1="154" x2="210" y2="230" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="188" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#a32d2c">아니오</text>
+
+  <!-- Q2 -->
+  <rect x="60" y="235" width="300" height="64" rx="12" fill="#f0efec" stroke="#898781" stroke-width="2"/>
+  <text x="210" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">단위 시간·공간의 사건 '건수'인가?</text>
+  <text x="210" y="283" text-anchor="middle" font-size="12" fill="#52514e">(하루에 몇 건, 시간당 몇 번)</text>
+
+  <!-- Q2 yes → Poisson -->
+  <line x1="360" y1="267" x2="700" y2="267" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="400" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#1c5cab">예</text>
+  <text x="530" y="257" text-anchor="middle" font-size="11" fill="#898781">드물게 발생하는 사건일수록 잘 맞음</text>
+  <rect x="705" y="244" width="160" height="46" rx="10" fill="#cde2fb" stroke="#2a78d6" stroke-width="2.5"/>
+  <text x="785" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#184f95">포아송</text>
+  <text x="785" y="282" text-anchor="middle" font-size="11" fill="#52514e">예: 하루 응급실 방문 수</text>
+
+  <!-- Q2 no ↓ Q3 -->
+  <line x1="210" y1="299" x2="210" y2="375" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="188" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#a32d2c">아니오</text>
+
+  <!-- Q3 -->
+  <rect x="60" y="380" width="300" height="64" rx="12" fill="#f0efec" stroke="#898781" stroke-width="2"/>
+  <text x="210" y="407" text-anchor="middle" font-size="14" font-weight="700" fill="#0b0b0b">연속으로 측정되는 값인가?</text>
+  <text x="210" y="428" text-anchor="middle" font-size="12" fill="#52514e">(키, 혈압, 의료비, 매출…)</text>
+
+  <!-- Q3 yes → Normal -->
+  <line x1="360" y1="412" x2="700" y2="412" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="400" y="402" text-anchor="middle" font-size="12" font-weight="700" fill="#1c5cab">예</text>
+  <text x="530" y="402" text-anchor="middle" font-size="11" fill="#898781">오른쪽 꼬리가 길면 로그정규 고려</text>
+  <rect x="705" y="389" width="160" height="46" rx="10" fill="#fdf1ea" stroke="#eb6834" stroke-width="2.5"/>
+  <text x="785" y="411" text-anchor="middle" font-size="15" font-weight="700" fill="#c94f1c">정규·로그정규</text>
+  <text x="785" y="427" text-anchor="middle" font-size="11" fill="#52514e">→ 별도 문서에서</text>
+
+  <!-- Q3 no -->
+  <line x1="210" y1="444" x2="210" y2="490" stroke="#898781" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="188" y="472" text-anchor="middle" font-size="12" font-weight="700" fill="#a32d2c">아니오</text>
+  <rect x="90" y="495" width="240" height="40" rx="10" fill="#fdecc7" stroke="#c98500" stroke-width="2"/>
+  <text x="210" y="520" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5200">데이터 생성 구조를 다시 관찰</text>
+
+  <!-- bottom caption -->
+  <rect x="420" y="480" width="450" height="60" rx="10" fill="#f0efec"/>
+  <text x="645" y="505" text-anchor="middle" font-size="12.5" fill="#0b0b0b">분포 선택은 데이터 분석의 출발점 —</text>
+  <text x="645" y="525" text-anchor="middle" font-size="12.5" fill="#0b0b0b">잘못 고르면 신뢰구간·검정·예측이 모두 흔들린다</text>
+</svg>

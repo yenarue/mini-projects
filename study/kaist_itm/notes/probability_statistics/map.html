@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="개념 간 연결 그래프">
+  <title>개념 지도 — 확률및통계학</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-map">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html" class="active" aria-current="page">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+<main class="page-map-main">
+  <h1>개념 지도</h1>
+  <p class="lede">
+    각 개념 문서의 "관련 개념"으로 이은 그래프다. 개념 31개 ·
+    연결 83개 · 그중 주차를 넘는 연결 <strong>37개</strong>는 굵고 진하게 표시했다.
+    노드의 색은 주차, <strong class="plain">크기는 연결 수</strong>다 — 클수록 여러 개념과 이어진 허브 개념이다.
+    개념을 클릭하면 바로 이어진 개념만 남기고 나머지를 흐리게 한다 — 한 번 더 누르면 개념 페이지로 간다.
+  </p>
+
+  <div class="map-controls">
+    <label class="ctrl ctrl-search">
+      <span>키워드</span>
+      <input type="search" id="map-q" placeholder="예: 표본, p-value, 회귀" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="ctrl ctrl-inline" title="키워드에 맞는 개념과 바로 이어진 개념도 함께 보여준다">
+      <input type="checkbox" id="map-q-near" checked>
+      <span>연결된 개념도</span>
+    </label>
+    <span class="map-q-count" id="map-q-count" aria-live="polite"></span>
+    <label class="ctrl">
+      <span>주차</span>
+      <select id="map-week">
+        <option value="all">전체</option>
+        <option value="W01">W01 · 통계적 사고, 데이터 탐색, 확률 기초</option><option value="W02">W02 · 확률분포와 표본추출, 신뢰의 측정</option><option value="W03">W03 · 가설검정과 집단 비교</option><option value="W04">W04 · 관계의 정량화</option><option value="W05">W05 · 다변량 분석과 분류</option><option value="W06">W06 · 통계와 머신러닝</option>
+      </select>
+    </label>
+    <label class="ctrl">
+      <span>흐름</span>
+      <select id="map-tag">
+        <option value="all">전체</option>
+        <option value="관계를 재고 예측한다">관계를 재고 예측한다</option><option value="데이터를 본다">데이터를 본다</option><option value="불확실성을 잰다">불확실성을 잰다</option><option value="주차 횡단">주차 횡단</option><option value="판단한다">판단한다</option><option value="프로젝트 사례">프로젝트 사례</option>
+      </select>
+    </label>
+    <label class="ctrl ctrl-inline">
+      <input type="checkbox" id="map-cross-only">
+      <span>주차 간 연결만</span>
+    </label>
+    <button type="button" id="map-relayout" class="side-btn">다시 배치</button>
+  </div>
+
+  <div class="map-wrap">
+    <svg id="map-svg" viewBox="0 0 960 680" role="img" aria-label="개념 관계 그래프"></svg>
+    <div class="map-zoom" role="group" aria-label="확대·축소">
+      <button type="button" id="map-zoom-in" aria-label="확대" title="확대 (+)">+</button>
+      <button type="button" id="map-zoom-out" aria-label="축소" title="축소 (−)">−</button>
+      <button type="button" id="map-zoom-fit" class="map-zoom-fit" title="전체 보기 (0)">전체</button>
+      <span class="map-zoom-level" id="map-zoom-level" aria-live="polite">100%</span>
+    </div>
+    <p class="map-zoom-hint">⌘/Ctrl + 스크롤·핀치·더블클릭으로 확대, 확대한 뒤 드래그로 이동</p>
+    <div class="map-tip" id="map-tip" hidden></div>
+    <aside class="map-focus" id="map-focus" aria-live="polite" hidden></aside>
+    <p class="map-empty" id="map-empty" hidden>조건에 맞는 개념이 없다.</p>
+  </div>
+  <p class="map-legend" id="map-legend"></p>
+
+  
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+</main>
+<script type="application/json" id="map-data">{"nodes":[{"id":"W01/1","week":"W01","no":1,"slug":"c1","title":"통계적 사고","en":"Statistical Thinking","href":"W01.html#c1","oneLine":"통계는 왜 '요약 기술'이 아니라 '판단 방법'인가?","tags":["데이터를 본다","프로젝트 사례"],"degree":6},{"id":"W01/2","week":"W01","no":2,"slug":"c2","title":"데이터 탐색과 분포","en":"Exploratory Data Analysis and Distributions","href":"W01.html#c2","oneLine":"데이터의 중심과 퍼짐을 어떻게 읽는가? 평균이 같아도 데이터가 전혀 다를 수 있는 이유는?","tags":["데이터를 본다","프로젝트 사례"],"degree":5},{"id":"W01/3","week":"W01","no":3,"slug":"c3","title":"확률 기초","en":"Probability Fundamentals","href":"W01.html#c3","oneLine":"불확실성을 숫자로 어떻게 표현하는가?","tags":["데이터를 본다","프로젝트 사례"],"degree":5},{"id":"W01/4","week":"W01","no":4,"slug":"c4","title":"기댓값 기반 의사결정","en":"Expected Value and Decision Making","href":"W01.html#c4","oneLine":"어떤 선택지가 '평균적으로' 더 나은가? 기댓값만 보면 안 되는 때는?","tags":["데이터를 본다","프로젝트 사례"],"degree":4},{"id":"W02/1","week":"W02","no":1,"slug":"c1","title":"조건부확률과 베이즈 정리","en":"Bayes' Theorem","href":"W02.html#c1","oneLine":"양성 판정이 나왔을 때 정말 병일 확률은? 증거로 판단을 어떻게 업데이트하는가?","tags":["불확실성을 잰다"],"degree":6},{"id":"W02/2","week":"W02","no":2,"slug":"c2","title":"확률분포 기초 (베르누이·이항·포아송)","en":"Probability Distributions (Bernoulli, Binomial, Poisson)","href":"W02.html#c2","oneLine":"데이터 생성 구조에 맞는 분포를 어떻게 고르는가?","tags":["불확실성을 잰다"],"degree":5},{"id":"W02/3","week":"W02","no":3,"slug":"c3","title":"정규분포와 Z-점수","en":"Normal Distribution & Z-score","href":"W02.html#c3","oneLine":"왜 모든 게 정규분포처럼 보이고, 실제로는 아닌가?","tags":["불확실성을 잰다"],"degree":6},{"id":"W02/4","week":"W02","no":4,"slug":"c4","title":"왜도와 첨도","en":"Skewness & Kurtosis","href":"W02.html#c4","oneLine":"평균 너머 분포의 '성격'을 어떻게 읽는가?","tags":["불확실성을 잰다"],"degree":5},{"id":"W02/5","week":"W02","no":5,"slug":"c5","title":"표본추출과 표본편향","en":"Sampling & Sampling Bias","href":"W02.html#c5","oneLine":"일부를 보고 전체를 말해도 되는 근거는? 큰 데이터가 왜 틀리는가?","tags":["불확실성을 잰다"],"degree":7},{"id":"W02/6","week":"W02","no":6,"slug":"c6","title":"표본오차와 표준오차","en":"Sampling Error & Standard Error","href":"W02.html#c6","oneLine":"표본은 얼마나 흔들리는가? 표본을 얼마나 모아야 하는가?","tags":["불확실성을 잰다"],"degree":5},{"id":"W02/7","week":"W02","no":7,"slug":"c7","title":"표본분포와 중심극한정리","en":"Sampling Distribution & Central Limit Theorem (CLT)","href":"W02.html#c7","oneLine":"표본 평균은 왜 정규분포에 가까워지는가?","tags":["불확실성을 잰다"],"degree":7},{"id":"W02/8","week":"W02","no":8,"slug":"c8","title":"신뢰구간","en":"Confidence Interval (CI)","href":"W02.html#c8","oneLine":"\"95% 신뢰구간\"은 정확히 무엇을 의미하는가?","tags":["불확실성을 잰다"],"degree":8},{"id":"W02/9","week":"W02","no":9,"slug":"c9","title":"Bootstrap","en":"Bootstrap","href":"W02.html#c9","oneLine":"수식이 없어도 불확실성을 어떻게 추정하는가?","tags":["불확실성을 잰다"],"degree":4},{"id":"W03/1","week":"W03","no":1,"slug":"c1","title":"가설검정의 논리","en":"Logic of Hypothesis Testing","href":"W03.html#c1","oneLine":"왜 \"차이가 없다\"는 가정에서 출발하는가?","tags":["판단한다","프로젝트 사례"],"degree":6},{"id":"W03/2","week":"W03","no":2,"slug":"c2","title":"p-value와 유의수준 α","en":"p-value & Significance Level","href":"W03.html#c2","oneLine":"p-value는 무엇이고, 무엇이 아닌가?","tags":["판단한다"],"degree":4},{"id":"W03/3","week":"W03","no":3,"slug":"c3","title":"1종 오류·2종 오류와 검정력","en":"Type I & Type II Errors, Statistical Power","href":"W03.html#c3","oneLine":"거짓 경보와 놓침 중 어느 쪽이 더 비싼가? \"유의하지 않다\"가 왜 \"효과가 없다\"가 아닌가?","tags":["판단한다","프로젝트 사례"],"degree":7},{"id":"W03/4","week":"W03","no":4,"slug":"c4","title":"효과크기와 실무적 중요성","en":"Effect Size and Practical Significance (Cohen's d)","href":"W03.html#c4","oneLine":"\"유의하다\"는 결과가 왜 \"실행하자\"는 뜻이 아닌가?","tags":["판단한다","프로젝트 사례"],"degree":7},{"id":"W03/5","week":"W03","no":5,"slug":"c5","title":"t-test의 세 가지 유형","en":"One-sample, Independent, and Paired t-tests (incl. Welch)","href":"W03.html#c5","oneLine":"두 평균을 비교할 때 어떤 t-test를 골라야 하는가?","tags":["판단한다","프로젝트 사례"],"degree":7},{"id":"W03/6","week":"W03","no":6,"slug":"c6","title":"전후 비교의 함정과 개입효과","en":"Pre-Post Comparison Pitfalls and Intervention Effects","href":"W03.html#c6","oneLine":"전후에 변화가 있었다면, 그건 개입 때문인가?","tags":["판단한다","프로젝트 사례"],"degree":4},{"id":"W03/7","week":"W03","no":7,"slug":"c7","title":"ANOVA와 F검정","en":"Analysis of Variance (ANOVA) and the F-test","href":"W03.html#c7","oneLine":"세 집단 이상을 왜 t-test 반복으로 비교하면 안 되는가?","tags":["판단한다","프로젝트 사례"],"degree":4},{"id":"W03/8","week":"W03","no":8,"slug":"c8","title":"사후분석 — Tukey HSD","en":"Post-hoc Analysis, Tukey's Honestly Significant Difference","href":"W03.html#c8","oneLine":"ANOVA가 유의하면, 어느 집단이 다른 것인가?","tags":["판단한다","프로젝트 사례"],"degree":4},{"id":"W04/1","week":"W04","no":1,"slug":"c1","title":"카이제곱 검정","en":"Chi-square Test of Independence","href":"W04.html#c1","oneLine":"범주형 변수 간 관련성은 어떻게 검정하는가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":5},{"id":"W04/2","week":"W04","no":2,"slug":"c2","title":"상관분석","en":"Correlation Analysis (Pearson's r)","href":"W04.html#c2","oneLine":"두 연속형 변수가 함께 움직이는 방향과 강도를 어떻게 요약하는가? 왜 숫자보다 산점도가 먼저인가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":5},{"id":"W04/3","week":"W04","no":3,"slug":"c3","title":"상관관계와 인과관계","en":"Correlation vs Causation","href":"W04.html#c3","oneLine":"함께 움직인다는 것과 원인이라는 것은 어떻게 다른가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":7},{"id":"W04/4","week":"W04","no":4,"slug":"c4","title":"단순 선형 회귀와 R²","en":"Simple Linear Regression and R-squared","href":"W04.html#c4","oneLine":"한 변수로 다른 변수를 얼마나 설명·예측할 수 있는가? R²가 낮으면 실패인가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":4},{"id":"W05/1","week":"W05","no":1,"slug":"c1","title":"다중 회귀와 다중공선성","en":"Multiple Regression and Multicollinearity (VIF)","href":"W05.html#c1","oneLine":"변수가 여러 개일 때 무엇이 진짜 효과인가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":6},{"id":"W05/2","week":"W05","no":2,"slug":"c2","title":"로지스틱 회귀","en":"Logistic Regression","href":"W05.html#c2","oneLine":"'예/아니오' 결과를 확률로 어떻게 예측하는가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":4},{"id":"W05/3","week":"W05","no":3,"slug":"c3","title":"분류 성능 지표","en":"Classification Metrics (Accuracy, Precision, Recall, ROC/AUC)","href":"W05.html#c3","oneLine":"정확도 95% 모델이 쓸모없을 수 있는 이유는?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":5},{"id":"W05/4","week":"W05","no":4,"slug":"c4","title":"회귀·예측 성능 지표","en":"Regression/Prediction Metrics (MSE, RMSE, MAE, MAPE)","href":"W05.html#c4","oneLine":"결과변수가 연속형인 모형은 무엇으로 평가하는가? R²만으로 부족한 이유는?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":4},{"id":"W06/1","week":"W06","no":1,"slug":"c1","title":"설명·예측·기술의 구분","en":"To Explain or to Predict? (Explanatory vs Predictive vs Descriptive Modeling)","href":"W06.html#c1","oneLine":"내 분석의 목적은 설명인가, 예측인가, 현황 기술인가? 목적이 다르면 무엇이 달라지는가?","tags":["관계를 재고 예측한다","프로젝트 사례"],"degree":6},{"id":"GUIDE/1","week":"GUIDE","no":1,"slug":"doc","title":"검정 방법 선택 가이드","en":"Choosing the Right Statistical Method","href":"guide.html#doc","oneLine":"이 상황에는 어떤 통계 기법을 써야 하는가?","tags":["주차 횡단"],"degree":4}],"edges":[{"source":"W01/1","target":"W01/3","crossWeek":false},{"source":"W01/1","target":"W02/5","crossWeek":true},{"source":"W01/1","target":"W03/1","crossWeek":true},{"source":"W01/1","target":"W06/1","crossWeek":true},{"source":"W01/2","target":"W01/1","crossWeek":false},{"source":"W01/2","target":"W02/4","crossWeek":true},{"source":"W01/2","target":"W02/3","crossWeek":true},{"source":"W01/2","target":"W04/2","crossWeek":true},{"source":"W01/3","target":"W02/1","crossWeek":true},{"source":"W01/3","target":"W02/2","crossWeek":true},{"source":"W01/3","target":"W01/4","crossWeek":false},{"source":"W01/4","target":"W01/1","crossWeek":false},{"source":"W01/4","target":"W03/3","crossWeek":true},{"source":"W01/4","target":"W02/4","crossWeek":true},{"source":"W02/1","target":"W02/2","crossWeek":false},{"source":"W02/1","target":"W02/3","crossWeek":false},{"source":"W02/1","target":"W05/3","crossWeek":true},{"source":"W02/2","target":"W02/3","crossWeek":false},{"source":"W02/2","target":"W02/4","crossWeek":false},{"source":"W02/2","target":"W02/7","crossWeek":false},{"source":"W02/3","target":"W02/4","crossWeek":false},{"source":"W02/3","target":"W02/7","crossWeek":false},{"source":"W02/3","target":"W02/8","crossWeek":false},{"source":"W02/5","target":"W02/6","crossWeek":false},{"source":"W02/5","target":"W02/7","crossWeek":false},{"source":"W02/5","target":"W02/8","crossWeek":false},{"source":"W02/6","target":"W02/7","crossWeek":false},{"source":"W02/6","target":"W02/8","crossWeek":false},{"source":"W02/7","target":"W02/8","crossWeek":false},{"source":"W02/7","target":"W02/4","crossWeek":false},{"source":"W02/8","target":"W02/9","crossWeek":false},{"source":"W02/9","target":"W02/7","crossWeek":false},{"source":"W02/9","target":"W02/5","crossWeek":false},{"source":"W02/9","target":"W02/6","crossWeek":false},{"source":"W03/1","target":"W03/2","crossWeek":false},{"source":"W03/1","target":"W03/3","crossWeek":false},{"source":"W03/1","target":"W02/8","crossWeek":true},{"source":"W03/1","target":"W03/5","crossWeek":false},{"source":"W03/2","target":"W03/3","crossWeek":false},{"source":"W03/2","target":"W03/4","crossWeek":false},{"source":"W03/2","target":"W02/1","crossWeek":true},{"source":"W03/3","target":"W03/4","crossWeek":false},{"source":"W03/3","target":"W05/3","crossWeek":true},{"source":"W03/4","target":"W02/8","crossWeek":true},{"source":"W03/4","target":"W03/5","crossWeek":false},{"source":"W03/5","target":"W03/7","crossWeek":false},{"source":"W03/5","target":"W02/6","crossWeek":true},{"source":"W03/6","target":"W03/5","crossWeek":false},{"source":"W03/6","target":"W04/3","crossWeek":true},{"source":"W03/6","target":"W02/5","crossWeek":true},{"source":"W03/6","target":"W03/1","crossWeek":false},{"source":"W03/7","target":"W03/8","crossWeek":false},{"source":"W03/7","target":"W03/4","crossWeek":false},{"source":"W03/7","target":"W03/3","crossWeek":false},{"source":"W03/8","target":"W03/5","crossWeek":false},{"source":"W03/8","target":"W03/3","crossWeek":false},{"source":"W03/8","target":"W02/8","crossWeek":true},{"source":"W04/1","target":"W02/1","crossWeek":true},{"source":"W04/1","target":"W03/4","crossWeek":true},{"source":"W04/1","target":"W04/3","crossWeek":false},{"source":"W04/1","target":"W05/2","crossWeek":true},{"source":"W04/2","target":"W04/3","crossWeek":false},{"source":"W04/2","target":"W04/4","crossWeek":false},{"source":"W04/2","target":"W05/1","crossWeek":true},{"source":"W04/2","target":"W03/4","crossWeek":true},{"source":"W04/3","target":"W05/1","crossWeek":true},{"source":"W04/3","target":"W02/5","crossWeek":true},{"source":"W04/4","target":"W05/1","crossWeek":true},{"source":"W04/4","target":"W04/3","crossWeek":false},{"source":"W04/4","target":"W05/4","crossWeek":true},{"source":"W05/1","target":"W05/2","crossWeek":false},{"source":"W05/2","target":"W05/3","crossWeek":false},{"source":"W05/2","target":"W01/3","crossWeek":true},{"source":"W05/3","target":"W06/1","crossWeek":true},{"source":"W05/4","target":"W05/3","crossWeek":false},{"source":"W05/4","target":"W05/1","crossWeek":false},{"source":"W05/4","target":"W06/1","crossWeek":true},{"source":"W06/1","target":"W05/1","crossWeek":true},{"source":"W06/1","target":"W04/3","crossWeek":true},{"source":"GUIDE/1","target":"W06/1","crossWeek":true},{"source":"GUIDE/1","target":"W01/2","crossWeek":true},{"source":"GUIDE/1","target":"W03/5","crossWeek":true},{"source":"GUIDE/1","target":"W04/1","crossWeek":true}]}</script>
+  <script src="js/main.js" defer></script>
+  <script src="js/map.js" defer></script>
+</body>
+</html>

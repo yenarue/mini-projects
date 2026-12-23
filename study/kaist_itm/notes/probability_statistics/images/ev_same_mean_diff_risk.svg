@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="540" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">기댓값이 같아도 위험은 전혀 다르다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">세 대안 모두 기댓값이 정확히 +111만원이다 — 그런데 하나만 고르라면?</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">기댓값은 분산(위험의 크기)을 반영하지 않는다</text>
+<rect x="32" y="108" width="268" height="268" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="32" y="108" width="268" height="4" rx="2" fill="#184f95"/>
+<text x="166.0" y="134" text-anchor="middle" font-size="14" fill="#184f95" font-weight="700">A  강의 사례</text>
+<rect x="56.0" y="152" width="154.0" height="26" fill="#184f95" opacity="0.6"/>
+<text x="133.0" y="170" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">70%</text>
+<rect x="210.0" y="152" width="66.0" height="26" fill="#a23b2d" opacity="0.32"/>
+<text x="243.0" y="170" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">30%</text>
+<text x="60" y="202" text-anchor="start" font-size="11" fill="#52514e">예방 성공 (70%)</text>
+<text x="272" y="202" text-anchor="end" font-size="12" fill="#184f95" font-weight="700">+180만원</text>
+<text x="60" y="222" text-anchor="start" font-size="11" fill="#52514e">예방 실패 (30%)</text>
+<text x="272" y="222" text-anchor="end" font-size="12" fill="#a23b2d" font-weight="700">-50만원</text>
+<line x1="56" y1="240" x2="276" y2="240" stroke="#e6e4df" stroke-width="1"/>
+<text x="166.0" y="256" text-anchor="middle" font-size="13.5" fill="#0b0b0b" font-weight="700">기댓값  +111만원</text>
+<text x="60" y="280" text-anchor="start" font-size="10.5" fill="#898781">표준편차</text>
+<text x="272" y="280" text-anchor="end" font-size="11.5" fill="#184f95" font-weight="700">105만원</text>
+<text x="60" y="299" text-anchor="start" font-size="10.5" fill="#898781">손실 확률</text>
+<text x="272" y="299" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">30%</text>
+<text x="60" y="318" text-anchor="start" font-size="10.5" fill="#898781">최악의 경우</text>
+<text x="272" y="318" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">-50만원</text>
+<text x="166.0" y="362" text-anchor="middle" font-size="11" fill="#52514e" font-weight="600">열 번 중 세 번은 손실</text>
+<rect x="316" y="108" width="268" height="268" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="316" y="108" width="268" height="4" rx="2" fill="#2f7d52"/>
+<text x="450.0" y="134" text-anchor="middle" font-size="14" fill="#2f7d52" font-weight="700">B  안전형</text>
+<rect x="340.0" y="152" width="198.0" height="26" fill="#2f7d52" opacity="0.6"/>
+<text x="439.0" y="170" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">90%</text>
+<rect x="538.0" y="152" width="22.0" height="26" fill="#2f7d52" opacity="0.6"/>
+<text x="344" y="202" text-anchor="start" font-size="11" fill="#52514e">소폭 절감 (90%)</text>
+<text x="556" y="202" text-anchor="end" font-size="12" fill="#2f7d52" font-weight="700">+120만원</text>
+<text x="344" y="222" text-anchor="start" font-size="11" fill="#52514e">최소 절감 (10%)</text>
+<text x="556" y="222" text-anchor="end" font-size="12" fill="#2f7d52" font-weight="700">+30만원</text>
+<line x1="340" y1="240" x2="560" y2="240" stroke="#e6e4df" stroke-width="1"/>
+<text x="450.0" y="256" text-anchor="middle" font-size="13.5" fill="#0b0b0b" font-weight="700">기댓값  +111만원</text>
+<text x="344" y="280" text-anchor="start" font-size="10.5" fill="#898781">표준편차</text>
+<text x="556" y="280" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">27만원</text>
+<text x="344" y="299" text-anchor="start" font-size="10.5" fill="#898781">손실 확률</text>
+<text x="556" y="299" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">0%</text>
+<text x="344" y="318" text-anchor="start" font-size="10.5" fill="#898781">최악의 경우</text>
+<text x="556" y="318" text-anchor="end" font-size="11.5" fill="#2f7d52" font-weight="700">+30만원</text>
+<text x="450.0" y="362" text-anchor="middle" font-size="11" fill="#52514e" font-weight="600">손실이 아예 없다</text>
+<rect x="600" y="108" width="268" height="268" rx="10" fill="#f0efec" opacity="0.45"/>
+<rect x="600" y="108" width="268" height="4" rx="2" fill="#a23b2d"/>
+<text x="734.0" y="134" text-anchor="middle" font-size="14" fill="#a23b2d" font-weight="700">C  고위험형</text>
+<rect x="624.0" y="152" width="22.0" height="26" fill="#a23b2d" opacity="0.6"/>
+<rect x="646.0" y="152" width="198.0" height="26" fill="#a23b2d" opacity="0.32"/>
+<text x="745.0" y="170" text-anchor="middle" font-size="11" fill="#a23b2d" font-weight="700">90%</text>
+<text x="628" y="202" text-anchor="start" font-size="11" fill="#52514e">대박 (10%)</text>
+<text x="840" y="202" text-anchor="end" font-size="12" fill="#a23b2d" font-weight="700">+1,200만원</text>
+<text x="628" y="222" text-anchor="start" font-size="11" fill="#52514e">소액 손실 (90%)</text>
+<text x="840" y="222" text-anchor="end" font-size="12" fill="#a23b2d" font-weight="700">-10만원</text>
+<line x1="624" y1="240" x2="844" y2="240" stroke="#e6e4df" stroke-width="1"/>
+<text x="734.0" y="256" text-anchor="middle" font-size="13.5" fill="#0b0b0b" font-weight="700">기댓값  +111만원</text>
+<text x="628" y="280" text-anchor="start" font-size="10.5" fill="#898781">표준편차</text>
+<text x="840" y="280" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">363만원</text>
+<text x="628" y="299" text-anchor="start" font-size="10.5" fill="#898781">손실 확률</text>
+<text x="840" y="299" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">90%</text>
+<text x="628" y="318" text-anchor="start" font-size="10.5" fill="#898781">최악의 경우</text>
+<text x="840" y="318" text-anchor="end" font-size="11.5" fill="#a23b2d" font-weight="700">-10만원</text>
+<text x="734.0" y="362" text-anchor="middle" font-size="11" fill="#52514e" font-weight="600">열 번 중 아홉 번은 손실</text>
+<rect x="32" y="396" width="836" height="122" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="424" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">기댓값만 보면 셋은 완전히 같은 선택지다. 그러나 실제 의사결정은 전혀 다르다.</text>
+<text x="450" y="448" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">자금 여유가 없다면 B, 여러 번 반복할 수 있고 손실을 견딜 수 있다면 A나 C.</text>
+<text x="450" y="476" text-anchor="middle" font-size="13.5" fill="#a23b2d" font-weight="700">E[X]는 '장기적 평균 결과'이지 '이번 한 번의 결과'가 아니다.</text>
+<text x="450" y="500" text-anchor="middle" font-size="12.5" fill="#a23b2d" font-weight="700">한 번만 하는 결정에서는 평균이 아니라 최악의 경우를 견딜 수 있는지를 먼저 본다.</text>
+</svg>

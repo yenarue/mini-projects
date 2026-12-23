@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="통계와 머신러닝 개념 정리 1개">
+  <title>W06 · 통계와 머신러닝 — 확률및통계학</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active" aria-current="page">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01<span class="weeknav-t"> 탐색·확률</span></a><a href="W02.html">W02<span class="weeknav-t"> 분포·표본</span></a><a href="W03.html">W03<span class="weeknav-t"> 검정·비교</span></a><a href="W04.html">W04<span class="weeknav-t"> 관계</span></a><a href="W05.html">W05<span class="weeknav-t"> 회귀·분류</span></a><a href="W06.html" class="active" aria-current="page">W06<span class="weeknav-t"> 설명·예측</span></a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W06 · 8/7–8/8 · 개념 1개</div>
+  <h1>통계와 머신러닝</h1>
+  
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c1" class="is-open">
+      <a href="#c1" data-concept="c1" class="active">
+        <span class="side-no">1</span>
+        <span class="side-title">설명·예측·기술의 구분</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c1-def" class="side-sub-sec" data-anchor="c1-def">정의</a></li>
+        <li><a href="#c1-h1" class="side-sub-h" data-anchor="c1-h1">목적이 다르면 무엇이 달라지는가</a></li>
+        <li><a href="#c1-intuition" class="side-sub-sec" data-anchor="c1-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c1-h2" class="side-sub-h" data-anchor="c1-h2">오해 ① &quot;잘 설명하는 모형이 잘 예측한다&quot;</a></li>
+        <li><a href="#c1-h3" class="side-sub-h" data-anchor="c1-h3">오해 ② &quot;변수는 이론이 지목한 것을 넣는다&quot;</a></li>
+        <li><a href="#c1-h4" class="side-sub-h" data-anchor="c1-h4">오해 ③ &quot;성능이 좋으면 좋은 모형이다&quot;</a></li>
+        <li><a href="#c1-h5" class="side-sub-h" data-anchor="c1-h5">오해 ④ &quot;복잡한 모형은 나쁘다 / 좋다&quot;</a></li>
+        <li><a href="#c1-h6" class="side-sub-h" data-anchor="c1-h6">이 주차의 강의 조각들이 여기서 모인다</a></li>
+        <li><a href="#c1-h7" class="side-sub-h" data-anchor="c1-h7">이 개념을 쓰는 상황 조건</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">통계와 머신러닝</h1>
+      <p class="week-meta">W06 · 8/7–8/8 · 개념 1개</p>
+      <p class="legend">자율학습 주차 — 대면 수업 없이 Shmueli(2010) 「To Explain or to Predict?」 강연·논문으로 학습했다.</p>
+    </div>
+    
+<section class="concept" id="c1">
+  <h2 class="concept-title">설명·예측·기술의 구분</h2>
+  <p class="concept-en">To Explain or to Predict? (Explanatory vs Predictive vs Descriptive Modeling)</p>
+  <p class="concept-q">내 분석의 목적은 설명인가, 예측인가, 현황 기술인가? 목적이 다르면 무엇이 달라지는가?</p>
+  <div class="concept-meta">
+    <span>W06 · 개념 1</span><span>출처 W06 자율학습 안내 · Galit Shmueli (2010) 「To Explain or to Predict?」 · 각 주차 「AI/ML 연결」 슬라이드</span>
+    <button type="button" class="focus-btn" data-focus-target="c1" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c1-oneliner"><h4>한 줄 정의</h4><p>통계 분석의 목적은 설명·예측·기술 셋으로 나뉘고, 목적이 다르면 모형을 만들고 평가하는 방식이 모두 달라진다.</p></div>
+  <div class="sec sec-def" id="c1-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>W06은 대면 수업 없이 이 주제로 자율학습을 한 주차다. 교수님이 Galit Shmueli의 강연(약 34분)과 논문을 안내하고, 그 관점으로 <strong>자기 프로젝트를 점검</strong>해 보라고 하셨다.</p>
+<ul>
+<li><strong>영상</strong> — <a href="https://youtu.be/vWH_HNfQVRI" target="_blank" rel="noopener">https://youtu.be/vWH_HNfQVRI</a></li>
+<li><strong>논문</strong> — Galit Shmueli (2010), <em>To Explain or to Predict?</em>, <em>Statistical Science</em> 25(3): <a href="https://www.stat.berkeley.edu/~aldous/157/Papers/shmueli.pdf" target="_blank" rel="noopener">https://www.stat.berkeley.edu/~aldous/157/Papers/shmueli.pdf</a></li>
+</ul>
+<p><strong>Shmueli의 주장을 한 문장으로 줄이면, 통계 모형에는 서로 다른 목적이 있고 목적에 따라 모형을 만들고 평가하는 방식이 전부 달라진다는 것이다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>묻는 것</th>
+<th>대표 질문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>설명 (Explanatory)</strong></td>
+<td>왜 그런가</td>
+<td>X가 Y에 영향을 주는가? 이론이 데이터와 맞는가?</td>
+</tr>
+<tr>
+<td><strong>예측 (Predictive)</strong></td>
+<td>무엇이 일어날까</td>
+<td>새 관측의 Y를 맞힐 수 있는가? 누가 그럴 것인가?</td>
+</tr>
+<tr>
+<td><strong>기술 (Descriptive)</strong></td>
+<td>지금 어떤 상태인가</td>
+<td>데이터가 어떻게 생겼는가? 현황을 어떻게 요약하는가?</td>
+</tr>
+</tbody></table>
+</div>
+<p>강의계획서의 주제는 &quot;설명과 예측의 차이&quot;라는 2분법이지만, <strong>자율학습 안내문은 &quot;설명·예측·현황 기술 중 무엇인지&quot;를 물었다.</strong> 실무에는 셋으로 나누는 편이 더 잘 맞는다. 실제로는 현황을 보여 주는 것(기술)뿐인데 원인을 설명하는 것처럼 쓴 보고서가 많기 때문이다.</p>
+<h3 id="c1-h1">목적이 다르면 무엇이 달라지는가</h3>
+<figure class="concept-diagram"><img src="images/explain_predict_three_goals.svg" alt="설명·예측·기술 — 무엇을 묻는가부터 과적합을 대하는 태도까지 전부 갈린다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">설명·예측·기술 — 무엇을 묻는가부터 과적합을 대하는 태도까지 전부 갈린다</figcaption></figure><p>이 문서는 사실 이 표 하나로 요약된다. <strong>같은 데이터, 같은 기법이라도 목적이 다르면 고르는 것이 달라진다.</strong></p>
+<p>강의자료에도 같은 이야기가 나온다. <a href="W05.html#c2">로지스틱 회귀</a> 슬라이드(W05-2 p.46)의 마지막 문장이다.</p>
+<blockquote><p><strong>&quot;계수를 해석하면 통계모형이고, 예측 성능을 평가하면 머신러닝 모델이 된다. 같은 모델이라도 어떤 질문을 던지느냐에 따라 통계적 도구가 되기도 하고 AI/ML 도구가 되기도 한다.&quot;</strong></p>
+</blockquote>
+</div>
+<div class="sec sec-intuition" id="c1-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c1-h2">오해 ① &quot;잘 설명하는 모형이 잘 예측한다&quot;</h3>
+<p><strong>Shmueli 논문에서 가장 중요하면서 가장 의외인 부분이다.</strong> 실제 구조를 정확히 담은 모형이 꼭 예측을 더 잘하는 건 아니다.</p>
+<p>참 모형이 y = 1.0·x₁ + 0.30·x₂ + ε (x₁·x₂ 상관 0.75)일 때, <strong>x₂를 일부러 빼고</strong> 두 모형을 비교해 봤다.</p>
+<figure class="concept-diagram"><img src="images/explain_predict_bias_variance.svg" alt="편향된 축약 모형이 표본이 작을 때 예측오차가 더 낮다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">편향된 축약 모형이 표본이 작을 때 예측오차가 더 낮다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>올바른 모형 검증 MSE</th>
+<th>축약 모형 검증 MSE</th>
+<th>승자</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td>1.358</td>
+<td><strong>1.247</strong></td>
+<td>축약</td>
+</tr>
+<tr>
+<td>25</td>
+<td>1.138</td>
+<td><strong>1.130</strong></td>
+<td>축약</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>1.063</strong></td>
+<td>1.082</td>
+<td>올바른</td>
+</tr>
+<tr>
+<td>200</td>
+<td><strong>1.015</strong></td>
+<td>1.050</td>
+<td>올바른</td>
+</tr>
+</tbody></table>
+</div>
+<p>x₂를 뺀 모형의 x₁ 계수는 <strong>1.22로 한쪽으로 치우쳤다</strong>(참값 1.0). 그런데 계수가 <strong>덜 흔들린다</strong>(SD 0.30 대 0.46).</p>
+<p><strong>설명이 목적이라면 x₂를 뺀 모형은 쓸 수 없다.</strong> 계수가 틀렸으니 &quot;x₁의 효과는 1.22&quot;라고 말할 수 없다. <a href="W05.html#c1">다중 회귀</a>에서 본 누락변수편향이 바로 이것이다.</p>
+<p><strong>그런데 예측이 목적이고 표본이 작다면 x₂를 뺀 모형이 더 낫다.</strong> 한쪽으로 치우치긴 해도 덜 흔들리기 때문이다. 이걸 <strong>편향–분산 트레이드오프</strong>라고 하는데, <strong>&quot;맞는 모형&quot;과 &quot;잘 맞히는 모형&quot;이 다른 이유</strong>가 여기 있다.</p>
+<p><strong>W05_1에서 배운 것이 예측에서는 뒤집힌다.</strong> 설명하려면 교란변수를 꼭 넣어야 하지만, 예측하려면 넣는 게 손해일 수 있다. <strong>같은 데이터에 정반대 조언이 둘 다 맞다. 목적이 다르기 때문이다.</strong></p>
+<h3 id="c1-h3">오해 ② &quot;변수는 이론이 지목한 것을 넣는다&quot;</h3>
+<p><strong>설명에서는 맞는 말이지만 예측에서는 기준이 다르다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>설명</th>
+<th>예측</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>변수 선택 기준</td>
+<td><strong>인과적 역할</strong> — 이론이 지목한 변수, 교란변수</td>
+<td><strong>예측 시점에 구할 수 있는가</strong></td>
+</tr>
+<tr>
+<td>상관만 있는 변수</td>
+<td>넣으면 해석이 오염된다</td>
+<td><strong>넣어도 된다</strong> — 대리지표라도 성능이 오르면 쓴다</td>
+</tr>
+<tr>
+<td>결과 이후에 생기는 변수</td>
+<td>논외</td>
+<td><strong>절대 금지</strong> — 데이터 누수(leakage)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>예측 모형에서 가장 흔한 사고는 데이터 누수다.</strong> &quot;재입원 예측 모형&quot;에 재입원한 뒤에야 기록되는 변수가 섞이면 AUC가 0.95까지 오르지만, 실제로 예측할 때는 그 변수가 없으니 쓸 수 없다. <a href="W05.html#c3">분류 성능 지표</a>에서 &quot;AUC가 0.9를 넘으면 데이터 누수를 의심하라&quot;고 한 이유다.</p>
+<p><strong>반대로 설명 모형에서는 &quot;예측에 도움이 되니까 넣자&quot;가 통하지 않는다.</strong> 원인과 결과 사이에 끼어 있는 변수를 통제하면 진짜 효과까지 지워진다 → <a href="W04.html#c3">상관관계와 인과관계</a>.</p>
+<h3 id="c1-h4">오해 ③ &quot;성능이 좋으면 좋은 모형이다&quot;</h3>
+<p><strong>무슨 성능을 말하는지부터 물어야 한다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>무엇으로 평가하는가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>설명</td>
+<td>계수·신뢰구간·p-value, R²·수정 R², 잔차 진단 → <a href="W04.html#c4">단순회귀</a>·<a href="W05.html#c1">다중회귀</a></td>
+</tr>
+<tr>
+<td>예측</td>
+<td><strong>검증 데이터에서의</strong> RMSE·MAE·AUC, 기준선 대비 개선폭 → <a href="W05.html#c4">회귀 성능 지표</a>·<a href="W05.html#c3">분류 성능 지표</a></td>
+</tr>
+<tr>
+<td>기술</td>
+<td>기술통계·분포·교차표, 신뢰구간 → <a href="W02.html#c8">신뢰구간</a></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>설명 목적의 R²를 예측 성능으로 보고하면 안 되고, 예측 목적의 AUC를 &quot;이 변수가 원인&quot;의 근거로 쓰면 안 된다.</strong> <a href="W05.html#c4">W05_4</a>에서 학습 R²가 0.900인 모형의 검증 R²가 −4.762였던 사례를 보면, 앞의 실수가 얼마나 위험한지 알 수 있다.</p>
+<h3 id="c1-h5">오해 ④ &quot;복잡한 모형은 나쁘다 / 좋다&quot;</h3>
+<p><strong>목적에 따라 답이 정반대다.</strong></p>
+<ul>
+<li><strong>설명</strong>: 계수를 해석할 수 있어야 하니 단순하고 들여다보기 쉬운 구조가 좋다. 이론적으로 근거 없는 변수는 넣지 않는다.</li>
+<li><strong>예측</strong>: 검증 성능을 기준으로 하니 <strong>속을 들여다볼 수 없는 모형도 괜찮다.</strong> 딥러닝처럼 해석이 어려운 모형도 성능이 좋으면 쓴다 (→ 참고자료 <code>W05_(참고) 인공지능(딥러닝).pdf</code>).</li>
+</ul>
+<p><strong>다만 예측 모형이라도 설명할 수 있어야 하는 분야가 있다.</strong> 의료·금융·채용처럼 결과가 개인에게 바로 영향을 주고 규제를 받는 분야다. 여기서는 &quot;성능이 좋으니 됐다&quot;가 통하지 않는다.</p>
+<h3 id="c1-h6">이 주차의 강의 조각들이 여기서 모인다</h3>
+<p>각 주차 끝에 하나씩 있던 「AI/ML 연결」 슬라이드를 여기 모았다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>주차</th>
+<th>슬라이드</th>
+<th>무엇을 말했나</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>W02-2 p.28</strong></td>
+<td>CLT와 Cross-Validation</td>
+<td>Train-Test 한 번의 결과는 <strong>표본 하나</strong>다. 교차검증으로 성능의 <strong>분포</strong>를 얻어야 한다 — <strong>&quot;정확도 92%&quot;보다 &quot;92% ± 1.5%&quot;가 정직하다</strong></td>
+</tr>
+<tr>
+<td><strong>W03-1 p.37</strong></td>
+<td>모델 성능 비교도 가설검정</td>
+<td>귀무가설 = &quot;두 모델의 성능 차이가 없다&quot;. 1종 오류 = 개선이 없는데 교체, 2종 오류 = 개선을 놓침</td>
+</tr>
+<tr>
+<td><strong>W03-2 p.47</strong></td>
+<td>같은 분할에서의 비교는 대응표본</td>
+<td>같은 fold로 두 모델을 평가했다면 <strong><a href="W03.html#c5">대응표본 t-test</a></strong> 구조다</td>
+</tr>
+<tr>
+<td><strong>W04-2 p.46</strong></td>
+<td>회귀는 머신러닝의 출발점</td>
+<td>카이제곱 = feature screening, 상관 = feature relationship, 단순회귀 = 가장 기본적인 supervised learning</td>
+</tr>
+<tr>
+<td><strong>W05-1 p.37</strong></td>
+<td>다중회귀는 ML로 가는 다리</td>
+<td>공통점은 여러 X로 Y를 설명·예측하는 것. <strong>차이는 통계가 계수·유의성·신뢰구간에, ML이 예측 성능·일반화에 관심을 둔다는 것</strong></td>
+</tr>
+<tr>
+<td><strong>W05-2 p.46</strong></td>
+<td>로지스틱 회귀는 통계와 ML의 접점</td>
+<td><strong>계수를 해석하면 통계모형, 예측 성능을 평가하면 ML 모델</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>W02-2의 내용이 실무에서 특히 쓸모 있다.</strong> 성능 숫자 하나만 보고하는 건 <a href="W02.html#c5">표본 하나로 모집단을 말하는 것</a>과 같다. <strong><a href="W02.html#c6">표준오차</a>를 붙여야 정직한 보고</strong>가 된다.</p>
+<h3 id="c1-h7">이 개념을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다. 가이드의 첫 질문인 &quot;분석의 목적이 무엇인가&quot;가 바로 이 문서의 내용이다.</p>
+</blockquote>
+<p><strong>분석을 시작하기 전에 목적부터 정한다</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>목적이 이것이라면</th>
+<th>기법의 축</th>
+<th>평가의 축</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>기술</strong> — 현황을 보고한다</td>
+<td>기술통계, 교차표, 시각화, <a href="W02.html#c8">신뢰구간</a></td>
+<td>표본 대표성, 추정 정밀도</td>
+</tr>
+<tr>
+<td><strong>설명</strong> — 관계를 규명한다</td>
+<td><a href="W03.html#c5">t-test</a>·<a href="W03.html#c7">ANOVA</a>·<a href="W04.html#c1">카이제곱</a>·<a href="W05.html#c1">회귀</a></td>
+<td>계수·신뢰구간·<a href="W03.html#c4">효과크기</a></td>
+</tr>
+<tr>
+<td><strong>예측</strong> — 새 관측을 맞힌다</td>
+<td>같은 기법 + 머신러닝</td>
+<td><strong>검증 데이터</strong>에서의 <a href="W05.html#c4">RMSE·MAE</a>·<a href="W05.html#c3">AUC</a></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>목적이 섞였을 때의 원칙</strong></p>
+<ul>
+<li>실무에서는 셋이 한 보고서에 들어가는 경우가 많다. 그때는 <strong>절(section)을 나누고 각 절의 목적을 명시</strong>한다</li>
+<li><strong>한 모형에 두 목적을 동시에 요구하지 않는다.</strong> 설명용 모형과 예측용 모형을 따로 적합하는 편이 낫다</li>
+<li>어느 쪽인지 헷갈리면 이렇게 물어라. <strong>&quot;이 결과로 무엇을 바꿀 것인가?&quot;</strong> 개입을 결정한다면 설명, 대상을 고른다면 예측, 보고만 한다면 기술이다</li>
+</ul>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트를 자율학습 4문항으로 되짚어 보면</strong> — 자율학습 안내문에서 해 보라고 한 점검이다.</p>
+<p><strong>① 분석의 주된 목적은 무엇이었나 → 설명(explanatory)이다.</strong> <span class="link-plain">최종보고서</span>의 RQ1·RQ2는 &quot;AI 활용이 정보화 성과 인식과 관련이 있는가, 통제 후에도 그런가&quot;였다. 새로운 기업의 성과를 맞히려던 게 아니었다.</p>
+<p><strong>② 목적에 맞는 방법과 평가 기준을 썼나 → 그렇다.</strong> 그래서 보고한 것이 RMSE가 아니라 <strong>계수(+0.198 → −0.011), 95% 신뢰구간, VIF, 수정 R², Tukey 보정 p</strong>였다. 위 표의 &#39;설명&#39; 열과 그대로 맞는다. 다만 RQ3의 <strong>AI 도입 준비도 모형(AUC 0.863)은 예측이 목적</strong>이었으니, 학습용과 검증용을 나눴는지 따져 봐야 한다. <strong>같은 보고서 안에 목적이 다른 모형 두 개가 있다는 걸 밝혔다면 더 정확했을 것이다.</strong></p>
+<p><strong>③ 결과를 의사결정에 어떻게 연결했나</strong> — &quot;AI 도입 여부가 아니라 디지털 기반과 전담 조직이 성과 인식을 가른다&quot;는 <strong>설명 목적에 맞는 결론</strong>이었다. 어디에 손을 쓸지 바꾸자는 제안이니 설명이 맞다.</p>
+<p><strong>④ 한계는 무엇인가</strong> — 관찰 자료이므로 <a href="W04.html#c3">인과를 말할 수 없다</a>. 통제한 건 측정한 변수뿐이고, DMI가 정말 원인인지도 확인하지 못했다.</p>
+<p><strong>실무 교훈</strong> — <strong>&quot;이 보고서의 목적은 설명인가 예측인가&quot;를 첫 장에 한 줄로 적어 두면, 어떤 기법과 지표를 쓸지가 저절로 정해진다.</strong> 이 한 줄이 없으면 계수와 AUC를 한 절에 섞어 놓고도 이상한 줄 모른다.</p>
+</blockquote>
+</div>
+<details class="sec sec-fold" id="c1-apply" data-sec="c1-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>목적</th>
+<th>왜 그런가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;대기시간이 만족도에 영향을 주는가&quot;</td>
+<td><strong>설명</strong></td>
+<td>대기시간을 줄일지 결정하려면 관계의 크기가 필요</td>
+</tr>
+<tr>
+<td>&quot;이 환자가 30일 내 재입원할까&quot;</td>
+<td><strong>예측</strong></td>
+<td>누구를 집중관리할지 고르는 것 — 이유는 부차적</td>
+</tr>
+<tr>
+<td>&quot;올해 우리 고객 구성은 어떤가&quot;</td>
+<td><strong>기술</strong></td>
+<td>현황 보고. 추론도 예측도 아니다</td>
+</tr>
+<tr>
+<td>&quot;신약이 효과가 있는가&quot; (RCT)</td>
+<td><strong>설명</strong></td>
+<td>인과 추론이 목적. 무작위 배정이 그것을 가능하게 함</td>
+</tr>
+<tr>
+<td>&quot;다음 분기 수요는 얼마인가&quot;</td>
+<td><strong>예측</strong></td>
+<td>왜 오르는지보다 얼마나 오르는지가 중요</td>
+</tr>
+<tr>
+<td>&quot;어떤 요인이 이탈을 유발하는가&quot;</td>
+<td><strong>설명</strong></td>
+<td>개입 지점을 찾는 것</td>
+</tr>
+<tr>
+<td>&quot;누가 이탈할 것인가&quot;</td>
+<td><strong>예측</strong></td>
+<td>같은 주제, 다른 목적 — <strong>모형도 지표도 달라진다</strong></td>
+</tr>
+<tr>
+<td>&quot;지역별 백신 접종률 현황&quot;</td>
+<td><strong>기술</strong></td>
+<td>신뢰구간은 필요하지만 인과·예측은 아님</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>여섯 번째와 일곱 번째를 나란히 보자.</strong> 같은 이탈 문제인데 목적이 다르니 변수도, 모형도, 평가 지표도 달라진다.</p>
+</div>
+</details>
+<details class="sec sec-fold" id="c1-script" data-sec="c1-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;분석을 시작하기 전에 딱 하나만 정하면 됩니다. <strong>우리가 알고 싶은 게 &#39;왜&#39;인가, &#39;누가&#39;인가, 아니면 &#39;지금 어떤 상태&#39;인가.</strong></p>
+<p>&#39;왜 이탈하는가&#39;를 알고 싶으면 <strong>설명</strong>입니다. 원인을 찾아서 뭔가를 바꾸려는 거죠. 이때는 계수가 정확해야 하고, 다른 요인을 꼼꼼히 통제해야 합니다.</p>
+<p>&#39;누가 이탈할 것인가&#39;는 <strong>예측</strong>입니다. 이유는 몰라도 되고, 명단만 정확하면 됩니다. 이때는 <strong>모델이 처음 보는 데이터</strong>에서 얼마나 맞히는지만 보면 되죠.</p>
+<p>재밌는 건, <strong>이 둘이 요구하는 모델이 서로 다르다</strong>는 겁니다. 이론적으로 정확한 모델이 예측은 더 못할 수도 있어요. 데이터가 적을 때는 변수를 덜 넣은 &#39;틀린&#39; 모델이 오히려 더 잘 맞히거든요.</p>
+<p><strong>그래서 목적을 먼저 정하지 않으면, 잘못된 잣대로 좋은 모델을 버리거나 나쁜 모델을 채택하게 됩니다.</strong>&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c1-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>통계 모형의 목적은 설명·예측·기술 셋이다.</strong> 목적이 다르면 변수 고르기, 모형 고르기, 평가 지표, 과적합을 대하는 태도가 전부 달라진다.</li>
+<li><strong>설명을 잘한다고 예측도 잘하는 건 아니다.</strong> 시뮬레이션에서 계수가 치우친 모형(x₂를 뺀 모형)이 표본이 작을 때(n이 약 28 미만) 검증 MSE가 더 낮았다. 편향–분산 트레이드오프 때문이다.</li>
+<li><strong>W05_1에서 배운 것이 예측에서는 뒤집힌다.</strong> 설명하려면 교란변수를 꼭 넣어야 하지만, 예측하려면 빼는 편이 나을 수 있다. <strong>둘 다 맞다. 목적이 다를 뿐이다.</strong></li>
+<li><strong>변수를 고르는 기준도 다르다.</strong> 설명에서는 원인으로서의 역할을, 예측에서는 &quot;예측하는 시점에 그 값을 알 수 있는가&quot;를 본다. 예측 모형에서 가장 큰 사고는 데이터 누수다.</li>
+<li><strong>평가 지표를 섞지 마라.</strong> 설명은 계수와 신뢰구간, 예측은 <strong>검증 데이터</strong>의 RMSE·AUC, 기술은 기술통계와 신뢰구간으로 본다.</li>
+<li><strong>각 주차의 「AI/ML 연결」이 여기서 하나로 모인다.</strong> 교차검증은 <a href="W02.html#c7">CLT</a>를 응용한 것이고, 모델 비교는 <a href="W03.html#c1">가설검정</a>이며, 같은 분할에서 비교하는 건 <a href="W03.html#c5">대응표본</a>이다. <strong>통계와 머신러닝은 다른 학문이 아니라, 같은 도구에 다른 질문을 던지는 것이다.</strong></li>
+<li><strong>의사결정 활용</strong> — 분석을 맡기거나 보고받을 때 <strong>&quot;이 결과로 무엇을 바꿀 것인가&quot;</strong>부터 물어보자. 어디에 손쓸지 정하려는 거라면 설명, 대상을 고르려는 거라면 예측, 보고만 하려는 거라면 기술이다. 이게 정해지면 기법과 지표는 저절로 따라온다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c1-related" data-sec="c1-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W05.html#c4">회귀·예측 성능 지표</a> — 예측 목적의 평가 도구. 학습 성능과 검증 성능을 나눠 보는 이유가 이 문서에서 완성된다</li>
+<li><a href="W05.html#c3">분류 성능 지표</a> — 예측 목적의 또 다른 평가 축. AUC &gt; 0.9면 데이터 누수를 의심하라는 경고가 여기서 설명된다</li>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — 설명 목적의 표준 도구. 누락변수편향의 교훈이 예측 맥락에서 뒤집힌다</li>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — 설명이 목적일 때 가장 조심해야 하는 부분</li>
+<li><a href="W04.html#c4">단순 선형 회귀와 R²</a> — &quot;R²가 낮아도 기울기가 필요하면 쓸 수 있다&quot;는 판단의 뿌리</li>
+<li><a href="W02.html#c7">표본분포와 중심극한정리</a> — 교차검증이 성능의 표본분포를 얻는 방법이라는 연결 (W02-2 p.28)</li>
+<li><a href="W03.html#c5">t-test의 세 가지 유형</a> — 같은 분할에서의 모델 비교는 대응표본 구조 (W03-2 p.47)</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 통계와 머신러닝의 접점. 이 문서의 주제 문장이 나온 곳 (W05-2 p.46)</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W05.html#c4">회귀·예측 성능 지표</a> · <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W04.html#c3">상관관계와 인과관계</a> · <a href="W05.html#c3">분류 성능 지표</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

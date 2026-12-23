@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="900" height="470" fill="#fcfcfb"/>
+
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0b0b0b">표본오차는 줄일 수 있지만, 편향은 크기로 못 줄인다</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#52514e">조준점(가운데) = 진짜 모수 · 다트 하나 = 하나의 표본에서 얻은 추정값</text>
+
+  <!-- ===== LEFT: 무작위 표본 ===== -->
+  <text x="230" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#184f95">무작위 표본 (편향 없음)</text>
+  <!-- target rings -->
+  <circle cx="230" cy="250" r="120" fill="#f0efec" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="230" cy="250" r="90" fill="#eceae6" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="230" cy="250" r="60" fill="#e4e2dd" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="230" cy="250" r="30" fill="#cde2fb" stroke="#2a78d6" stroke-width="2"/>
+  <!-- bullseye crosshair -->
+  <line x1="230" y1="120" x2="230" y2="380" stroke="#898781" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="100" y1="250" x2="360" y2="250" stroke="#898781" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- darts: scattered AROUND center -->
+  <g fill="#1c5cab">
+    <circle cx="212" cy="232" r="6"/>
+    <circle cx="252" cy="240" r="6"/>
+    <circle cx="224" cy="272" r="6"/>
+    <circle cx="258" cy="262" r="6"/>
+    <circle cx="200" cy="256" r="6"/>
+    <circle cx="242" cy="220" r="6"/>
+    <circle cx="234" cy="252" r="6"/>
+    <circle cx="216" cy="288" r="6"/>
+    <circle cx="272" cy="234" r="6"/>
+    <circle cx="196" cy="228" r="6"/>
+  </g>
+  <text x="230" y="408" text-anchor="middle" font-size="12.5" fill="#0b0b0b">평균적으로 조준점에 맞다 <tspan font-weight="700">(불편추정)</tspan></text>
+  <text x="230" y="428" text-anchor="middle" font-size="12" fill="#52514e">흩어짐 = <tspan font-weight="700" fill="#1c5cab">표본오차</tspan> → n을 늘리면 촘촘해진다</text>
+
+  <!-- ===== RIGHT: 편향된 표본 ===== -->
+  <text x="670" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#a32d2c">편향된 표본 (Sampling Bias)</text>
+  <circle cx="670" cy="250" r="120" fill="#f0efec" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="670" cy="250" r="90" fill="#eceae6" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="670" cy="250" r="60" fill="#e4e2dd" stroke="#d9d8d4" stroke-width="1.5"/>
+  <circle cx="670" cy="250" r="30" fill="#cde2fb" stroke="#2a78d6" stroke-width="2"/>
+  <line x1="670" y1="120" x2="670" y2="380" stroke="#898781" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="540" y1="250" x2="800" y2="250" stroke="#898781" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- darts: TIGHT cluster but OFF-center (upper right) -->
+  <g fill="#c0392b">
+    <circle cx="726" cy="196" r="6"/>
+    <circle cx="742" cy="206" r="6"/>
+    <circle cx="732" cy="214" r="6"/>
+    <circle cx="748" cy="190" r="6"/>
+    <circle cx="720" cy="208" r="6"/>
+    <circle cx="738" cy="198" r="6"/>
+    <circle cx="754" cy="204" r="6"/>
+    <circle cx="716" cy="192" r="6"/>
+    <circle cx="730" cy="184" r="6"/>
+    <circle cx="746" cy="216" r="6"/>
+  </g>
+  <!-- bias arrow: center to cluster -->
+  <line x1="670" y1="250" x2="726" y2="204" stroke="#a32d2c" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="704" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a32d2c">편향</text>
+  <text x="670" y="408" text-anchor="middle" font-size="12.5" fill="#0b0b0b">촘촘하지만 <tspan font-weight="700" fill="#a32d2c">체계적으로 빗나간다</tspan></text>
+  <text x="670" y="428" text-anchor="middle" font-size="12" fill="#52514e">n을 늘려도 중심은 그대로 → 정밀하게 <tspan font-weight="700">틀린다</tspan></text>
+
+  <!-- bottom formula strip -->
+  <rect x="250" y="446" width="400" height="0.1" fill="none"/>
+  <text x="450" y="462" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b0b0b">전체 오차 = 표본오차 (줄일 수 있음) + 편향 (수집 방법을 바꿔야 함)</text>
+</svg>

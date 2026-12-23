@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="470" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">신뢰구간 하나에 세 가지 정보가 들어 있다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">① 0을 포함하는가 (차이가 있는가)  ② 어디에 놓였는가 (방향과 크기)  ③ 얼마나 넓은가 (추정의 정확성)</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#52514e">신약의 혈압 강하 효과 · 평균 차이의 95% 신뢰구간 (mmHg)</text>
+<line x1="328.6" y1="106" x2="328.6" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="328.57142857142856" y="402" text-anchor="middle" font-size="11" fill="#898781">-2</text>
+<line x1="405.7" y1="106" x2="405.7" y2="384" stroke="#b9b6ae" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="405.7142857142857" y="402" text-anchor="middle" font-size="11" fill="#898781">0</text>
+<line x1="482.9" y1="106" x2="482.9" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="482.8571428571429" y="402" text-anchor="middle" font-size="11" fill="#898781">2</text>
+<line x1="560.0" y1="106" x2="560.0" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="560.0" y="402" text-anchor="middle" font-size="11" fill="#898781">4</text>
+<line x1="637.1" y1="106" x2="637.1" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="637.1428571428571" y="402" text-anchor="middle" font-size="11" fill="#898781">6</text>
+<line x1="714.3" y1="106" x2="714.3" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="714.2857142857142" y="402" text-anchor="middle" font-size="11" fill="#898781">8</text>
+<line x1="791.4" y1="106" x2="791.4" y2="384" stroke="#e6e4df" stroke-width="1"/>
+<text x="791.4285714285714" y="402" text-anchor="middle" font-size="11" fill="#898781">10</text>
+<text x="405.7142857142857" y="98" text-anchor="middle" font-size="11.5" fill="#0b0b0b" font-weight="700">0 = 차이 없음</text>
+<line x1="452.0" y1="142" x2="590.9" y2="142" stroke="#2f7d52" stroke-width="3.4"/>
+<line x1="452.0" y1="133" x2="452.0" y2="151" stroke="#2f7d52" stroke-width="3.4"/>
+<line x1="590.9" y1="133" x2="590.9" y2="151" stroke="#2f7d52" stroke-width="3.4"/>
+<circle cx="521.4" cy="142" r="6" fill="#2f7d52" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="275" y="147" text-anchor="end" font-size="13" fill="#0b0b0b" font-weight="700">1.2 ~ 4.8</text>
+<text x="275" y="167" text-anchor="end" font-size="11.5" fill="#52514e">차이가 있다는 증거가 비교적 강함</text>
+<text x="275" y="127" text-anchor="end" font-size="11" fill="#2f7d52" font-weight="700">실행 검토 가능</text>
+<line x1="386.4" y1="214" x2="529.1" y2="214" stroke="#7a5200" stroke-width="3.4"/>
+<line x1="386.4" y1="205" x2="386.4" y2="223" stroke="#7a5200" stroke-width="3.4"/>
+<line x1="529.1" y1="205" x2="529.1" y2="223" stroke="#7a5200" stroke-width="3.4"/>
+<circle cx="457.8" cy="214" r="6" fill="#7a5200" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="275" y="219" text-anchor="end" font-size="13" fill="#0b0b0b" font-weight="700">-0.5 ~ 3.2</text>
+<text x="275" y="239" text-anchor="end" font-size="11.5" fill="#52514e">차이가 없을 가능성을 배제하기 어려움</text>
+<text x="275" y="199" text-anchor="end" font-size="11" fill="#7a5200" font-weight="700">증거 부족 — 표본 확대</text>
+<line x1="409.6" y1="286" x2="417.3" y2="286" stroke="#a23b2d" stroke-width="3.4"/>
+<line x1="409.6" y1="277" x2="409.6" y2="295" stroke="#a23b2d" stroke-width="3.4"/>
+<line x1="417.3" y1="277" x2="417.3" y2="295" stroke="#a23b2d" stroke-width="3.4"/>
+<circle cx="413.4" cy="286" r="6" fill="#a23b2d" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="275" y="291" text-anchor="end" font-size="13" fill="#0b0b0b" font-weight="700">0.1 ~ 0.3</text>
+<text x="275" y="311" text-anchor="end" font-size="11.5" fill="#52514e">유의하지만 효과가 매우 작음</text>
+<text x="475" y="290" text-anchor="start" font-size="10.5" fill="#a23b2d">← 구간이 좁아 점처럼 보인다: 정밀하지만 미미한 효과</text>
+<text x="275" y="271" text-anchor="end" font-size="11" fill="#a23b2d" font-weight="700">비용 대비 실익 검토</text>
+<line x1="328.6" y1="358" x2="714.3" y2="358" stroke="#898781" stroke-width="3.4"/>
+<line x1="328.6" y1="349" x2="328.6" y2="367" stroke="#898781" stroke-width="3.4"/>
+<line x1="714.3" y1="349" x2="714.3" y2="367" stroke="#898781" stroke-width="3.4"/>
+<circle cx="521.4" cy="358" r="6" fill="#898781" stroke="#fcfcfb" stroke-width="1.8"/>
+<text x="275" y="363" text-anchor="end" font-size="13" fill="#0b0b0b" font-weight="700">-2.0 ~ 8.0</text>
+<text x="275" y="383" text-anchor="end" font-size="11.5" fill="#52514e">방향과 크기가 매우 불확실함</text>
+<text x="275" y="343" text-anchor="end" font-size="11" fill="#898781" font-weight="700">판단 보류 — 추가 연구</text>
+<text x="450" y="432" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">0을 포함하지 않아도(③) 효과가 무의미할 수 있고, 0을 포함해도(②) 효과가 없다는 뜻은 아니다.</text>
+<text x="450" y="455" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">p-value는 ①만 답한다. 신뢰구간은 셋을 한꺼번에 보여준다.</text>
+</svg>

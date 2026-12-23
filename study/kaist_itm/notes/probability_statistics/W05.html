@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ko" data-header="two">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="다변량 분석과 분류 개념 정리 4개">
+  <title>W05 · 다변량 분석과 분류 — 확률및통계학</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 테마·글자크기를 body가 그려지기 전에 <html>에 붙인다("no-flash").
+    // localStorage에 저장된 값이 없으면 OS 다크모드 설정을 1회 참고한다.
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('ps-theme');
+        var dark = theme ? theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+
+        var fontsize = localStorage.getItem('ps-fontsize') || 'md';
+        if (fontsize !== 'sm' && fontsize !== 'md' && fontsize !== 'lg') fontsize = 'md';
+        root.setAttribute('data-fontsize', fontsize);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="week.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="ps.css">
+</head>
+<body class="page-week">
+
+
+<header class="topbar">
+  <a class="topbar-home" href="../../index.html" title="KAIST ITM 대시보드로">← ITM</a>
+  <a class="topbar-brand" href="index.html"><span class="dot" aria-hidden="true"></span>확률및통계학</a>
+  <nav class="topbar-nav">
+    <a href="index.html">학기 지도</a>
+    <a href="W01.html" class="active" aria-current="page">주차별 개념</a>
+    <a href="guide.html">검정 방법 선택</a>
+    <a href="lab.html">시뮬레이터</a>
+    <a href="map.html">개념 지도</a>
+    <a href="projects.html">프로젝트</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="fontsize-control" id="fontsize-control" role="group" aria-label="글자 크기">
+      <button type="button" data-fontsize="sm" aria-label="글자 작게">A−</button>
+      <button type="button" data-fontsize="md" aria-label="글자 보통">A</button>
+      <button type="button" data-fontsize="lg" aria-label="글자 크게">A+</button>
+    </div>
+    <button type="button" id="search-open" class="search-trigger" aria-label="검색 열기">
+      <span class="search-icon" aria-hidden="true"></span><span class="search-label">검색</span><kbd>/</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="icon-btn" aria-label="다크모드 전환">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<div class="search-overlay" id="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="개념 검색">
+    <input type="search" id="search-input" placeholder="개념명 · 영어 · 본문 검색" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">↑↓ 이동 · Enter 열기 · Esc 닫기</p>
+  </div>
+</div>
+
+<nav class="weeknav" aria-label="주차별 개념 바로가기"><a href="W01.html">W01<span class="weeknav-t"> 탐색·확률</span></a><a href="W02.html">W02<span class="weeknav-t"> 분포·표본</span></a><a href="W03.html">W03<span class="weeknav-t"> 검정·비교</span></a><a href="W04.html">W04<span class="weeknav-t"> 관계</span></a><a href="W05.html" class="active" aria-current="page">W05<span class="weeknav-t"> 회귀·분류</span></a><a href="W06.html">W06<span class="weeknav-t"> 설명·예측</span></a></nav>
+<div class="layout" id="top">
+  
+<aside class="sidebar">
+  <div class="chapter-label">W05 · 7/31–8/1 · 개념 4개</div>
+  <h1>다변량 분석과 분류</h1>
+  
+  
+  <div class="side-tools">
+    <button type="button" id="expand-all" class="side-btn">전부 펼치기</button>
+    <button type="button" id="collapse-all" class="side-btn">전부 접기</button>
+  </div>
+  <nav><ul class="side-nav">
+    <li data-item="c1" class="is-open">
+      <a href="#c1" data-concept="c1" class="active">
+        <span class="side-no">1</span>
+        <span class="side-title">다중 회귀와 다중공선성</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c1-def" class="side-sub-sec" data-anchor="c1-def">정의</a></li>
+        <li><a href="#c1-h1" class="side-sub-h" data-anchor="c1-h1">다중공선성과 VIF</a></li>
+        <li><a href="#c1-intuition" class="side-sub-sec" data-anchor="c1-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c1-h2" class="side-sub-h" data-anchor="c1-h2">오해 ① &quot;통제하면 인과관계가 증명된다&quot;</a></li>
+        <li><a href="#c1-h3" class="side-sub-h" data-anchor="c1-h3">오해 ② &quot;계수가 이상하면 다중공선성 때문이다&quot;</a></li>
+        <li><a href="#c1-h4" class="side-sub-h" data-anchor="c1-h4">오해 ③ &quot;변수를 많이 넣을수록 좋은 모델이다&quot;</a></li>
+        <li><a href="#c1-h5" class="side-sub-h" data-anchor="c1-h5">오해 ④ 더미변수 함정</a></li>
+        <li><a href="#c1-h6" class="side-sub-h" data-anchor="c1-h6">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c2">
+      <a href="#c2" data-concept="c2">
+        <span class="side-no">2</span>
+        <span class="side-title">로지스틱 회귀</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c2-def" class="side-sub-sec" data-anchor="c2-def">정의</a></li>
+        <li><a href="#c2-h1" class="side-sub-h" data-anchor="c2-h1">왜 그냥 선형회귀를 쓰면 안 되는가</a></li>
+        <li><a href="#c2-h2" class="side-sub-h" data-anchor="c2-h2">오즈비 — 계수를 읽는 법</a></li>
+        <li><a href="#c2-intuition" class="side-sub-sec" data-anchor="c2-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c2-h3" class="side-sub-h" data-anchor="c2-h3">오해 ① &quot;오즈비 2배 = 확률 2배&quot;</a></li>
+        <li><a href="#c2-h4" class="side-sub-h" data-anchor="c2-h4">오해 ② &quot;출력이 0 아니면 1이다&quot;</a></li>
+        <li><a href="#c2-h5" class="side-sub-h" data-anchor="c2-h5">오해 ③ &quot;기준값은 0.5다&quot;</a></li>
+        <li><a href="#c2-h6" class="side-sub-h" data-anchor="c2-h6">오해 ④ 결과변수 이분화의 대가</a></li>
+        <li><a href="#c2-h7" class="side-sub-h" data-anchor="c2-h7">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c3">
+      <a href="#c3" data-concept="c3">
+        <span class="side-no">3</span>
+        <span class="side-title">분류 성능 지표</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c3-def" class="side-sub-sec" data-anchor="c3-def">정의</a></li>
+        <li><a href="#c3-h1" class="side-sub-h" data-anchor="c3-h1">혼동행렬 — 모든 지표의 출발점</a></li>
+        <li><a href="#c3-h2" class="side-sub-h" data-anchor="c3-h2">ROC 곡선과 AUC</a></li>
+        <li><a href="#c3-intuition" class="side-sub-sec" data-anchor="c3-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c3-h3" class="side-sub-h" data-anchor="c3-h3">오해 ① &quot;정확도가 높으면 좋은 모델이다&quot;</a></li>
+        <li><a href="#c3-h4" class="side-sub-h" data-anchor="c3-h4">오해 ② &quot;정밀도와 재현율을 둘 다 높이면 된다&quot;</a></li>
+        <li><a href="#c3-h5" class="side-sub-h" data-anchor="c3-h5">오해 ③ &quot;기준값 0.5는 정해진 값이다&quot;</a></li>
+        <li><a href="#c3-h6" class="side-sub-h" data-anchor="c3-h6">오해 ④ &quot;1종/2종 오류와는 다른 얘기다&quot;</a></li>
+        <li><a href="#c3-h7" class="side-sub-h" data-anchor="c3-h7">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li>
+    <li data-item="c4">
+      <a href="#c4" data-concept="c4">
+        <span class="side-no">4</span>
+        <span class="side-title">회귀·예측 성능 지표</span>
+      </a>
+      <ul class="side-sub">
+        <li><a href="#c4-def" class="side-sub-sec" data-anchor="c4-def">정의</a></li>
+        <li><a href="#c4-h1" class="side-sub-h" data-anchor="c4-h1">성능 측정의 목적은 과적합 방지다</a></li>
+        <li><a href="#c4-intuition" class="side-sub-sec" data-anchor="c4-intuition">직관 — 왜 헷갈리는가</a></li>
+        <li><a href="#c4-h2" class="side-sub-h" data-anchor="c4-h2">오해 ① &quot;R²가 높으면 예측을 잘한다&quot;</a></li>
+        <li><a href="#c4-h3" class="side-sub-h" data-anchor="c4-h3">오해 ② &quot;RMSE와 MAE는 비슷하니 아무거나 쓴다&quot;</a></li>
+        <li><a href="#c4-h4" class="side-sub-h" data-anchor="c4-h4">오해 ③ &quot;MAPE가 퍼센트라 가장 직관적이다&quot;</a></li>
+        <li><a href="#c4-h5" class="side-sub-h" data-anchor="c4-h5">오해 ④ &quot;RMSE 값만 보면 모델이 좋은지 안다&quot;</a></li>
+        <li><a href="#c4-h6" class="side-sub-h" data-anchor="c4-h6">이 기법을 쓰는 상황 조건</a></li>
+      </ul>
+    </li></ul></nav>
+</aside>
+  <main>
+    <div class="week-intro">
+      <h1 class="week-title">다변량 분석과 분류</h1>
+      <p class="week-meta">W05 · 7/31–8/1 · 개념 4개</p>
+      
+    </div>
+    
+<section class="concept" id="c1">
+  <h2 class="concept-title">다중 회귀와 다중공선성</h2>
+  <p class="concept-en">Multiple Regression and Multicollinearity (VIF)</p>
+  <p class="concept-q">변수가 여러 개일 때 무엇이 진짜 효과인가?</p>
+  <div class="concept-meta">
+    <span>W05 · 개념 1</span><span>출처 W05-1 「다중 회귀분석과 변수 해석」</span>
+    <button type="button" class="focus-btn" data-focus-target="c1" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c1-oneliner"><h4>한 줄 정의</h4><p>다중회귀는 설명변수 여러 개를 한꺼번에 넣고, 다른 변수들이 그대로라고 할 때 한 변수와 결과변수의 관계만 따로 떼어 보는 방법이다.</p></div>
+  <div class="sec sec-def" id="c1-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>X</mi><mi>k</mi></msub><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_k X_k + \varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span></div>
+<ul>
+<li><strong>β₀ (절편)</strong> — 모든 X가 0일 때의 Y 기댓값</li>
+<li><strong>βⱼ (회귀계수)</strong> — <strong>다른 설명변수들이 일정할 때</strong>, Xⱼ가 1단위 증가하면 Y가 평균적으로 변하는 양</li>
+<li><strong>ε (오차항)</strong> — 모형이 설명하지 못하는 부분</li>
+</ul>
+<p>변수가 많다는 것보다 <strong>계수를 읽는 방식이 달라진다</strong>는 게 중요하다. 단순회귀의 계수는 &quot;X와 Y의 관계&quot;지만, 다중회귀의 계수는 <strong>&quot;다른 조건이 같을 때(ceteris paribus) X와 Y의 관계&quot;</strong>다.</p>
+<p><strong>계수를 말할 때는 네 가지를 꼭 같이 말한다.</strong>
+① 어떤 변수가 1단위 변하는가 → ② Y는 평균적으로 얼마나 변하는가 → ③ 어떤 변수들을 일정하다고 본 것인가 → ④ 인과가 아니라 관련성이다</p>
+<h3 id="c1-h1">다중공선성과 VIF</h3>
+<p><strong>다중공선성은 설명변수끼리 너무 강하게 얽혀 있어서, 어느 변수의 효과인지 가려내기 어려운 상황이다.</strong></p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>VIF</mtext><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{VIF}_j = \frac{1}{1 - R_j^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord text"><span class="mord">VIF</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4204em;vertical-align:-1.099em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.413em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.099em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>여기서 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">R_j^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2089em;vertical-align:-0.3948em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4413em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3948em;"><span></span></span></span></span></span></span></span></span></span>는 Xⱼ를 나머지 설명변수들로 회귀했을 때의 결정계수다. 다른 변수들로 Xⱼ가 잘 설명될수록(겹치는 정보가 많을수록) VIF가 커진다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>VIF</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>다른 변수와 전혀 겹치지 않음</td>
+</tr>
+<tr>
+<td>&lt; 5</td>
+<td>문제 없음</td>
+</tr>
+<tr>
+<td>5 ~ 10</td>
+<td>주의</td>
+</tr>
+<tr>
+<td>&gt; 10</td>
+<td>심각 — 변수 제거·통합·정규화 검토</td>
+</tr>
+</tbody></table>
+</div>
+<figure class="concept-diagram"><img src="images/reg_vif_overlap.svg" alt="설명변수의 정보가 겹칠수록 계수를 나눌 수 없다 — VIF가 커지는 이유" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">설명변수의 정보가 겹칠수록 계수를 나눌 수 없다 — VIF가 커지는 이유</figcaption></figure></div>
+<div class="sec sec-intuition" id="c1-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c1-h2">오해 ① &quot;통제하면 인과관계가 증명된다&quot;</h3>
+<p><strong>그렇지 않다.</strong> 통제로 덜어 낼 수 있는 건 측정한 변수의 영향뿐이다. 측정하지 못한 변수, 거꾸로 된 인과, 선택편향은 그대로 남는다. 인과를 말하려면 시간 순서, 연구 설계, 인과를 뒷받침하는 논리가 함께 있어야 한다.</p>
+<h3 id="c1-h3">오해 ② &quot;계수가 이상하면 다중공선성 때문이다&quot;</h3>
+<p>통제변수를 넣었더니 계수가 반토막 나거나 부호가 뒤집혔다면, 먼저 두 가지 중 무엇인지 가려야 한다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>다중공선성</th>
+<th>누락변수편향</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>원인</td>
+<td>설명변수끼리 정보가 겹쳐 추정이 불안정</td>
+<td>중요한 변수를 <strong>빼놓았던</strong> 것</td>
+</tr>
+<tr>
+<td>증상</td>
+<td><strong>표준오차가 크게 증가</strong>, 계수가 요동, VIF↑</td>
+<td>표준오차는 안정적인데 <strong>계수가 체계적으로 이동</strong></td>
+</tr>
+<tr>
+<td>진단</td>
+<td>VIF, 상관행렬</td>
+<td>추가한 변수가 X·Y 양쪽과 관련 있는지 확인</td>
+</tr>
+<tr>
+<td>대응</td>
+<td>변수 제거·통합</td>
+<td>오히려 <strong>넣는 것이 맞다</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>VIF가 낮은데 계수가 크게 바뀌었다면 다중공선성이 아니라 누락변수편향이다. 이때는 새 모형이 더 정확하다.</strong></p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용과 정보화 성과 인식 분석</span>에서, AI 활용의 계수가 +0.198(단순 비교)에서 −0.011(디지털 성숙도 통제 후)로 사라졌다. VIF가 모두 1.6 이하라 다중공선성은 아니었다. AI 활용(r=0.566)과 정보화 효과(r=0.235) 양쪽과 얽혀 있던 디지털 성숙도를 처음에 빼놓았던 게 원인이었다. <strong>&quot;AI를 쓰는 기업이 효과를 본다&quot;가 아니라 &quot;디지털 기반이 넓은 기업이 AI도 쓰고 효과도 높게 느낀다&quot;였다.</strong></p>
+</blockquote>
+<figure class="concept-diagram"><img src="images/reg_coef_shift.svg" alt="위계적 회귀 M1~M4에서 AI 활용 계수가 +0.198에서 −0.011로 소멸하는 경로" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">위계적 회귀 M1~M4에서 AI 활용 계수가 +0.198에서 −0.011로 소멸하는 경로</figcaption></figure><h3 id="c1-h4">오해 ③ &quot;변수를 많이 넣을수록 좋은 모델이다&quot;</h3>
+<p><strong>R²는 변수를 넣기만 하면 무조건 오른다.</strong> 아무 의미 없는 변수를 넣어도 오른다. 그래서 변수 개수만큼 깎아서 계산하는 <strong>수정 R²(adjusted R²)</strong>를 같이 본다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\bar{R}^2 = 1 - (1 - R^2)\frac{n-1}{n-k-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>R²는 올랐는데 수정 R²가 떨어졌다면, 그 변수는 설명은 못 하면서 모형만 복잡하게 만든 것이다. <strong>과적합</strong>의 신호다.</p>
+<h3 id="c1-h5">오해 ④ 더미변수 함정</h3>
+<p>범주형 변수(예: 치료방법 A/B/C)를 회귀에 넣으려면 더미변수로 바꾸되, <strong>k개 범주 중 하나는 꼭 빼야 한다.</strong> 셋 다 넣으면 늘 A+B+C=1이라 상수항과 완전히 겹치고(완전 다중공선성), 같은 예측값을 내는 계수 조합이 끝없이 많아져서 계수를 하나로 정할 수 없다.</p>
+<p>뺀 범주가 <strong>기준범주(reference category)</strong>이고, 나머지 계수는 모두 &quot;기준범주와 비교해서&quot;라는 뜻이다. <strong>보고할 때 기준범주를 밝히지 않으면 계수가 무엇을 뜻하는지 알 수 없다.</strong></p>
+<h3 id="c1-h6">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>다중회귀가 적합한 질문</strong></p>
+<ul>
+<li><strong>결과변수가 연속형</strong>이고, 그 값을 <strong>여러 요인으로 동시에</strong> 설명하려 할 때</li>
+<li>&quot;A와 B의 관계가, 같이 움직이는 C를 덜어 내고도 남는가&quot;를 확인해야 할 때 (이 문서에서 가장 중요한 용도)</li>
+<li>각 요인이 <strong>얼마나</strong> 영향을 주는지 숫자로 말해야 할 때 (관계의 존재만 필요하면 <a href="W04.html#c2">상관분석</a>으로 충분)</li>
+<li>설명변수에 범주형이 섞여 있어도 된다 — 더미변수로 넣되 기준범주를 밝힌다</li>
+</ul>
+<p><strong>다중회귀가 적합하지 않은 질문</strong></p>
+<ul>
+<li><strong>결과변수가 0/1 이진형</strong>일 때 → <a href="W05.html#c2">로지스틱 회귀</a>. 선형회귀를 쓰면 확률이 0~1을 벗어난다</li>
+<li>집단 간 <strong>평균 차이</strong>만 알면 될 때 → <a href="W03.html#c5">t-test</a>·<a href="W03.html#c7">ANOVA</a></li>
+<li><strong>인과를 주장</strong>하려 할 때 → 통제로는 측정한 변수만 덜어 낼 수 있다. <a href="W04.html#c3">상관관계와 인과관계</a> 참조</li>
+<li>설명변수 수가 표본 크기에 비해 많을 때 → 과적합. 수정 R²로 확인하고 변수를 줄인다</li>
+<li>목적이 <strong>설명이 아니라 예측</strong>일 때 → 계수를 해석하기보다 예측이 얼마나 잘 맞는지를 기준으로 삼는다 (W05-1 p.17 「설명목적 vs 예측목적」)</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c1-apply" data-sec="c1-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>적용 방식</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>의료비 예측</td>
+<td>입원일수 계수를 볼 때 나이·중증도·수술 여부를 통제해야, &quot;입원이 하루 길어지면&quot;의 순수 효과가 보인다</td>
+</tr>
+<tr>
+<td>신약 임상 결과</td>
+<td>치료군 효과를 볼 때 연령·기저질환·병기를 통제. 무작위배정이 되어 있으면 통제 없이도 비교 가능하다는 점이 RCT의 힘</td>
+</tr>
+<tr>
+<td>병원 재입원율 비교</td>
+<td>병원 간 재입원율 차이를 볼 때 환자 중증도(case mix)를 통제하지 않으면, 중증 환자를 많이 받는 병원이 부당하게 나쁘게 평가된다</td>
+</tr>
+<tr>
+<td>마케팅 ROI</td>
+<td>광고비 계수를 볼 때 프로모션비·계절·경쟁사 활동을 통제. 광고비와 프로모션비의 VIF를 반드시 확인</td>
+</tr>
+<tr>
+<td>급여 격차 분석</td>
+<td>성별 계수를 볼 때 직급·근속을 통제. 단, 직급 자체가 차별의 결과라면 &#39;나쁜 통제&#39;가 되어 격차를 과소평가한다</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</details>
+<details class="sec sec-fold" id="c1-script" data-sec="c1-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;매출이 오른 게 광고 덕분인지 알고 싶은데, 광고를 많이 한 달은 원래 성수기이기도 하고 프로모션도 같이 했습니다. 그냥 광고비와 매출만 보면 성수기 효과까지 광고 몫으로 계산됩니다.</p>
+<p>다중회귀는 성수기와 프로모션을 함께 넣어서, <strong>&#39;성수기 조건이 같고 프로모션도 같았다면 광고비만으로 매출이 얼마나 달라지는가&#39;</strong>를 계산해줍니다.</p>
+<p>두 가지만 주의하면 됩니다. 첫째, 광고비와 프로모션비가 거의 같이 움직이면 둘을 구분할 수 없습니다. 이건 VIF라는 숫자로 확인합니다. 둘째, <strong>통제했다고 인과가 증명되는 건 아닙니다.</strong> 우리가 넣지 못한 다른 요인은 여전히 남아 있습니다.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c1-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>다중회귀 계수는 &quot;다른 조건이 같을 때&quot;로 읽는다.</strong> 이 말을 빼면 계수를 잘못 읽은 것이다.</li>
+<li>통제변수를 넣었더니 계수가 바뀌었다면 <strong>VIF로 다중공선성부터 확인</strong>하라. VIF가 낮은데 계수가 움직였다면 <strong>누락변수편향</strong>이고, 새 모형이 더 정확하다.</li>
+<li><strong>R²는 변수를 넣을수록 오른다.</strong> 변수를 넣어서 정말 나아졌는지는 수정 R²로 판단한다.</li>
+<li>범주형 변수는 k−1개 더미로 넣고, <strong>기준범주를 꼭 밝힌다.</strong></li>
+<li><strong>의사결정 활용</strong> — &quot;이 변수에 투자할 만한가&quot;를 따질 때 단순 비교의 차이를 그대로 믿지 말자. 같이 움직이는 다른 요인을 통제한 뒤에도 관계가 남는지 확인해야 한다. 남지 않는다면 정말 손써야 할 곳은 그 변수가 아니라 통제한 변수 쪽이다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c1-related" data-sec="c1-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W04.html#c4">단순 선형 회귀와 R²</a> — 설명변수가 1개인 경우. 여기서 변수를 늘리면 다중회귀가 된다</li>
+<li><a href="W04.html#c2">상관분석</a> — 두 변수의 관계만 보므로, 제3변수가 섞여 있어도 알 수 없다. 다중회귀가 필요한 이유</li>
+<li><a href="W04.html#c3">상관관계와 인과관계</a> — &quot;통제 ≠ 인과 증명&quot;(오해 ①)의 뿌리. 제3의 변수·역인과·선택편향이 통제 후에도 남는 이유</li>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 결과변수가 이진형일 때의 다중회귀</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — 계수가 유의해도 크기가 작으면 실행 근거가 되지 않는다</li>
+<li><a href="W03.html#c2">p-value와 유의수준</a> — 회귀 결과에서 p-value만 보고 판단하지 않는다</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W04.html#c4">단순 선형 회귀와 R²</a> · <a href="W04.html#c2">상관분석</a> · <a href="W05.html#c2">로지스틱 회귀</a> · <span class="related-pending">교란변수</span></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c2">
+  <h2 class="concept-title">로지스틱 회귀</h2>
+  <p class="concept-en">Logistic Regression</p>
+  <p class="concept-q">'예/아니오' 결과를 확률로 어떻게 예측하는가?</p>
+  <div class="concept-meta">
+    <span>W05 · 개념 2</span><span>출처 W05-2 「확률적 예측 모형과 로지스틱 회귀」</span>
+    <button type="button" class="focus-btn" data-focus-target="c2" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c2-oneliner"><h4>한 줄 정의</h4><p>로지스틱 회귀는 결과가 &#39;예/아니오&#39; 둘 중 하나일 때, 그 일이 일어날 확률을 설명변수들로 추정하는 모형이다.</p></div>
+  <div class="sec sec-def" id="c2-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>β</mi><mi>k</mi></msub><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">p = P(Y=1 \mid X) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \cdots + \beta_k X_k)}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1088em;vertical-align:-0.7873em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.296em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.814em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0528em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">+</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0528em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mbin mtight">+</span><span class="minner mtight">⋯</span><span class="mbin mtight">+</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0528em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1512em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7873em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>두 단계로 이해하면 쉽다.</p>
+<ol>
+<li><strong>선형결합</strong> — 설명변수를 다중회귀와 똑같이 더한다: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">z = \beta_0 + \beta_1X_1 + \cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.313em;"></span><span class="minner">⋯</span></span></span></span></li>
+<li><strong>확률로 바꾸기</strong> — z를 시그모이드 함수에 넣어 0~1 사이 값으로 바꾼다: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p = 1/(1+e^{-z})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0213em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7713em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.04398em;">z</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></li>
+</ol>
+<h3 id="c2-h1">왜 그냥 선형회귀를 쓰면 안 되는가</h3>
+<p>확률은 0~1 사이여야 하는데, 선형결합 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">\beta_0 + \beta_1X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span>는 −∞ ~ +∞를 오간다. 그대로 쓰면 &quot;확률 1.4&quot; 같은 값이 나온다. 그래서 <strong>확률의 범위를 선형결합의 범위에 맞춰 줄 변환</strong>이 필요하다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>odds</mtext><mo>=</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mspace width="1em"/><mo stretchy="false">(</mo><mn>0</mn><mo>∼</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mtext>logit</mtext><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mspace width="1em"/><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mo>∼</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{odds} = \frac{p}{1-p} \quad (0 \sim \infty), \qquad \text{logit}(p) = \ln\frac{p}{1-p} \quad (-\infty \sim \infty)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">odds</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.988em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∞</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">logit</span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.988em;vertical-align:-0.8804em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">∞</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∞</span><span class="mclose">)</span></span></span></span></span></div>
+<p>로짓을 씌우면 범위가 맞는다. 그래서 <strong>로지스틱 회귀는 로짓을 선형결합으로 나타낸다</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>logit</mtext><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">\text{logit}(p) = \beta_0 + \beta_1X_1 + \cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">logit</span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.313em;"></span><span class="minner">⋯</span></span></span></span>. 이 식을 p에 대해 풀면 위의 시그모이드 공식이 나온다.</p>
+<figure class="concept-diagram"><img src="images/logit_sigmoid.svg" alt="선형회귀는 확률이 0~1을 벗어나지만 시그모이드는 벗어나지 않는다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">선형회귀는 확률이 0~1을 벗어나지만 시그모이드는 벗어나지 않는다</figcaption></figure><h3 id="c2-h2">오즈비 — 계수를 읽는 법</h3>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>odds ratio</mtext><mo>=</mo><msup><mi>e</mi><mi>β</mi></msup></mrow><annotation encoding="application/x-tex">\text{odds ratio} = e^{\beta}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">odds ratio</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8991em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>Xⱼ가 1단위 증가할 때 <strong>오즈</strong>가 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><msub><mi>β</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">e^{\beta_j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0528em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>배가 된다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>오즈비</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&gt; 1</td>
+<td>사건 발생 오즈 증가</td>
+</tr>
+<tr>
+<td>= 1</td>
+<td>관련 없음</td>
+</tr>
+<tr>
+<td>&lt; 1</td>
+<td>사건 발생 오즈 감소</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="sec sec-intuition" id="c2-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c2-h3">오해 ① &quot;오즈비 2배 = 확률 2배&quot;</h3>
+<p><strong>아니다. 2배가 되는 건 확률이 아니라 오즈다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기존 확률</th>
+<th>기존 오즈</th>
+<th>오즈 2배</th>
+<th>새 확률</th>
+<th>확률 증가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10%</td>
+<td>0.111</td>
+<td>0.222</td>
+<td><strong>18.2%</strong></td>
+<td>1.8배</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>0.25</td>
+<td>0.50</td>
+<td><strong>33.3%</strong></td>
+<td>1.7배</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>1.0</td>
+<td>2.0</td>
+<td><strong>66.7%</strong></td>
+<td>1.3배</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>4.0</td>
+<td>8.0</td>
+<td><strong>88.9%</strong></td>
+<td>1.1배</td>
+</tr>
+</tbody></table>
+</div>
+<p>오즈비는 같아도 <strong>확률이 얼마나 오르는지는 원래 확률이 얼마였느냐에 따라 완전히 다르다.</strong> 원래 확률이 높을수록 더 오를 여지가 적어서 증가폭이 작다(천장 효과).</p>
+<figure class="concept-diagram"><img src="images/logit_odds_ceiling.svg" alt="오즈를 2배로 만들었을 때 확률이 얼마나 오르는가 — 원래 확률에 따라 다르다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">오즈를 2배로 만들었을 때 확률이 얼마나 오르는가 — 원래 확률에 따라 다르다</figcaption></figure><p>그래서 실무 보고에서는 오즈비로 <strong>방향과 상대적인 세기</strong>만 읽고, 필요하면 대표적인 경우의 <strong>예측확률을 직접 계산해 함께 보여 주는</strong> 게 좋다.</p>
+<h3 id="c2-h4">오해 ② &quot;출력이 0 아니면 1이다&quot;</h3>
+<p><strong>로지스틱 회귀의 출력은 확률이다.</strong> 0/1은 그 확률에 <strong>기준값(threshold)</strong>을 적용한 결과일 뿐이다.</p>
+<pre><code>X ──▶ P(Y=1|X) ──▶ 기준값 적용 ──▶ 0 또는 1
+      (모형의 출력)   (의사결정)      (분류)
+</code></pre>
+<p><strong>확률 그 자체가 이미 중요한 정보다.</strong> &quot;재입원 확률 0.65&quot;는 &quot;재입원할 것&quot;보다 훨씬 많은 걸 알려 준다. 기준값을 정해서 0/1로 나누는 순간 그 정보가 사라진다.</p>
+<h3 id="c2-h5">오해 ③ &quot;기준값은 0.5다&quot;</h3>
+<p>0.5는 기본값일 뿐 가장 좋은 값은 아니다. <strong>기준값은 통계가 아니라 의사결정의 문제</strong>이고, FP와 FN 중 어느 쪽이 더 손해인지 보고 정한다. → <a href="W05.html#c3">분류 성능 지표</a></p>
+<h3 id="c2-h6">오해 ④ 결과변수 이분화의 대가</h3>
+<p>연속형·순서형 결과변수를 억지로 0/1로 나누면 정보를 많이 잃는다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서 5점 척도 만족도를 &#39;4점 이상 = 효과 있음&#39;으로 이분화했더니, AI 활용 기업과 비활용 기업의 비율이 75.5% vs 74.1%로 거의 같았다. 그런데 <strong>5점(&#39;매우 효과있음&#39;) 응답 비율은 35.5% vs 17.9%로 두 배 차이</strong>였다. 둘로 나누면서 4점과 5점의 차이를 통째로 버린 셈이다.</p>
+<p><strong>실무 교훈</strong> — 만족도·NPS를 &quot;긍정 응답률&quot;로만 관리하면 이런 변화를 놓친다.</p>
+</blockquote>
+<h3 id="c2-h7">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>로지스틱 회귀가 적합한 질문</strong></p>
+<ul>
+<li><strong>결과변수가 0/1 이진형</strong>이고, 사건 발생 <strong>확률</strong>을 알고 싶을 때 — 재입원했는가, 이탈했는가, 반응했는가</li>
+<li>&quot;어떤 요인이 그 확률을 올리고 내리는가&quot;를 <strong>방향과 강도</strong>로 설명해야 할 때 (오즈비)</li>
+<li>한정된 자원을 나눌 <strong>우선순위</strong>를 매겨야 할 때 — 확률 순서가 곧 우선순위다</li>
+<li>설명변수는 연속형이든 범주형이든 쓸 수 있고, <a href="W05.html#c1">다중회귀</a>의 통제·VIF·기준범주 이야기가 그대로 적용된다</li>
+</ul>
+<p><strong>로지스틱 회귀가 적합하지 않은 질문</strong></p>
+<ul>
+<li><strong>결과변수가 연속형</strong>일 때 → <a href="W05.html#c1">다중회귀</a>. 억지로 이분화하면 정보를 잃는다(오해 ④)</li>
+<li>두 <strong>범주형</strong> 변수의 관련성만 보면 될 때 → <a href="W04.html#c1">카이제곱 검정</a></li>
+<li>결과변수가 3개 이상 범주이거나 순서형일 때 → 다항·순서형 로지스틱이 필요하다 (이 수업 범위 밖)</li>
+<li><strong>사건이 아주 드물 때</strong>(예: 0.1%) → 추정이 불안정하고, 정확도로는 성능을 평가할 수 없다 → <a href="W05.html#c3">분류 성능 지표</a></li>
+<li><strong>인과를 주장</strong>하려 할 때 → 회귀로는 관련이 있다는 것까지만 말할 수 있다</li>
+</ul>
+<p><strong>Y=1을 무엇으로 정의할지 먼저 정한다.</strong> (W05-2 p.48) 관심 있는 사건을 1로 둬야 오즈비가 커질 때 &quot;위험이 커진다&quot;로 읽힌다. 0과 1을 바꾸면 해석 방향도 전부 뒤집힌다.</p>
+</div>
+<details class="sec sec-fold" id="c2-apply" data-sec="c2-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>Y=1의 정의</th>
+<th>주요 X</th>
+<th>핵심 주의점</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30일 재입원 예측</td>
+<td>재입원함</td>
+<td>나이, 입원일수, 중증도, 퇴원 후 관리</td>
+<td>놓치는 비용이 크므로 재현율 중심</td>
+</tr>
+<tr>
+<td>질병 진단 보조</td>
+<td>질병 있음</td>
+<td>검사 수치, 증상, 병력</td>
+<td>기준값을 낮춰 놓침을 줄이되, 불필요 검사 비용과 균형</td>
+</tr>
+<tr>
+<td>임상시험 치료반응</td>
+<td>반응함</td>
+<td>치료군, 바이오마커, 병기</td>
+<td>오즈비를 &quot;반응률 2배&quot;로 읽지 말 것</td>
+</tr>
+<tr>
+<td>고객 이탈 예측</td>
+<td>이탈함</td>
+<td>최근 방문, 구매액, 문의 횟수</td>
+<td>마케팅 예산이 제한적이면 정밀도 중심</td>
+</tr>
+<tr>
+<td>금융 연체 예측</td>
+<td>연체함</td>
+<td>소득, 부채비율, 신용이력</td>
+<td>공정성 — 대리변수를 통한 차별 여부 점검</td>
+</tr>
+<tr>
+<td>지원사업 대상 선별</td>
+<td>대상 요건 충족</td>
+<td>조직 여건 지표</td>
+<td>예산 규모에 맞추어 기준값 조정</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</details>
+<details class="sec sec-fold" id="c2-script" data-sec="c2-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;어떤 환자가 퇴원 후 다시 입원할지 미리 알고 싶습니다. 결과는 &#39;재입원한다/안 한다&#39; 둘 중 하나인데, 모델이 내놓는 건 <strong>&#39;이 환자는 65% 확률로 재입원할 것 같다&#39;</strong>는 확률입니다.</p>
+<p>여기서 중요한 건, <strong>확률을 받는 것과 조치를 취하는 건 다른 일</strong>이라는 점입니다. 몇 퍼센트부터 집중 관리 대상으로 볼지는 모델이 아니라 우리가 정합니다. 기준을 낮추면 놓치는 환자는 줄지만 관리 대상이 늘어 비용이 커지고, 높이면 반대입니다.</p>
+<p>그러니 이 모델은 결정을 대신해 주는 게 아니라, <strong>누구부터 볼지 순서를 매겨 주는</strong> 거예요.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c2-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li>로지스틱 회귀는 <strong>로짓(로그 오즈)을 선형결합으로 나타낸다.</strong> 결과는 0~1 사이 확률이다.</li>
+<li><strong>오즈비 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>β</mi></msup></mrow><annotation encoding="application/x-tex">e^\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05278em;">β</span></span></span></span></span></span></span></span></span></span></span>는 확률의 비율이 아니다.</strong> 오즈비가 같아도 원래 확률에 따라 확률이 오르는 폭이 다르다.</li>
+<li><strong>모델이 내놓는 건 확률이고, 0/1로 나누는 건 사람의 결정이다.</strong> 기준값을 정하는 순간 정보가 줄어든다는 걸 기억하라.</li>
+<li>연속형·순서형 변수를 둘로 나누면 정보를 잃는다. 꼭 필요할 때만, 잃는 게 뭔지 알고 나눈다.</li>
+<li>로지스틱 회귀는 <strong>전통적인 통계 모형이면서 머신러닝에서 가장 기본적인 분류 모델</strong>이다. 같은 모델로 &quot;왜 그런가(설명)&quot;를 볼 수도, &quot;누가 그럴 것인가(예측)&quot;를 볼 수도 있다.</li>
+<li><strong>의사결정 활용</strong> — 예산·인력·검사 자리처럼 한정된 자원을 누구에게 먼저 줄지 정할 때 쓰자. 확률이 높은 순서대로 줄 세우면 우선순위가 되고, 기준값을 정하면 대상자 명단이 된다.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c2-related" data-sec="c2-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — 결과변수가 연속형일 때의 대응 기법. 통제·VIF 논리가 그대로 적용된다</li>
+<li><a href="W05.html#c3">분류 성능 지표</a> — 로지스틱 회귀 결과를 평가하는 방법. 기준값 선택이 여기서 이어진다</li>
+<li>확률 기초 — 오즈와 확률의 관계</li>
+<li><a href="W02.html#c1">베이즈 정리</a> — 사후확률 갱신. 로지스틱 회귀의 로짓 형태와 연결된다</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W05.html#c3">분류 성능 지표</a> · <a href="W01.html#c3">확률 기초</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c3">
+  <h2 class="concept-title">분류 성능 지표</h2>
+  <p class="concept-en">Classification Metrics (Accuracy, Precision, Recall, ROC/AUC)</p>
+  <p class="concept-q">정확도 95% 모델이 쓸모없을 수 있는 이유는?</p>
+  <div class="concept-meta">
+    <span>W05 · 개념 3</span><span>출처 W05-2 「확률적 예측 모형과 로지스틱 회귀」, W04 참고자료 「머신러닝 성능 측정」</span>
+    <button type="button" class="focus-btn" data-focus-target="c3" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c3-oneliner"><h4>한 줄 정의</h4><p>분류 성능 지표는 예/아니오를 맞히는 모델이 얼마나 맞히고 어떤 식으로 틀리는지를 나눠서 보여 주는 숫자들이다.</p></div>
+  <div class="sec sec-def" id="c3-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>정확도 하나로는 모델이 쓸 만한지 알 수 없어서, 틀리는 방식을 둘로 나눠 본다.</p>
+<h3 id="c3-h1">혼동행렬 — 모든 지표의 출발점</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>실제 1</th>
+<th>실제 0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>예측 1</strong></td>
+<td><strong>TP</strong> (맞게 잡음)</td>
+<td><strong>FP</strong> (헛짚음, 거짓 경보)</td>
+</tr>
+<tr>
+<td><strong>예측 0</strong></td>
+<td><strong>FN</strong> (놓침)</td>
+<td><strong>TN</strong> (맞게 넘김)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>지표</th>
+<th>공식</th>
+<th>답하는 질문</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>정확도</strong> (Accuracy)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TP+TN}{TP+TN+FP+FN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">TN</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">FP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">FN</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">TN</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td>전체 중 몇 개를 맞혔는가?</td>
+</tr>
+<tr>
+<td><strong>정밀도</strong> (Precision)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TP}{TP+FP}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">FP</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td><strong>1이라고 말한 것 중</strong> 진짜는 몇 %인가?</td>
+</tr>
+<tr>
+<td><strong>재현율</strong> (Recall)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TP}{TP+FN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">FN</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td><strong>실제 1 중</strong> 몇 %를 잡아냈는가?</td>
+</tr>
+<tr>
+<td><strong>특이도</strong> (Specificity)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{TN}{FP+TN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">FP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">TN</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">TN</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td><strong>실제 0 중</strong> 몇 %를 제대로 넘겼는가?</td>
+</tr>
+<tr>
+<td><strong>F1-score</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn><mo>×</mo><mi>P</mi><mo>×</mo><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{2 \times P \times R}{P + R}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td>정밀도와 재현율의 조화평균</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>재현율과 특이도는 짝으로 본다.</strong> 재현율은 실제 1을 얼마나 잡아냈는지, 특이도는 실제 0을 얼마나 잘못 건드리지 않았는지를 본다. 의료 검사에서 말하는 <strong>민감도(sensitivity)가 곧 재현율</strong>이고, 아래 ROC 곡선의 가로축은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mtext>특이도</mtext></mrow><annotation encoding="application/x-tex">1 - \text{특이도}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">특이도</span></span></span></span></span>(= FPR)다. <a href="W02.html#c1">베이즈 정리</a>의 의료검사 사례에 나온 민감도·특이도와 같은 개념이다.</p>
+<p><strong>정밀도는 잘못 짚은 것(FP)의 손해를, 재현율은 놓친 것(FN)의 손해를 보여 준다.</strong> 둘은 대개 한쪽이 오르면 다른 쪽이 내려간다. 기준값을 낮추면 재현율은 오르고 정밀도는 떨어지며, 높이면 반대다.</p>
+<figure class="concept-diagram"><img src="images/clf_confusion_matrix.svg" alt="혼동행렬 위에서 정확도·정밀도·재현율이 각각 어느 칸을 분모로 삼는가" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">혼동행렬 위에서 정확도·정밀도·재현율이 각각 어느 칸을 분모로 삼는가</figcaption></figure><h3 id="c3-h2">ROC 곡선과 AUC</h3>
+<p>기준값을 1에서 0까지 내리면서 (FPR, TPR) 점을 이어 그린 것이 <strong>ROC 곡선</strong>이고, 그 아래 넓이가 <strong>AUC</strong>다.</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>TPR</mtext><mo>=</mo><mtext>재현율</mtext><mo>=</mo><mi>T</mi><mi>P</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{TPR} = \text{재현율} = TP/(TP+FN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">TPR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord hangul_fallback">재현율</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">TP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">FN</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>FPR</mtext><mo>=</mo><mi>F</mi><mi>P</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{FPR} = FP/(FP+TN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">FPR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">FP</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">FP</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">TN</span><span class="mclose">)</span></span></span></span></li>
+<li><strong>AUC의 뜻</strong> — 실제 1 하나와 실제 0 하나를 아무렇게나 골랐을 때, 모델이 1 쪽에 더 높은 확률을 줄 확률</li>
+<li>AUC 0.5면 동전 던지기 수준, 1.0이면 완벽하다. <strong>AUC는 기준값과 상관없이 모델이 1과 0을 얼마나 잘 가르는지</strong> 보여 준다</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>AUC</th>
+<th>통상적 평가</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.5 ~ 0.6</td>
+<td>거의 쓸모없음</td>
+</tr>
+<tr>
+<td>0.7 ~ 0.8</td>
+<td>쓸 만함</td>
+</tr>
+<tr>
+<td>0.8 ~ 0.9</td>
+<td>좋음</td>
+</tr>
+<tr>
+<td>&gt; 0.9</td>
+<td>매우 좋음 (단, 데이터 누수 의심 필요)</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>모델끼리 비교할 때는 AUC를 보고, 목적에 맞는 기준값을 고를 때는 ROC 곡선을 본다.</strong></p>
+<figure class="concept-diagram"><img src="images/clf_roc_threshold.svg" alt="ROC 곡선 위에서 기준값을 옮기면 놓침과 헛짚음이 맞바뀐다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">ROC 곡선 위에서 기준값을 옮기면 놓침과 헛짚음이 맞바뀐다</figcaption></figure></div>
+<div class="sec sec-intuition" id="c3-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c3-h3">오해 ① &quot;정확도가 높으면 좋은 모델이다&quot;</h3>
+<p><strong>가장 위험한 오해다.</strong> 고객 1,000명 중 실제로 이탈한 사람이 50명뿐이라면, <strong>모델이 모두 &#39;유지&#39;라고 찍어도 정확도는 95%</strong>다. 아무것도 안 하는 규칙이 95점을 받는 셈이다. 정작 찾아야 할 이탈 고객은 한 명도 못 찾았는데 말이다.</p>
+<p>한쪽이 훨씬 많은 문제에서는 <strong>정확도만 봐서는 모델이 쓸모 있는지 전혀 알 수 없다.</strong></p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트 실제 사례</strong> — <span class="link-plain">기업 AI 활용 분석</span>에서 &#39;정보화 효과 있음&#39;(기저율 74.7%)을 예측하는 로지스틱 회귀를 적합했더니 정확도가 <strong>0.746</strong>이었다. 그런데 <strong>전원을 &#39;효과 있음&#39;으로 찍기만 해도 정확도는 0.747</strong>이다. 설명변수를 다섯 개나 넣은 모형이 아무것도 안 하는 규칙보다 정확도가 낮았다.</p>
+<p>반면 같은 데이터에서 &#39;AI 도입 여부&#39;(기저율 41.5%, 균형)를 예측한 모형은 <strong>AUC 0.863</strong>으로 실제 판별력이 있었다. <strong>0과 1의 비율이 비슷할수록 정확도도 의미가 있다.</strong></p>
+</blockquote>
+<p><strong>대응</strong> — 기저율(많은 쪽 비율)을 늘 같이 적고, 정밀도·재현율·AUC도 함께 보여 줘라.</p>
+<h3 id="c3-h4">오해 ② &quot;정밀도와 재현율을 둘 다 높이면 된다&quot;</h3>
+<p>같은 기준값에서는 한쪽을 올리면 다른 쪽이 내려간다. <strong>어느 쪽을 먼저 챙길지는 통계가 아니라 어떤 실수가 더 손해인지 보고 정한다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>우선 지표</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>암 선별검사</td>
+<td><strong>재현율</strong></td>
+<td>놓치면 사망. 헛짚음은 추가 검사 비용에 그침</td>
+</tr>
+<tr>
+<td>스팸 필터</td>
+<td><strong>정밀도</strong></td>
+<td>중요 메일이 스팸함에 가면 치명적. 스팸 몇 개 통과는 감수 가능</td>
+</tr>
+<tr>
+<td>마케팅 타깃팅 (예산 제한)</td>
+<td><strong>정밀도</strong></td>
+<td>헛발질 1건마다 실제 비용 발생</td>
+</tr>
+<tr>
+<td>정책 사각지대 발굴</td>
+<td><strong>재현율</strong></td>
+<td>놓친 대상은 지원에서 완전히 배제됨</td>
+</tr>
+<tr>
+<td>신약 후보물질 1차 스크리닝</td>
+<td><strong>재현율</strong></td>
+<td>유망 후보를 버리는 비용 &gt; 무의미한 후보를 걸러내는 비용</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>좋은 예측 모델은 정확도가 높은 모델이 아니라, 우리 목적에 맞는 방식으로 틀리는 모델이다.</strong></p>
+<h3 id="c3-h5">오해 ③ &quot;기준값 0.5는 정해진 값이다&quot;</h3>
+<p>기준값 선택 방법은 세 가지다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>내용</th>
+<th>언제</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 비용 기반</strong></td>
+<td>FP 비용과 FN 비용을 추정해 기대비용이 최소인 지점 선택</td>
+<td>가장 실무적. 비용을 숫자로 댈 수 있을 때</td>
+</tr>
+<tr>
+<td><strong>② Youden&#39;s Index</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mtext>TPR</mtext><mo>−</mo><mtext>FPR</mtext></mrow><annotation encoding="application/x-tex">J = \text{TPR} - \text{FPR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">TPR</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">FPR</span></span></span></span></span> 가 최대인 지점</td>
+<td>비용을 모를 때의 중립적 기본값</td>
+</tr>
+<tr>
+<td><strong>③ 제약조건 기반</strong></td>
+<td>&quot;재현율 최소 80% 확보&quot; 같은 하한을 먼저 정하고 그 안에서 정밀도 최대화</td>
+<td>규제·정책 요건이 있을 때, 처리 가능 건수가 정해져 있을 때</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="c3-h6">오해 ④ &quot;1종/2종 오류와는 다른 얘기다&quot;</h3>
+<p>사실 같은 이야기다. 가설검정에서 쓰는 말과 분류에서 쓰는 말이 이렇게 짝지어진다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>가설검정</th>
+<th>분류</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1종 오류 (α) — 없는데 있다고 함</td>
+<td><strong>FP</strong> — 거짓 경보</td>
+</tr>
+<tr>
+<td>2종 오류 (β) — 있는데 놓침</td>
+<td><strong>FN</strong> — 놓침</td>
+</tr>
+<tr>
+<td>검정력 (1−β)</td>
+<td><strong>재현율</strong> (TPR)</td>
+</tr>
+<tr>
+<td>유의수준 α를 정하는 것</td>
+<td><strong>기준값을 정하는 것</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>두 경우 모두 <strong>어느 실수가 더 비싼지 보고 기준선을 정한다.</strong></p>
+<h3 id="c3-h7">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>이 지표들을 쓰는 상황</strong></p>
+<ul>
+<li><strong>분류 모델을 만들었고, 실제로 쓸지 판단</strong>해야 할 때 — <a href="W05.html#c2">로지스틱 회귀</a>를 포함한 모든 이진 분류</li>
+<li>여러 모델 중 하나를 <strong>고를</strong> 때 → <strong>AUC</strong> (기준값과 상관없이 비교)</li>
+<li>한 모델을 <strong>어떻게 운영할지</strong> 정할 때 → <strong>ROC 곡선을 보고 기준값 선택</strong></li>
+<li>두 종류 실수의 <strong>손해가 다를</strong> 때 → 정밀도·재현율을 따로 본다. 손해가 비슷하고 0과 1의 비율도 비슷하면 정확도·F1로 충분하다</li>
+</ul>
+<p><strong>지표 선택의 판단 기준</strong> (W05-2 p.27)</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>먼저 물을 것</th>
+<th>답에 따라</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>기저율(다수 클래스 비율)이 얼마인가?</td>
+<td>치우쳐 있으면 정확도를 버리고 정밀도·재현율·AUC로</td>
+</tr>
+<tr>
+<td>FP와 FN 중 무엇이 더 비싼가?</td>
+<td>FP가 비싸면 정밀도, FN이 비싸면 재현율</td>
+</tr>
+<tr>
+<td>비용을 숫자로 댈 수 있는가?</td>
+<td>있으면 비용 기반, 없으면 Youden&#39;s Index, 제약이 있으면 제약조건 기반</td>
+</tr>
+<tr>
+<td>처리 가능 건수가 정해져 있는가?</td>
+<td>정해져 있으면 상위 N건 기준 정밀도(Precision@N)로 본다</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>이 지표들이 답하지 못하는 것</strong></p>
+<ul>
+<li>결과변수가 <strong>연속형</strong>인 모형의 성능 → <a href="W05.html#c4">회귀·예측 성능 지표</a>(MSE·RMSE·MAE·MAPE)와 R²·수정 R²</li>
+<li><strong>왜 그런가</strong>(설명) → 성능 지표는 얼마나 맞히는지만 알려 준다. 이유는 계수·오즈비를 봐야 한다</li>
+<li>모델이 <strong>공정한가</strong> → 전체 AUC가 높아도 특정 집단에서는 성능이 형편없을 수 있다. 집단별로 나눠 본다</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c3-apply" data-sec="c3-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>Y=1</th>
+<th>중요 지표</th>
+<th>기준값 방향</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>패혈증 조기경보</td>
+<td>패혈증 발생</td>
+<td>재현율</td>
+<td>낮게 — 놓치면 사망</td>
+</tr>
+<tr>
+<td>병리 이미지 AI 판독 보조</td>
+<td>악성</td>
+<td>재현율 (2차 판독 전제)</td>
+<td>낮게</td>
+</tr>
+<tr>
+<td>임상시험 대상자 사전 선별</td>
+<td>적격</td>
+<td>정밀도</td>
+<td>높게 — 심층 스크리닝 비용이 큼</td>
+</tr>
+<tr>
+<td>의료기기 이상 탐지</td>
+<td>이상 발생</td>
+<td>상황별</td>
+<td>리콜 비용 vs 사고 비용 비교</td>
+</tr>
+<tr>
+<td>보험 부당청구 탐지</td>
+<td>부당청구</td>
+<td>정밀도 (조사 인력 제한)</td>
+<td>높게</td>
+</tr>
+<tr>
+<td>지원사업 대상 선별</td>
+<td>지원 대상</td>
+<td>예산에 따라</td>
+<td>고단가면 높게, 스크리닝이면 낮게</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</details>
+<details class="sec sec-fold" id="c3-script" data-sec="c3-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;모델 정확도가 95%라고 하면 좋아 보이지만, 함정이 있습니다. 우리 고객 1,000명 중 실제로 이탈하는 사람이 50명뿐이라면, <strong>&#39;아무도 이탈 안 합니다&#39;라고만 답해도 정확도는 95%</strong>입니다. 정작 찾아야 할 50명은 한 명도 못 찾고요.</p>
+<p>그래서 두 가지를 따로 봅니다. <strong>&#39;이탈한다고 찍은 사람 중 진짜 이탈한 비율&#39;</strong>이 정밀도, <strong>&#39;실제 이탈자 중 우리가 잡아낸 비율&#39;</strong>이 재현율입니다.</p>
+<p>이 둘은 같이 올릴 수 없습니다. 기준을 느슨하게 하면 많이 잡지만 헛발질이 늘고, 빡빡하게 하면 정확히 잡지만 놓치는 사람이 늘죠. <strong>어느 쪽을 택할지는 모델이 아니라 우리가 정합니다.</strong> 마케팅 예산이 빠듯하면 정밀도를, 고객을 한 명도 놓치면 안 되면 재현율을 챙기죠.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c3-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>정확도만 보고 판단하지 마라.</strong> 한쪽이 훨씬 많은 문제에서는 정확도가 의미 없다. 기저율을 꼭 같이 적어라.</li>
+<li><strong>정밀도는 잘못 짚은 손해, 재현율은 놓친 손해를 보여 준다.</strong> 한쪽을 올리면 다른 쪽이 내려가고, 무엇을 먼저 챙길지는 데이터가 아니라 손해의 크기를 보고 정한다.</li>
+<li><strong>AUC는 기준값과 상관없이 모델이 1과 0을 얼마나 잘 가르는지 보여 준다.</strong> 모델끼리 비교할 때 쓰고, 기준값은 ROC 곡선을 보며 목적에 맞게 고른다.</li>
+<li><strong>기준값은 통계가 아니라 의사결정으로 정한다.</strong> 1종·2종 오류의 손해를 비교하는 것과 똑같다.</li>
+<li><strong>의사결정 활용</strong> — 모델 도입을 검토할 때 &quot;정확도가 몇 %인가&quot;보다 <strong>&quot;이 모델이 잘못 짚는 경우와 놓치는 경우를 우리가 감당할 수 있는가, 그 비용은 얼마인가&quot;</strong>를 물어보자.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c3-related" data-sec="c3-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W05.html#c2">로지스틱 회귀</a> — 확률을 출력하는 모형. 그 확률에 기준값을 적용하는 것이 이 문서의 주제</li>
+<li><a href="W03.html#c3">1종 오류·2종 오류와 검정력</a> — FP/FN과 같은 구조. α를 정하는 것 = 기준값을 정하는 것</li>
+<li><a href="W03.html#c2">p-value와 유의수준</a> — 유의수준 α 역시 오류 비용의 문제다</li>
+<li>통계 추론 vs 머신러닝 — 설명이 목적일 때와 예측이 목적일 때 평가 기준이 달라진다</li>
+</ul>
+</div>
+</details>
+  <p class="concept-sim">시뮬레이터로 확인 → <a href="lab.html#s4">양성 판정의 진짜 의미</a></p>
+  <p class="concept-related">관련: <a href="W05.html#c2">로지스틱 회귀</a> · <a href="W03.html#c3">1종 오류·2종 오류와 검정력</a> · <a href="W06.html#c1">설명·예측·기술의 구분</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+
+<section class="concept" id="c4">
+  <h2 class="concept-title">회귀·예측 성능 지표</h2>
+  <p class="concept-en">Regression/Prediction Metrics (MSE, RMSE, MAE, MAPE)</p>
+  <p class="concept-q">결과변수가 연속형인 모형은 무엇으로 평가하는가? R²만으로 부족한 이유는?</p>
+  <div class="concept-meta">
+    <span>W05 · 개념 4</span><span>출처 W04 참고자료 「머신러닝 성능 측정」 Ⅰ·Ⅲ장 (p.3~5, 19~20) · W05-1 「다중 회귀분석과 변수 해석」 (p.17, 26)</span>
+    <button type="button" class="focus-btn" data-focus-target="c4" aria-label="집중 모드로 보기" title="집중 모드 (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>집중해서 읽기</span></button>
+  </div>
+  <div class="sec sec-definition" id="c4-oneliner"><h4>한 줄 정의</h4><p>회귀·예측 성능 지표는 숫자를 예측하는 모델이 실제값에서 평균적으로 얼마나 빗나가는지를 재는 값이다.</p></div>
+  <div class="sec sec-def" id="c4-def"><h4 class="sec-title"><span class="sec-no">1</span>정의</h4><p>어떤 지표를 쓸지는 모델의 목적과 결과변수의 유형을 보고 정한다(참고자료 p.5).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>목적</th>
+<th>변수 유형</th>
+<th>평가 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>분류</strong> (Classification)</td>
+<td>범주형</td>
+<td>정확도, 정밀도, 재현율, F-score → <a href="W05.html#c3">분류 성능 지표</a></td>
+</tr>
+<tr>
+<td><strong>회귀·예측</strong> (Regression)</td>
+<td><strong>연속형</strong></td>
+<td><strong>MSE, RMSE, MAE, MAPE</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>모두 오차(Error)라서 작을수록 좋다.</strong> <a href="W05.html#c3">분류 지표</a>가 클수록 좋은 것과 반대다.</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>MSE</mtext><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mspace width="2em"/><mtext>RMSE</mtext><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\text{MSE} = \frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2 \qquad \text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i - \hat{y}_i)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MSE</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">RMSE</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.3338em;vertical-align:-1.2777em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.0561em;"><span class="svg-align" style="top:-5.2938em;"><span class="pstrut" style="height:5.2938em;"></span><span class="mord" style="padding-left:1.056em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-4.0161em;"><span class="pstrut" style="height:5.2938em;"></span><span class="hide-tail" style="min-width:0.742em;height:3.3738em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.3738em" viewBox="0 0 400000 3373" preserveAspectRatio="xMinYMin slice"><path d="M702 80H40000040
+H742v3239l-4 4-4 4c-.667.7 -2 1.5-4 2.5s-4.167 1.833-6.5 2.5-5.5 1-9.5 1
+h-12l-28-84c-16.667-52-96.667 -294.333-240-727l-212 -643 -85 170
+c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
+219 661 l218 661zM702 80H400000v40H742z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span></span></span></span></span></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>MAE</mtext><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi mathvariant="normal">∣</mi><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mi mathvariant="normal">∣</mi><mspace width="2em"/><mtext>MAPE</mtext><mo>=</mo><mfrac><mn>100</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mo fence="true">∣</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><msub><mi>y</mi><mi>i</mi></msub></mfrac><mo fence="true">∣</mo></mrow></mrow><annotation encoding="application/x-tex">\text{MAE} = \frac{1}{N}\sum_{i=1}^{N}|y_i - \hat{y}_i| \qquad \text{MAPE} = \frac{100}{N}\sum_{i=1}^{N}\left|\frac{y_i - \hat{y}_i}{y_i}\right|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">MAE</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">MAPE</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">100</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.333em;height:2.400em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="2.400em" viewBox="0 0 333 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.333em;height:2.400em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="2.400em" viewBox="0 0 333 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>지표</th>
+<th>단위</th>
+<th>성격</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MSE</strong></td>
+<td>원래 단위의 <strong>제곱</strong> (원² 같은 것)</td>
+<td>큰 오차에 무거운 벌점. 그대로 보고하기엔 해석이 어렵다</td>
+</tr>
+<tr>
+<td><strong>RMSE</strong></td>
+<td><strong>원래 단위</strong></td>
+<td>MSE에 제곱근 — 보고용으로 가장 무난하다</td>
+</tr>
+<tr>
+<td><strong>MAE</strong></td>
+<td><strong>원래 단위</strong></td>
+<td>모든 오차를 똑같이 센다. &quot;평균적으로 얼마나 빗나가나&quot;</td>
+</tr>
+<tr>
+<td><strong>MAPE</strong></td>
+<td><strong>%</strong></td>
+<td>단위가 없어 서로 다른 대상끼리 비교 가능</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="c4-h1">성능 측정의 목적은 과적합 방지다</h3>
+<p>참고자료(p.3)에 나온 이 문장이 이 문서 전체를 꿰뚫는 내용이다.</p>
+<blockquote><p><strong>Training과 Validation에서 모두 좋은 결과가 나와야 좋은 모델이다.</strong> Training 데이터로는 성능이 좋으나 Validation 데이터에서 성능이 떨어진다면 모델을 재검토해야 한다.</p>
+</blockquote>
+<p><strong>그래서 예측 성능은 꼭 &quot;모델이 처음 보는 데이터&quot;로 잰다.</strong> 학습에 쓴 데이터로 잰 숫자는 실력이 아니라 외운 걸 확인한 것일 뿐이다.</p>
+</div>
+<div class="sec sec-intuition" id="c4-intuition"><h4 class="sec-title"><span class="sec-no">2</span>직관 — 왜 헷갈리는가</h4><h3 id="c4-h2">오해 ① &quot;R²가 높으면 예측을 잘한다&quot;</h3>
+<p><strong><a href="W04.html#c4">R²</a>는 기본적으로 학습 데이터를 얼마나 설명하느냐다.</strong> 변수를 넣을수록, 모형을 복잡하게 만들수록 계속 오른다. <a href="W05.html#c1">수정 R²</a>를 같이 보는 이유다.</p>
+<p>같은 데이터를 절반은 학습용, 절반은 검증용으로 나눠 두 모형을 맞춰 보면 차이가 확실히 보인다.</p>
+<figure class="concept-diagram"><img src="images/reg_metrics_overfit.svg" alt="15차 다항식은 학습 R²가 더 높지만 검증에서는 R²가 음수가 된다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">15차 다항식은 학습 R²가 더 높지만 검증에서는 R²가 음수가 된다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모형</th>
+<th>학습 R²</th>
+<th>학습 RMSE</th>
+<th><strong>검증 R²</strong></th>
+<th><strong>검증 RMSE</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>직선 (1차)</td>
+<td>0.660</td>
+<td>2.31</td>
+<td><strong>0.723</strong></td>
+<td><strong>2.09</strong></td>
+</tr>
+<tr>
+<td>15차 다항식</td>
+<td><strong>0.900</strong></td>
+<td><strong>1.25</strong></td>
+<td><strong>−4.762</strong></td>
+<td><strong>9.51</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>15차 모형은 학습 R²가 0.900으로 더 좋아 보이지만, 검증에서는 R²가 음수다.</strong> R²가 음수라는 건 <strong>&quot;그냥 평균값으로 찍는 것보다 못하다&quot;</strong>는 뜻이다.</p>
+<p><strong>학습 데이터로 잰 R²와 RMSE는 실제보다 좋게 나온다.</strong> 예측이 목적이라면 숫자 하나만 보고하지 말고 <strong>학습 성능과 검증 성능을 나란히</strong> 보고해야 한다.</p>
+<h3 id="c4-h3">오해 ② &quot;RMSE와 MAE는 비슷하니 아무거나 쓴다&quot;</h3>
+<p><strong>둘은 싫어하는 실수가 다르다.</strong> 오차의 평균 크기(MAE)가 똑같아도 RMSE는 세 배까지 차이 날 수 있다.</p>
+<figure class="concept-diagram"><img src="images/reg_metrics_rmse_mae.svg" alt="MAE는 2.00으로 같은데 RMSE는 2.00과 6.32로 갈린다" loading="lazy" style="max-width:610px"><figcaption class="diagram-caption">MAE는 2.00으로 같은데 RMSE는 2.00과 6.32로 갈린다</figcaption></figure><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>오차 패턴</th>
+<th>MAE</th>
+<th>MSE</th>
+<th>RMSE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>열 건을 고르게 2씩 틀림</td>
+<td>2.00</td>
+<td>4.00</td>
+<td><strong>2.00</strong></td>
+</tr>
+<tr>
+<td>아홉 건은 정확, 한 건이 20 틀림</td>
+<td>2.00</td>
+<td>40.00</td>
+<td><strong>6.32</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>MSE·RMSE는 오차를 제곱해서 큰 오차를 훨씬 무겁게 친다.</strong> MAE는 모든 오차를 똑같이 센다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>어느 쪽을 볼 것인가</th>
+<th>상황</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RMSE</strong></td>
+<td>큰 실수 한 번이 치명적인 업무 — 재고 폭주, 응급 수요 예측, 설비 부하</td>
+</tr>
+<tr>
+<td><strong>MAE</strong></td>
+<td>평균적으로 얼마나 빗나가는지가 중요한 업무 — 일상적 수요 예측, 인력 배치</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>RMSE가 MAE보다 훨씬 크면 몇 건에서 크게 틀렸다는 뜻이다.</strong> 두 지표를 같이 보면 오차가 고르게 퍼져 있는지 몇 군데 몰려 있는지 알 수 있다.</p>
+<h3 id="c4-h4">오해 ③ &quot;MAPE가 퍼센트라 가장 직관적이다&quot;</h3>
+<p>퍼센트라서 보고하기 편하고 <strong>서로 다른 대상끼리도 비교할 수 있다</strong>는 게 큰 장점이다. 하지만 함정이 두 개 있다.</p>
+<p><strong>함정 1 — 실제값이 0에 가까우면 값이 터무니없이 커진다.</strong> 실제값으로 나누기 때문이다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>실제값</th>
+<th>예측값</th>
+<th>절대오차</th>
+<th>MAPE 기여</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100</td>
+<td>110</td>
+<td>10</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>20</td>
+<td>10</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td>10</td>
+<td><strong>1,000%</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>똑같이 10만큼 틀렸는데 반영되는 크기가 100배 차이 난다.</strong> 실제값이 0이면 아예 계산할 수 없다. 수요가 0인 날이 섞인 판매 예측, 희귀 사건 예측에서 MAPE는 쓸 수 없다.</p>
+<p><strong>함정 2 — 낮게 예측하는 쪽이 유리하다.</strong> 실제값이 100일 때를 보자.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>예측값</th>
+<th>MAPE 기여</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 (극단적 과소예측)</td>
+<td><strong>100%</strong> ← 상한</td>
+</tr>
+<tr>
+<td>50</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>200</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td><strong>900%</strong> ← 상한 없음</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>낮게 예측하면 아무리 틀려도 100%가 최대인데, 높게 예측하면 끝없이 커진다.</strong> 그래서 MAPE를 줄이도록 모델을 맞추면 <strong>예측이 늘 낮은 쪽으로 쏠린다.</strong> 재고나 인력처럼 모자라게 예측하면 손해가 큰 업무에서는 위험하다.</p>
+<h3 id="c4-h5">오해 ④ &quot;RMSE 값만 보면 모델이 좋은지 안다&quot;</h3>
+<p><strong>오차 지표에는 단위가 있어서 값 하나만으로는 좋은지 나쁜지 말할 수 없다.</strong> RMSE = 500이 좋은지 나쁜지는 Y가 어느 정도 크기인지 알아야 판단할 수 있다. 평균 의료비가 300만원이면 훌륭하고, 3천원이면 쓸모없다.</p>
+<p><strong>늘 기준선(baseline)과 비교한다.</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기준선</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>평균으로 찍기</strong></td>
+<td>가장 단순한 기준. 이것보다 못하면 R²가 음수가 된다</td>
+</tr>
+<tr>
+<td><strong>작년 같은 달 값 쓰기</strong></td>
+<td>시계열에서의 상식적 기준(naive forecast)</td>
+</tr>
+<tr>
+<td><strong>기존에 쓰던 규칙</strong></td>
+<td>실무에서 가장 중요한 비교 대상</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong><a href="W05.html#c3">분류에서 &quot;정확도 95%가 기저율 95%보다 나은가&quot;를 물었던 것</a>과 똑같은 질문이다.</strong> 지표의 값 자체가 아니라 <strong>무엇에 비해 나아졌는가</strong>를 보고 판단한다.</p>
+<blockquote class="case"><p class="case-label"><a class="tag tag-case" href="projects.html#solo" title="프로젝트 소개 보기">개별 프로젝트 · 기업 AI 활용 분석</a></p><p><strong>개별 프로젝트에 적용해본다면</strong> — <span class="link-plain">기업 AI 활용 분석</span>의 회귀 모형은 <strong>예측이 아니라 설명이 목적</strong>이었다. 그래서 RMSE 대신 계수(+0.198 → −0.011), 신뢰구간, VIF, 수정 R²를 보고했다. 지표를 빠뜨린 게 아니라 <strong>목적에 맞는 지표를 고른 것</strong>이다.</p>
+<p>반대로 같은 데이터로 &quot;이 기업의 정보화 효과 점수를 맞혀보라&quot;는 <strong>예측 과제</strong>였다면 보고할 내용이 완전히 달라진다. 데이터를 학습용과 검증용으로 나누고, 검증 데이터의 RMSE·MAE를 &quot;전체 평균으로 찍기&quot;와 비교해야 한다. M4의 수정 R²가 0.112였으니 <strong>점수 차이의 89%는 설명하지 못했고</strong>, 기업 하나하나를 맞히는 건 처음부터 기대하기 어려웠을 것이다.</p>
+<p><strong>실무 교훈</strong> — <strong>같은 모형, 같은 데이터라도 목적이 다르면 보고할 숫자가 다르다.</strong> 계수를 보고할지 검증 오차를 보고할지 먼저 정하고 분석을 시작한다. → <a href="W06.html#c1">설명·예측·기술의 구분</a></p>
+</blockquote>
+<h3 id="c4-h6">이 기법을 쓰는 상황 조건</h3>
+<blockquote><p>이 절은 <a href="guide.html#doc">검정 방법 선택 가이드</a>에도 정리해 두었다.</p>
+</blockquote>
+<p><strong>회귀·예측 성능 지표를 써야 할 때</strong></p>
+<ul>
+<li><strong>결과변수가 연속형</strong>이고, 모형의 <strong>예측 성능</strong>을 평가해야 할 때</li>
+<li>여러 모형·알고리즘 중 하나를 <strong>고를</strong> 때 (같은 검증 데이터에서 비교)</li>
+<li>모형을 <strong>실제 업무에 쓸지</strong> 판단할 때 — 지금 쓰는 방법보다 오차가 줄었는가</li>
+<li>과적합인지 확인할 때 — <strong>학습 성능과 검증 성능이 얼마나 차이 나는가</strong></li>
+</ul>
+<p><strong>이 지표들이 답하지 못하는 것</strong></p>
+<ul>
+<li><strong>결과변수가 범주형</strong>일 때 → <a href="W05.html#c3">분류 성능 지표</a></li>
+<li><strong>왜 그런가</strong>(설명) → 오차 지표는 얼마나 맞히는지만 알려 준다. 계수와 신뢰구간을 봐야 한다</li>
+<li><strong>모형이 통계적으로 유의한가</strong> → p-value·F검정으로 본다</li>
+<li><strong>어떤 구간에서 특히 못 맞히는가</strong> → 잔차를 예측값·시간·집단별로 나눠 그려야 보인다</li>
+<li><strong>높게 틀릴 때와 낮게 틀릴 때 손해가 다를 때</strong> → RMSE·MAE는 양쪽을 똑같이 쳐서 부족하다. 손해에 가중치를 준 오차나 분위수 회귀를 검토한다</li>
+</ul>
+<p><strong>보고 체크리스트</strong></p>
+<ol>
+<li><strong>학습/검증을 나눴는가</strong> — 안 나눴다면 그 숫자는 예측 성능이 아니다</li>
+<li><strong>RMSE와 MAE를 함께 봤는가</strong> — 격차가 크면 소수의 큰 오차가 있다</li>
+<li><strong>기준선과 비교했는가</strong> — 평균으로 찍기, 작년 값, 기존 규칙</li>
+<li><strong>Y의 스케일을 함께 적었는가</strong> — RMSE는 단위가 있다</li>
+<li><strong>실제값에 0이 있는가</strong> — 있다면 MAPE는 쓰지 않는다</li>
+</ol>
+</div>
+<details class="sec sec-fold" id="c4-apply" data-sec="c4-apply">
+  <summary class="sec-title"><span class="sec-no">3</span>실생활 적용 예시<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>사례</th>
+<th>주 지표</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>일별 매출 예측</td>
+<td>MAPE + MAE</td>
+<td>점포 규모가 달라 % 비교가 필요. 단 매출 0인 날이 있으면 MAPE 제외</td>
+</tr>
+<tr>
+<td>응급실 내원 환자 수 예측</td>
+<td><strong>RMSE</strong></td>
+<td>한 번의 큰 과소예측이 의료 사고로 이어진다</td>
+</tr>
+<tr>
+<td>재고 수요 예측</td>
+<td><strong>비대칭 비용 고려</strong></td>
+<td>과소예측(결품)과 과대예측(재고비용)의 비용이 다르다</td>
+</tr>
+<tr>
+<td>의료비 예측</td>
+<td>RMSE + MAE</td>
+<td>고액 환자 소수가 RMSE를 끌어올린다 — 격차를 함께 읽는다</td>
+</tr>
+<tr>
+<td>배송 소요시간 예측</td>
+<td>MAE</td>
+<td>평균적 정확도가 고객 경험을 좌우</td>
+</tr>
+<tr>
+<td>설비 잔여수명 예측</td>
+<td><strong>RMSE</strong></td>
+<td>크게 빗나간 한 건이 설비 정지를 부른다</td>
+</tr>
+<tr>
+<td>부동산 가격 추정</td>
+<td>MAPE</td>
+<td>가격대가 달라 % 오차가 비교 가능</td>
+</tr>
+<tr>
+<td>임상 지표 변화량 예측</td>
+<td>RMSE + 기준선</td>
+<td>&quot;변화 없음&quot;으로 찍는 기준선 대비 개선 여부가 핵심</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</details>
+<details class="sec sec-fold" id="c4-script" data-sec="c4-script">
+  <summary class="sec-title"><span class="sec-no">4</span>말로 설명하는 30초 스크립트<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><blockquote class="quote-prof quote-bare say"><p>&quot;예측 모델이 얼마나 잘 맞히는지는 <strong>평균적으로 얼마나 빗나갔나</strong>로 잽니다. 그런데 재는 방식이 두 가지예요.</p>
+<p><strong>MAE는 빗나간 정도를 그냥 평균</strong>냅니다. <strong>RMSE는 제곱해서 평균을 낸 뒤 다시 제곱근</strong>을 씌우는데, 이러면 <strong>크게 틀린 한 건을 훨씬 무겁게</strong> 칩니다. 열 번 조금씩 틀린 모델과, 아홉 번 맞히고 한 번 크게 틀린 모델이 있으면 MAE는 똑같지만 RMSE는 세 배 차이가 나요. <strong>우리 업무에서 큰 실수 한 번이 치명적이면 RMSE를 봐야 합니다.</strong></p>
+<p>그리고 가장 중요한 건 이겁니다. <strong>모델이 공부한 데이터로 성적을 매기면 안 됩니다.</strong> 문제집을 통째로 외운 학생이 그 문제집에선 만점이지만 새 시험에선 무너지는 것과 같아요. 반드시 <strong>떼어놓은 데이터</strong>에서 재고, <strong>아무 모델 없이 평균으로 찍었을 때보다 나은지</strong>까지 확인해야 합니다.&quot;</p>
+</blockquote>
+</div>
+</details>
+<div class="sec sec-summary" id="c4-summary"><h4 class="sec-title"><span class="sec-no">5</span>핵심 요약</h4><ul>
+<li><strong>목적과 변수 유형을 보고 지표를 고른다.</strong> 범주형이면 정확도·정밀도·재현율, 연속형이면 MSE·RMSE·MAE·MAPE를 쓴다. 오차 지표는 <strong>작을수록 좋다.</strong></li>
+<li><strong>예측 성능은 꼭 모델이 처음 보는 데이터로 잰다.</strong> 학습 R²가 0.900인 모형도 검증 R²는 −4.762일 수 있다. 평균으로 찍는 것보다 못하다는 뜻이다.</li>
+<li><strong>RMSE는 큰 오차를 무겁게 치고, MAE는 모든 오차를 똑같이 센다.</strong> MAE가 같아도 RMSE는 2.00과 6.32로 갈린다. <strong>두 지표가 얼마나 차이 나는지 보면 오차가 어떻게 생겼는지 알 수 있다.</strong></li>
+<li><strong>MAPE는 실제값이 0에 가까우면 터무니없이 커지고, 낮게 예측하는 쪽이 유리하다.</strong> 낮게 틀리면 최대 100%인데 높게 틀리면 끝이 없어서, MAPE를 줄이려 하면 예측이 낮게 쏠린다.</li>
+<li><strong>오차 지표에는 단위가 있어서 값 하나로는 판단할 수 없다.</strong> 평균으로 찍기, 작년 값, 지금 쓰는 규칙 같은 <strong>기준선과 비교</strong>해야 의미가 생긴다.</li>
+<li><strong>의사결정 활용</strong> — 예측 모델 도입을 검토할 때는 &quot;RMSE가 얼마인가&quot;보다 <strong>&quot;지금 쓰는 방법보다 오차가 얼마나 줄었고, 그게 돈으로 얼마인가&quot;</strong>를 물어보자. 그리고 그 숫자가 <strong>학습 데이터가 아니라 검증 데이터</strong>에서 나왔는지 꼭 확인하자.</li>
+</ul>
+</div>
+<details class="sec sec-fold" id="c4-related" data-sec="c4-related">
+  <summary class="sec-title">관련 개념<svg class="ico ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <div class="sec-body"><ul>
+<li><a href="W05.html#c3">분류 성능 지표</a> — 결과변수가 범주형일 때의 짝. 기저율 대비 판단이라는 논리가 동일하다</li>
+<li><a href="W04.html#c4">단순 선형 회귀와 R²</a> — R²는 설명력 지표이지 예측 성능 지표가 아니다</li>
+<li><a href="W05.html#c1">다중 회귀와 다중공선성</a> — 수정 R²와 과적합. 변수를 늘릴수록 R²는 오른다</li>
+<li><a href="W06.html#c1">설명·예측·기술의 구분</a> — 목적이 다르면 보고할 숫자가 다르다는 이 문서의 결론이 여기서 본격적으로 다뤄진다</li>
+<li><a href="W03.html#c4">효과크기와 실무적 중요성</a> — 지표의 절대값이 아니라 기준 대비 개선을 보는 태도</li>
+<li><a href="W02.html#c4">왜도와 첨도</a> — 결과변수에 긴 꼬리가 있으면 RMSE가 소수의 큰 값에 지배된다</li>
+<li><a href="W02.html#c7">표본분포와 중심극한정리</a> — 교차검증(Cross-Validation)이 표본의 관점에서 성능을 보는 방법이라는 연결 (W02-2 p.28)</li>
+</ul>
+</div>
+</details>
+  
+  <p class="concept-related">관련: <a href="W05.html#c3">분류 성능 지표</a> · <a href="W04.html#c4">단순 선형 회귀와 R²</a> · <a href="W05.html#c1">다중 회귀와 다중공선성</a> · <a href="W06.html#c1">설명·예측·기술의 구분</a></p>
+  <p class="concept-top"><a href="#top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>맨 위로</a></p>
+</section>
+    
+<footer class="site-footer">
+  <p class="ai-notice">이 정리는 CC.50011 강의자료를 바탕으로 Claude의 도움을 받아 작성했습니다.</p>
+  <p style="margin: 0 0 12px 0;">Made by <strong>Yena Kim (Yenarue)</strong> · <span class="footer-year"></span></p>
+  <div class="site-footer-icons">
+    <a href="mailto:yenarue@gmail.com" title="Email" onmouseover="this.style.color='#EA4335'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" onmouseover="this.style.color='#0A66C2'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" onmouseover="this.style.color='#181717'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#666'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+  </main>
+</div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

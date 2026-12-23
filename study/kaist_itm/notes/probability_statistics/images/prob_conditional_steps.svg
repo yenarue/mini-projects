@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif">
+<rect x="0" y="0" width="900" height="520" fill="#fcfcfb"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="20" fill="#0b0b0b" font-weight="700">조건이 하나씩 붙을 때마다 확률이 달라진다</text>
+<text x="450.0" y="54" text-anchor="middle" font-size="13" fill="#52514e">퇴원 환자 1,000명의 30일 재입원 — 데이터에서 직접 세어 구한 확률</text>
+<text x="450.0" y="75" text-anchor="middle" font-size="12.5" fill="#a23b2d">같은 사람에 대한 확률이 '무엇을 아느냐'에 따라 바뀐다 — 이것이 조건부확률이다</text>
+<rect x="44" y="108" width="614" height="338" rx="10" fill="#f0efec" opacity="0.45"/>
+<line x1="70" y1="358.0" x2="648" y2="358.0" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="362.0" text-anchor="end" font-size="10.5" fill="#898781">0%</text>
+<line x1="70" y1="317.6" x2="648" y2="317.6" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="321.6428571428571" text-anchor="end" font-size="10.5" fill="#898781">5%</text>
+<line x1="70" y1="277.3" x2="648" y2="277.3" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="281.2857142857143" text-anchor="end" font-size="10.5" fill="#898781">10%</text>
+<line x1="70" y1="236.9" x2="648" y2="236.9" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="240.92857142857144" text-anchor="end" font-size="10.5" fill="#898781">15%</text>
+<line x1="70" y1="196.6" x2="648" y2="196.6" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="200.57142857142856" text-anchor="end" font-size="10.5" fill="#898781">20%</text>
+<line x1="70" y1="156.2" x2="648" y2="156.2" stroke="#e6e4df" stroke-width="1"/>
+<text x="62" y="160.21428571428572" text-anchor="end" font-size="10.5" fill="#898781">25%</text>
+<rect x="112" y="236.9" width="146" height="121.1" rx="4" fill="#184f95" opacity="0.62"/>
+<text x="185.0" y="224.92857142857144" text-anchor="middle" font-size="17" fill="#184f95" font-weight="700">15.0%</text>
+<text x="185.0" y="380" text-anchor="middle" font-size="11.5" fill="#184f95" font-weight="700">P(재입원)</text>
+<text x="185.0" y="398" text-anchor="middle" font-size="10.5" fill="#52514e">전체 1,000명 중 150명</text>
+<text x="185.0" y="416" text-anchor="middle" font-size="10.3" fill="#898781">아무 조건 없이</text>
+<rect x="300" y="196.6" width="146" height="161.4" rx="4" fill="#7a5200" opacity="0.62"/>
+<text x="373.0" y="184.57142857142856" text-anchor="middle" font-size="17" fill="#7a5200" font-weight="700">20.0%</text>
+<text x="373.0" y="380" text-anchor="middle" font-size="11.5" fill="#7a5200" font-weight="700">P(재입원 | 흡연)</text>
+<text x="373.0" y="398" text-anchor="middle" font-size="10.5" fill="#52514e">흡연자 300명 중 60명</text>
+<text x="373.0" y="416" text-anchor="middle" font-size="10.3" fill="#898781">흡연 여부를 알았을 때</text>
+<text x="279.0" y="314" text-anchor="middle" font-size="20" fill="#898781" font-weight="700">›</text>
+<rect x="488" y="164.3" width="146" height="193.7" rx="4" fill="#a23b2d" opacity="0.62"/>
+<text x="561.0" y="152.28571428571433" text-anchor="middle" font-size="17" fill="#a23b2d" font-weight="700">24.0%</text>
+<text x="561.0" y="380" text-anchor="middle" font-size="11.5" fill="#a23b2d" font-weight="700">P(재입원 | 흡연, 65세↑)</text>
+<text x="561.0" y="398" text-anchor="middle" font-size="10.5" fill="#52514e">고위험군 125명 중 30명</text>
+<text x="561.0" y="416" text-anchor="middle" font-size="10.3" fill="#898781">나이까지 알았을 때</text>
+<text x="467.0" y="314" text-anchor="middle" font-size="20" fill="#898781" font-weight="700">›</text>
+<line x1="70" y1="358" x2="648" y2="358" stroke="#b9b6ae" stroke-width="1.2"/>
+<line x1="70" y1="236.9" x2="648" y2="236.9" stroke="#184f95" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="706" y="108" width="160" height="212" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="786" y="134" text-anchor="middle" font-size="12.5" fill="#0b0b0b" font-weight="700">상대위험도</text>
+<text x="786" y="178" text-anchor="middle" font-size="30" fill="#a23b2d" font-weight="700">×1.6</text>
+<text x="786" y="202" text-anchor="middle" font-size="10.5" fill="#52514e">고위험군 ÷ 전체</text>
+<text x="786" y="222" text-anchor="middle" font-size="11" fill="#52514e" font-weight="600">24.0% ÷ 15.0%</text>
+<line x1="726" y1="238" x2="846" y2="238" stroke="#e6e4df" stroke-width="1"/>
+<text x="786" y="260" text-anchor="middle" font-size="10.5" fill="#52514e">조건이 추가될수록</text>
+<text x="786" y="277" text-anchor="middle" font-size="10.5" fill="#52514e">집단별 위험도 차이가</text>
+<text x="786" y="294" text-anchor="middle" font-size="10.5" fill="#52514e">드러난다</text>
+<rect x="60" y="452" width="780" height="54" rx="10" fill="#f0efec" opacity="0.6"/>
+<text x="450" y="476" text-anchor="middle" font-size="12.5" fill="#52514e" font-weight="600">이 차이가 우연인지는 가설검정이, 새 정보로 확률을 갱신하는 법은 베이즈 정리가 답한다.</text>
+<text x="450" y="498" text-anchor="middle" font-size="13" fill="#184f95" font-weight="700">확률은 계산해서 얻는 것만이 아니라, 데이터에서 세어 구할 수도 있다.</text>
+</svg>
