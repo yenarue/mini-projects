@@ -1,0 +1,160 @@
+# 검정 방법 선택 도우미 트리 (PRD §6.3)
+# 내용은 개념정리/GUIDE_검정_방법_선택_가이드.md의 표 세 개(0단계 · 변수 매트릭스 ·
+# 집단 비교)와 "자주 틀리는 네 갈림길", "가이드 밖의 문제"에서만 가져온다.
+# refs는 개념 id(W03/5). 빌드가 실존 여부를 검사한다.
+
+start: purpose
+
+nodes:
+  purpose:
+    q: 이 분석의 결과로 무엇을 할 것인가?
+    note: 가장 먼저 정해야 하고, 가장 자주 건너뛰는 단계다. 같은 기법이라도 목적이 다르면 보고할 숫자가 다르다.
+    options:
+      - { key: describe, label: 보고만 한다, hint: 기술 — 지금 어떤 상태인가, result: describe }
+      - { key: explain,  label: 개입을 결정한다, hint: 설명 — 왜 그런가, next: y }
+      - { key: predict,  label: 대상을 고른다, hint: 예측 — 무엇이 일어날까, next: y }
+
+  y:
+    q: 결과변수 Y는 어떤 값인가?
+    note: 데이터 타입이 아니라 질문이 정한다. 5점 척도도 평균을 비교하면 연속형, '4점 이상'으로 나누면 이진형이다.
+    options:
+      - { key: cont,  label: 연속형, hint: "숫자의 크기 — 만족도 점수, 혈압, 매출", next: xc }
+      - { key: bin,   label: 이진형, hint: "예/아니오 — 재입원 여부, 구매 여부", next: xb }
+      - { key: multi, label: 셋 이상의 범주, hint: "선호 브랜드 A·B·C, 등급", next: xm }
+
+  xc:
+    q: 설명변수 X는?
+    options:
+      - { key: cat1,  label: 범주형 1개, hint: 집단을 나누는 변수 — 처리군/대조군, 지역, 등급, next: groups }
+      - { key: cont1, label: 연속형 1개, hint: 숫자 하나로 Y를 설명, next: relation }
+      - { key: many,  label: 여러 개, hint: 다른 변수를 통제하며 보고 싶다, result: mlr }
+
+  groups:
+    q: 비교할 집단은 몇 개인가?
+    options:
+      - { key: one,   label: 1개, hint: 한 집단을 기준값과 비교, result: one_t }
+      - { key: two,   label: 2개, next: paired }
+      - { key: three, label: 3개 이상, result: anova }
+
+  paired:
+    q: 두 값이 같은 대상에서 나왔는가?
+    note: 독립과 대응을 가르는 한 문장이다. 이것을 틀리면 같은 데이터에서 p = 0.052와 p < 0.001로 결론이 뒤집힌다.
+    options:
+      - { key: yes, label: 예, hint: 같은 사람·같은 기업의 전후, 같은 분할에서 두 모델, result: paired_t }
+      - { key: no,  label: 아니오, hint: 서로 다른 대상, result: welch_t }
+
+  relation:
+    q: 무엇을 알고 싶은가?
+    options:
+      - { key: strength, label: 함께 움직이는 방향과 강도, hint: 관계가 있는가, result: corr }
+      - { key: size,     label: X가 1 늘 때 Y가 얼마나 변하나, hint: 관계의 크기와 예측, result: slr }
+
+  xb:
+    q: 설명변수 X는?
+    options:
+      - { key: cat1, label: 범주형 1개, hint: 교차표로 볼 수 있다, result: chi }
+      - { key: many, label: 연속형이거나 여러 개, result: logit }
+
+  xm:
+    q: 설명변수 X는?
+    options:
+      - { key: cat1, label: 범주형 1개, hint: 교차표로 볼 수 있다, result: chi }
+      - { key: many, label: 연속형이거나 여러 개, result: out_multi }
+
+results:
+  describe:
+    method: 기술통계 · 교차표 · 시각화
+    why: 보고가 목적이면 검정보다 현황을 정확히 보여주는 것이 먼저다.
+    check:
+      - 표본이 모집단을 대표하는가 — 누가 포함되고 누가 빠졌는가
+      - 히스토그램·박스플롯으로 이상치·치우침을 먼저 본다
+    report: 표본 대표성과 추정의 정밀도(신뢰구간)
+    refs: [W01/2, W02/5, W02/8, W06/1]
+
+  one_t:
+    method: 단일표본 t-test
+    why: 한 집단의 평균을 정해진 기준값과 비교한다.
+    check:
+      - 분포를 먼저 본다 — 극단적으로 치우치면 Bootstrap을 함께 검토
+    refs: [W03/5, W03/1]
+
+  welch_t:
+    method: 독립표본 t-test (Welch 기본)
+    why: 서로 다른 두 집단의 평균을 비교한다. 분산이 같다는 가정을 두지 않는 Welch를 기본으로 쓴다.
+    check:
+      - 두 집단의 표준편차를 나란히 확인한다
+      - 순서형 척도라면 Mann–Whitney U를 병행할 수 있다
+    warn: 분산이 다른 두 집단에 Student t-test를 쓰면 틀린다 — Welch를 쓴다.
+    refs: [W03/5, W03/4]
+
+  paired_t:
+    method: 대응표본 t-test
+    why: 같은 대상의 두 값은 짝을 지어 차이를 본다. 개인차가 빠져서 같은 데이터라도 훨씬 민감해진다.
+    check:
+      - 전후 변화가 개입 때문인지는 대조군 없이 말할 수 없다
+    warn: 같은 대상의 전후를 독립표본 t-test로 비교하면 틀린다.
+    refs: [W03/5, W03/6]
+
+  anova:
+    method: ANOVA → 유의하면 Tukey HSD
+    why: 세 집단 이상은 한 번에 비교하고, 어느 쌍이 다른지는 사후분석으로 찾는다.
+    check:
+      - F검정이 유의하면 Tukey HSD로 쌍별 비교
+      - 효과크기를 함께 보고한다
+    warn: t-test를 세 번 반복하면 1종 오류가 부풀어 틀린다 — ANOVA → Tukey.
+    refs: [W03/7, W03/8]
+
+  corr:
+    method: 산점도 · 상관분석
+    why: 두 연속형 변수가 함께 움직이는 방향과 강도를 요약한다.
+    check:
+      - 숫자보다 산점도가 먼저다 — 비선형·이상치는 r에 안 보인다
+    warn: 상관은 인과가 아니다 — 제3의 변수·역인과·선택편향을 먼저 의심한다.
+    refs: [W04/2, W04/3]
+
+  slr:
+    method: 단순 선형 회귀
+    why: X가 1 늘 때 Y가 평균적으로 얼마나 변하는지(기울기)를 추정한다.
+    check:
+      - 산점도로 선형인지 먼저 본다
+      - R²가 낮다고 실패가 아니다 — 목적에 따라 읽는다
+    refs: [W04/4, W04/2]
+
+  mlr:
+    method: 다중 회귀
+    why: 다른 변수를 통제한 상태에서 각 변수의 효과를 본다.
+    check:
+      - VIF로 다중공선성을 점검한다
+      - 단순 계수와 통제 후 계수를 나란히 놓고 비교한다
+    warn: 통제는 인과의 증명이 아니다 — 관측한 변수만 걷어냈을 뿐이다.
+    refs: [W05/1, W04/3]
+
+  chi:
+    method: 교차표 · 카이제곱 검정
+    why: 두 범주형 변수가 서로 독립인지 검정한다.
+    check:
+      - χ²은 표본이 크면 함께 커진다 — 세기는 Cramér's V로 본다
+    refs: [W04/1, W02/1]
+
+  logit:
+    method: 로지스틱 회귀
+    why: 예/아니오 결과를 확률로 모델링한다.
+    check:
+      - 계수는 오즈비로 읽는다
+      - 분류에 쓴다면 기준값(threshold)을 비용에 맞춰 고른다
+    refs: [W05/2, W05/3]
+
+  out_multi:
+    method: 다항·순서형 로지스틱 회귀 — 이 과목 범위 밖
+    why: 종속변수가 3개 이상 범주이거나 순서형이면 이진 로지스틱으로는 부족하다.
+    check:
+      - 범주를 합쳐 이진형으로 바꿀 수 있는지 먼저 검토한다 — 다만 정보 손실을 감수해야 한다
+    out: true
+    refs: [W05/2]
+
+# 목적별 "보고할 숫자" — 결과에 report가 따로 없으면 목적에서 정한다.
+report:
+  explain: 계수(또는 차이) · 신뢰구간 · 효과크기 — p-value 하나로 멈추지 않는다
+  predict: 검증 데이터의 성능 — 연속형 Y는 RMSE·MAE, 이진 Y는 AUC·정밀도·재현율
+  predict_refs: [W05/4, W05/3, W06/1]
+  explain_refs: [W03/2, W03/4, W02/8]

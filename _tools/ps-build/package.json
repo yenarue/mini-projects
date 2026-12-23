@@ -1,0 +1,16 @@
+{
+  "name": "ps-build",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "확률및통계학 개념정리 → 정적 사이트 빌드 (ie-build에서 복제)",
+  "scripts": {
+    "build": "node build.mjs --check",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "katex": "0.16.11",
+    "marked": "^15.0.0"
+  }
+}

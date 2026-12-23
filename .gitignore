@@ -5,3 +5,4 @@ travel/working
 
 _tools/ie-build/node_modules/
 .gstack/
+_tools/ps-build/node_modules/

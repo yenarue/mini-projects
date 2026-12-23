@@ -1,0 +1,18 @@
+{
+  "_doc": "주차 페이지 머리말과 학기 지도 '과목 프레임' 단계. 세션·개념 목록은 INDEX.md에서 읽는다.",
+  "stages": [
+    { "id": "see",     "title": "데이터를 본다",        "note": "분포·중심·퍼짐, 확률과 기댓값" },
+    { "id": "measure", "title": "불확실성을 잰다",      "note": "분포, 표본, 표준오차, 신뢰구간" },
+    { "id": "judge",   "title": "판단한다",            "note": "가설검정, 오류와 검정력, 집단 비교" },
+    { "id": "relate",  "title": "관계를 재고 예측한다", "note": "상관·회귀·분류, 설명과 예측" }
+  ],
+  "weeks": [
+    { "id": "W01", "short": "탐색·확률",   "title": "통계적 사고, 데이터 탐색, 확률 기초", "stage": "see" },
+    { "id": "W02", "short": "분포·표본",   "title": "확률분포와 표본추출, 신뢰의 측정", "stage": "measure" },
+    { "id": "W03", "short": "검정·비교",   "title": "가설검정과 집단 비교", "stage": "judge" },
+    { "id": "W04", "short": "관계",       "title": "관계의 정량화", "stage": "relate" },
+    { "id": "W05", "short": "회귀·분류",   "title": "다변량 분석과 분류", "stage": "relate" },
+    { "id": "W06", "short": "설명·예측",   "title": "통계와 머신러닝", "stage": "relate",
+      "note": "자율학습 주차 — 대면 수업 없이 Shmueli(2010) 「To Explain or to Predict?」 강연·논문으로 학습했다." }
+  ]
+}
